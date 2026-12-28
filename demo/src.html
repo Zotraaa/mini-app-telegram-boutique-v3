@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Snack Nino, démo des 3 styles</title>
+<style>
+@font-face{font-family:Unb;font-weight:900;src:url(data:font/woff2;base64,@@FONT@@)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#111}
+body{font:500 16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--t);--t:#fff;--bg:#c8321f}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button:focus-visible,label:focus-within{outline:3px solid var(--t);outline-offset:3px}
+#sc{height:100dvh;overflow:hidden;overscroll-behavior:none;background:var(--bg);scrollbar-width:none}#sc::-webkit-scrollbar{display:none}
+.v #sc{overflow-y:auto}
+#st{position:sticky;top:0;height:100dvh;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.v #st{touch-action:auto}
+#st::before{content:"";position:absolute;inset:0;background:radial-gradient(90% 55% at 50% 42%,rgba(255,255,255,.2),transparent 70%),linear-gradient(transparent 55%,rgba(0,0,0,.22))}
+.nom,.img,.ombre,.anneau{position:absolute;left:0;top:0;will-change:transform,opacity;pointer-events:none}
+.nom{font-family:Unb;font-weight:900;white-space:nowrap;line-height:1;letter-spacing:-.05em;color:var(--n)}
+.img{display:grid;place-items:center}.img svg,.img img{width:100%;height:100%;object-fit:contain;display:block;-webkit-user-drag:none}
+.img svg{overflow:visible}.img.cadre img{object-fit:cover;border-radius:28px;box-shadow:0 24px 50px rgba(0,0,0,.35)}
+.ombre{border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.5),transparent)}
+.anneau{border:2px solid var(--t);opacity:0;border-radius:50%}
+header{position:absolute;z-index:200;top:0;left:0;right:0;padding:calc(14px + env(safe-area-inset-top)) 18px 0;display:flex;justify-content:space-between;align-items:center;gap:12px}
+header b{font-size:17px}#pan{min-height:44px;padding:0 16px;border-radius:22px;background:var(--t);color:var(--bg);font-weight:700}
+nav{position:absolute;z-index:200;top:calc(70px + env(safe-area-inset-top));left:18px;right:18px;display:flex;max-width:420px;margin:auto;border-radius:24px;background:rgba(0,0,0,.2)}
+nav button{flex:1;min-height:44px;border-radius:24px;font-weight:600;font-size:15px}nav [aria-pressed=true]{background:var(--t);color:var(--bg)}
+#inf{position:absolute;z-index:150;left:0;right:0;bottom:0;padding:0 20px calc(18px + env(safe-area-inset-bottom));max-width:560px;margin:auto}
+#inf h2{font-size:23px;line-height:1.2;letter-spacing:-.01em}#inf p{margin:4px 0 14px;max-width:34ch;min-height:2.8em}
+.li{display:flex;align-items:center;justify-content:space-between;gap:14px}#prix{font-size:30px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+#add{flex:1;max-width:240px;min-height:54px;border-radius:27px;background:var(--t);color:var(--bg);font-weight:700;font-size:17px;transition:transform .15s}#add:active{transform:scale(.96)}
+.bas{display:flex;justify-content:space-between;align-items:center;margin-top:10px}#pts{display:flex;margin-left:-12px}#pts button{width:34px;height:44px;display:grid;place-items:center}#pts i{width:9px;height:9px;border-radius:5px;background:var(--t);opacity:.4;transition:.25s}#pts [aria-current=true] i{width:24px;opacity:1}
+#ph{min-height:44px;display:flex;align-items:center;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer;position:relative}#ph input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+dialog{border:0;padding:24px 20px calc(22px + env(safe-area-inset-bottom));width:100%;max-width:560px;margin:auto auto 0;border-radius:28px 28px 0 0;background:#fff;color:#161313}dialog::backdrop{background:rgba(0,0,0,.55)}
+dialog h3{font-size:22px;margin-bottom:12px}#msg{white-space:pre-line;background:#f3efee;border-radius:18px;padding:16px;font:inherit;user-select:text;-webkit-user-select:text}dialog small{display:block;font-size:14px;color:#5c5351;margin:12px 0 16px}
+dialog .li button{flex:1;min-height:52px;border-radius:26px;font-weight:700;background:#161313;color:#fff}dialog .li #vid{background:#ebe5e3;color:#161313}
+@media(max-height:680px){#inf p{display:none}#inf h2{margin-bottom:8px}}
+</style></head><body>
+<div id="sc"><div id="st">
+<header><b>Snack Nino</b><button id="pan">Panier (0)</button></header>
+<nav aria-label="Style de la boutique"><button data-s="a">Affiche</button><button data-s="c">Carrousel</button><button data-s="v">Vitrine</button></nav>
+<div class="anneau" id="an"></div><div class="ombre" id="om"></div>
+<section id="inf" aria-live="polite"><h2 id="ti"></h2><p id="de"></p><div class="li"><span id="prix"></span><button id="add">Ajouter</button></div>
+<div class="bas"><div id="pts"></div><label id="ph">Essayer avec ma photo<input type="file" accept="image/*"></label></div></section>
+</div><div id="esp"></div></div>
+<dialog id="dl"><h3>Ta commande</h3><div id="msg"></div><small>Démo : rien n'est envoyé. Dans la vraie boutique, la conversation s'ouvre avec ce texte déjà écrit.</small><div class="li"><button id="vid">Vider</button><button id="fer">Continuer</button></div></dialog>
+<script>
+// Dessins de démo : dans la vraie boutique, ce sont les photos du client.
+const f=(n)=>Math.round(n*10)/10,al=(i)=>((Math.sin(i*127.1)*43758.5)%1+1)%1;
+const vague=(y,h,c,a=0)=>{let d=`M28 ${y}`;for(let i=0;i<9;i++)d+=`q19 ${h*(1+al(i+a)*.7)} 38.2 0`;return`<path d="${d}V${y-14}H28Z" fill="${c}"/>`};
+const steak=(y)=>`<rect x="34" y="${y}" width="332" height="44" rx="21" fill="#5a2c18"/><rect x="40" y="${y+3}" width="320" height="14" rx="7" fill="#7d4226"/>${[...Array(16)].map((_,i)=>`<circle cx="${f(56+i*19)}" cy="${f(y+22+al(i+y)*13)}" r="${f(2+al(i)*3)}" fill="#3f1c0e"/>`).join('')}`;
+const from=(y)=>`<path d="M30 ${y}H370L338 ${y+13}L312 ${y+36}Q304 ${y+42} 296 ${y+34}L276 ${y+13}H170L146 ${y+30}Q138 ${y+36} 130 ${y+28}L112 ${y+13}H52Z" fill="#ffb81f"/><path d="M30 ${y}H370L362 ${y+5}H38Z" fill="#ffd769"/>`;
+const D={
+burger:`<svg viewBox="0 0 400 360"><defs><linearGradient id="g1" x2="0" y2="1"><stop stop-color="#f6b45a"/><stop offset=".6" stop-color="#dc8429"/><stop offset="1" stop-color="#b9611a"/></linearGradient></defs><path d="M32 292H368V304Q368 346 322 346H78Q32 346 32 304Z" fill="url(#g1)"/><path d="M32 292H368V300H32Z" fill="#fbdca4"/>${steak(250)}${from(243)}${steak(203)}${from(196)}<rect x="52" y="172" width="142" height="22" rx="10" fill="#d8321f"/><rect x="204" y="172" width="146" height="22" rx="10" fill="#e4412a"/><rect x="60" y="175" width="126" height="5" rx="2" fill="#ff8064"/><rect x="214" y="175" width="126" height="5" rx="2" fill="#ff8064"/>${vague(166,26,'#4f9a2c')}${vague(160,18,'#8bcc4a',4)}<path d="M30 152Q26 20 200 18T370 152Q370 160 360 160H40Q30 160 30 152Z" fill="url(#g1)"/><path d="M62 98Q88 42 176 36" stroke="#ffe0a6" stroke-width="12" stroke-linecap="round" fill="none" opacity=".65"/>${[...Array(20)].map((_,i)=>{const a=al(i)*2.3-1.15,r=.25+al(i+50)*.6;return`<ellipse transform="translate(${f(200+Math.sin(a)*150*r)} ${f(128-Math.cos(a)*98*r)}) rotate(${f(a*50+70)})" rx="8" ry="4.4" fill="#fff0cd"/>`}).join('')}</svg>`,
+tacos:`<svg viewBox="0 0 400 360"><defs><linearGradient id="g2" x2=".3" y2="1"><stop stop-color="#f7dca4"/><stop offset="1" stop-color="#d59a4c"/></linearGradient><clipPath id="k2"><path id="q" d="M0 24Q0 0 24 0H196Q220 0 220 24V126Q220 150 196 150H24Q0 150 0 126Z"/></clipPath></defs><g transform="translate(150 34) rotate(16)"><path d="M0 24Q0 0 24 0H196Q220 0 220 24V126Q220 150 196 150H24Q0 150 0 126Z" fill="url(#g2)"/><g clip-path="url(#k2)" stroke="#8d4d1c" stroke-width="13" opacity=".8">${[0,1,2,3,4,5,6].map(i=>`<path d="M${i*42-30} 160L${i*42+30} -10"/>`).join('')}</g></g><g transform="translate(26 158) rotate(-9)"><path d="M0 40Q0 0 40 0H290Q332 0 332 40V130Q332 172 290 172H40Q0 172 0 130Z" fill="url(#g2)"/><path d="M20 48Q20 20 48 20H284Q312 20 312 48V124Q312 152 284 152H48Q20 152 20 124Z" fill="#fff0c4"/>${[...Array(26)].map((_,i)=>{const x=34+(i%9)*30+al(i)*10,y=32+Math.floor(i/9)*37+al(i+9)*10,c=['#8a4a25','#f6c445','#a55b30','#ffdf7d','#c9402a'][i%5];return`<rect x="${f(x)}" y="${f(y)}" width="${f(34+al(i+3)*20)}" height="${f(20+al(i+7)*10)}" rx="8" fill="${c}" transform="rotate(${f(al(i+5)*50-25)} ${f(x+20)} ${f(y+12)})"/>`}).join('')}<path d="M34 62Q90 30 140 74T244 70T302 96" stroke="#fff6dc" stroke-width="13" stroke-linecap="round" fill="none"/></g></svg>`,
+frites:`<svg viewBox="0 0 400 360"><defs><linearGradient id="g3"><stop stop-color="#ffdb70"/><stop offset=".6" stop-color="#f9bd35"/><stop offset="1" stop-color="#d9901c"/></linearGradient></defs>${[...Array(21)].map((_,i)=>{const r=i<11?0:1,k=r?i-11:i,n=r?10:11,x=92+k*(216/(n-1)),a=(x-200)*.13+al(i)*8-4,h=(r?130:178)+al(i+2)*46;return`<rect x="${f(x-12)}" y="${f(230-h)}" width="25" height="${f(h+20)}" rx="4" fill="url(#g3)" transform="rotate(${f(a)} ${f(x)} 250)"/>`}).join('')}<path d="M74 150Q200 214 326 150L298 330Q296 346 280 346H120Q104 346 102 330Z" fill="#f4efe6"/><path d="M74 150Q92 160 112 167L136 346H120Q104 346 102 330ZM158 179Q186 183 200 182V346H170ZM246 178Q270 173 290 166L266 346H236Z" fill="#d8321f"/><path d="M74 150Q200 214 326 150L322 172Q200 232 78 172Z" fill="#000" opacity=".1"/></svg>`,
+cookie:`<svg viewBox="0 0 400 360"><defs><radialGradient id="g4" cx=".38" cy=".3" r=".8"><stop stop-color="#efbd78"/><stop offset=".6" stop-color="#cf8a42"/><stop offset="1" stop-color="#95561f"/></radialGradient></defs><path d="M292 58A158 158 0 1 0 354 214Q326 222 318 196Q288 196 292 164Q262 152 280 124Q258 92 292 58Z" fill="url(#g4)"/>${[[120,110,24],[196,72,17],[222,136,25],[106,196,20],[170,196,28],[250,218,22],[140,276,24],[216,290,20],[284,268,16],[72,152,11]].map(([x,y,r],i)=>`<rect x="${x-r}" y="${y-r*.8}" width="${r*2}" height="${f(r*1.6)}" rx="${f(r*.5)}" transform="rotate(${f(al(i)*80)} ${x} ${y})" fill="#40200f"/><path d="M${x-r*.5} ${f(y-r*.35)}h${f(r*.7)}" stroke="#8a5836" stroke-width="5" stroke-linecap="round"/>`).join('')}${[...Array(18)].map((_,i)=>`<circle cx="${f(200+Math.cos(i*2.4)*(30+i*6))}" cy="${f(190+Math.sin(i*2.4)*(30+i*6))}" r="3" fill="#8a4f1f" opacity=".55"/>`).join('')}</svg>`};
+// La seule chose à remplir : la même liste que dans la boutique (nom, texte, prix, image, couleur du fond).
+const P=[{nom:'Double',txt:'Deux steaks, double cheddar, salade et tomate.',prix:9.5,c:[200,50,31]},{nom:'Tacos',txt:'Viande grillée, frites et sauce fromagère maison.',prix:8,c:[18,104,84]},{nom:'Frites',txt:'Coupées sur place, cuites deux fois.',prix:3.5,c:[246,180,38]},{nom:'Cookie',txt:'Cœur fondant, gros morceaux de chocolat noir.',prix:3,c:[32,84,158]}];
+[D.burger,D.tacos,D.frites,D.cookie].forEach((d,i)=>P[i].svg=d);
+const $=(s)=>document.querySelector(s),st=$('#st'),sc=$('#sc'),n=P.length,eur=(x)=>x.toFixed(2).replace('.',',')+' €',calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let s='a',p=0,but=0,vu=-1,W=0,H=0,T=0,cx=0,cy=0;const panier={};
+P.forEach((q,i)=>{q.n=document.createElement('div');q.n.className='nom';q.n.textContent=q.nom.toUpperCase();q.n.setAttribute('aria-hidden','true');q.i=document.createElement('div');q.i.className='img';q.i.innerHTML=q.svg;st.append(q.n,q.i);
+  const b=document.createElement('button');b.innerHTML='<i></i>';b.ariaLabel=q.nom;b.onclick=()=>aller(i);$('#pts').append(b);});
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),liss=(x)=>(x=cl(x),x*x*(3-2*x)),mod=(x)=>((x%n)+n)%n;
+const ecart=(i)=>{let d=i-p;if(s!=='v'){d=mod(d+n/2)-n/2}return d};                    // distance au produit affiché, en boucle
+const lum=([r,g,b])=>{const k=[r,g,b].map(v=>(v/=255)<=.03928?v/12.92:((v+.055)/1.055)**2.4);return k[0]*.2126+k[1]*.7152+k[2]*.0722};
+function mesure(){W=st.clientWidth;H=st.clientHeight;const haut=nav.getBoundingClientRect().bottom,bas=$('#inf').offsetHeight,libre=H-haut-bas;cx=W/2;cy=haut+libre*.61;T=Math.min(W*.74,libre*.7,560);
+  P.forEach(q=>{q.n.style.fontSize='100px';q.n.style.transform='none';const w=q.n.offsetWidth;q.fs=Math.min(100*(W*.95)/w,libre*.36);q.n.style.fontSize=q.fs+'px';q.nw=w*q.fs/100;q.sy=cl(libre*.62/q.fs,1,2.5);q.i.style.width=q.i.style.height=T+'px'});
+  $('#esp').style.height=s==='v'?(n-1)*H*1.3+'px':0;if(s==='v')sc.scrollTop=but*H*1.3}
+const nav=$('nav'),pose=(e,x,y,t,o,z)=>{e.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) ${t}`;e.style.opacity=o.toFixed(3);e.style.zIndex=z;e.style.visibility=o<.005?'hidden':'visible'};
+function dessine(t){
+  const fl=calme?0:Math.sin(t/900)*T*.014;
+  P.forEach((q,i)=>{const d=ecart(i),a=Math.abs(d),x0=cx-T/2,y0=cy-T/2,nx=cx-q.nw/2,ny=cy-q.fs/2;
+    if(s==='a'){                                                                     // Affiche : le produit traverse, le nom suit moins vite
+      pose(q.i,x0+d*W*1.05,y0+fl+a*T*.1,`rotate(${(d*26).toFixed(2)}deg) scale(${(1-cl(a)*.25).toFixed(3)})`,a>1?0:1,20);
+      pose(q.n,nx+d*W*.55,ny-T*.44,`scaleY(${q.sy.toFixed(2)})`,liss(1-a*1.5),5)}
+    else if(s==='c'){                                                                // Carrousel : les produits tournent autour d'un plateau
+      const an=d/n*Math.PI*2,z=(Math.cos(an)+1)/2,k=.3+.62*z**1.6;
+      pose(q.i,x0+Math.sin(an)*W*.4,y0+T*.12-(1-z)*T*.5+fl*z,`scale(${k.toFixed(3)}) rotate(${(-d*14).toFixed(2)}deg)`,1,10+Math.round(z*30));
+      pose(q.n,nx,ny-T*.5+d*T*.7,`scaleY(${(q.sy*.8*(1-cl(a)*.6)).toFixed(3)})`,liss(1-a*1.8),5)}
+    else{                                                                            // Vitrine : tu descends, il monte du fond, se pose, puis passe au-dessus de toi
+      const e=cl(d),so=cl(-d),k=1-.72*liss(e)+1.1*liss(so);
+      pose(q.i,x0,y0+fl+liss(e)*H*.5-liss(so)*H*.62,`perspective(900px) rotateX(${(e*50).toFixed(1)}deg) rotateZ(${(e*-34+so*22).toFixed(1)}deg) scale(${k.toFixed(3)})`,d<0?liss(2.1-a*3.2):liss(1.9-a*2),d<0?40:20);
+      pose(q.n,nx,ny-T*.44-liss(so)*T*.5,`scaleY(${(q.sy*(1-liss(cl(a*1.6))*.9)).toFixed(3)})`,liss(1-a*2.2),5)}
+  });
+  const pr=s==='v'?cl(p,0,n-1):mod(p),i0=Math.floor(pr)%n,i1=(i0+1)%n,m=liss((pr-Math.floor(pr))*3-1),c=P[i0].c.map((v,k)=>Math.round(v+(P[i1].c[k]-v)*m)),cl1=lum(c)>.3;
+  const B=document.body.style;B.setProperty('--bg',`rgb(${c})`);B.setProperty('--t',cl1?'#1c1208':'#fff');B.setProperty('--n',cl1?'rgba(28,18,8,.86)':'#fff3df');
+  const dd=Math.abs(p-Math.round(p)),om=$('#om'),an=$('#an');om.style.width=T*.86+'px';om.style.height=T*.15+'px';pose(om,cx-T*.43,cy+T*(s==='c'?.44:.4),`scale(${(1-dd*.9).toFixed(3)})`,1-dd*1.7,8);
+  an.style.width=W*.86+'px';an.style.height=T*.62+'px';pose(an,cx-W*.43,cy-T*.2,'',s==='c'?.35:0,7);
+  const v=s==='v'?cl(Math.round(p),0,n-1):mod(Math.round(p));if(v!==vu){vu=v;fiche()}
+}
+function fiche(){const q=P[vu];$('#ti').textContent=q.nom;$('#de').textContent=q.txt;$('#prix').textContent=eur(q.prix);[...$('#pts').children].forEach((b,i)=>b.setAttribute('aria-current',i===vu))}
+function aller(i){if(s==='v'){but=i;sc.scrollTo({top:i*H*1.3,behavior:calme?'auto':'smooth'})}else{let d=mod(i-Math.round(but)+n/2)-n/2;but=Math.round(but)+d}}
+function style(x){but=mod(Math.round(p));p=but;s=x;document.body.classList.toggle('v',x==='v');nav.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===x));if(x!=='v')sc.scrollTop=0;mesure()}
+nav.onclick=(e)=>e.target.dataset.s&&style(e.target.dataset.s);
+let g=null;st.addEventListener('pointerdown',(e)=>{if(s!=='v'&&!e.target.closest('button,label'))g={x:e.clientX,p,t:performance.now()}});
+addEventListener('pointermove',(e)=>{if(g){p=but=g.p-(e.clientX-g.x)/(W*.75)}});
+const lache=(e)=>{if(!g)return;const d=(e.clientX-g.x)/W,vite=performance.now()-g.t<350&&Math.abs(d)>.06;but=vite?Math.round(g.p)-Math.sign(d):Math.round(p);g=null};addEventListener('pointerup',lache);addEventListener('pointercancel',()=>{if(g){but=Math.round(p);g=null}});
+let roue=0;st.addEventListener('wheel',(e)=>{if(s==='v')return;const d=e.deltaX||e.deltaY;if(Math.abs(d)>8&&performance.now()-roue>550){roue=performance.now();but=Math.round(but)+Math.sign(d)}},{passive:true});
+addEventListener('keydown',(e)=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d&&!$('#dl').open)aller(s==='v'?cl(vu+d,0,n-1):mod(vu+d))});
+sc.addEventListener('scroll',()=>{if(s==='v'){but=sc.scrollTop/(H*1.3)}});
+function total(){const k=Object.entries(panier);$('#pan').textContent=`Panier (${k.reduce((a,[,q])=>a+q,0)})`;$('#msg').textContent=k.length?`Bonjour, je voudrais commander :\n\n${k.map(([i,q])=>`• ${q} × ${P[i].nom} : ${eur(q*P[i].prix)}`).join('\n')}\n\nTotal : ${eur(k.reduce((a,[i,q])=>a+q*P[i].prix,0))}`:'Ton panier est vide.'}
+let ta;$('#add').onclick=()=>{panier[vu]=(panier[vu]||0)+1;total();$('#add').textContent='Ajouté';clearTimeout(ta);ta=setTimeout(()=>$('#add').textContent='Ajouter',900);if(!calme)$('#pan').animate([{transform:'scale(1)'},{transform:'scale(1.15)'},{transform:'scale(1)'}],260)};
+$('#pan').onclick=()=>$('#dl').showModal();$('#fer').onclick=()=>$('#dl').close();$('#vid').onclick=()=>{for(const k in panier)delete panier[k];total()};
+// Photo du client : sans fond elle flotte, sinon elle passe dans un cadre. Le fond prend la couleur la plus vive de la photo.
+$('#ph input').onchange=async(e)=>{const fi=e.target.files[0];e.target.value='';if(!fi)return;const im=new Image();im.src=URL.createObjectURL(fi);try{await im.decode()}catch{return alert("Cette photo ne s'ouvre pas. Essaie un JPG ou un PNG.")}
+  const c=document.createElement('canvas');c.width=c.height=48;const x=c.getContext('2d');x.drawImage(im,0,0,48,48);const d=x.getImageData(0,0,48,48).data,vide=[0,47,47*48,48*48-1].filter(k=>d[k*4+3]<30).length>=2,cases={};
+  for(let k=0;k<d.length;k+=4){if(d[k+3]<200)continue;const v=[d[k],d[k+1],d[k+2]],M=Math.max(...v),mi=Math.min(...v);const po=(M-mi)/(M||1)*(M/255)**2.5+.004,cle=v.map(q=>q>>5).join();const o=cases[cle]||={w:0,s:[0,0,0]};o.w+=po;v.forEach((q,j)=>o.s[j]+=q*po)}
+  const o=Object.values(cases).sort((a,b)=>b.w-a.w)[0],col=o?o.s.map(q=>q/o.w):[60,60,60],k=Math.min(1,150/Math.max(...col,1)),q=P[vu];q.c=col.map(v=>Math.round(v*k));q.i.className='img'+(vide?'':' cadre');q.i.replaceChildren(im);im.alt=q.nom};
+let av=0;function boucle(t){const dt=Math.min(50,t-av);av=t;if(!g){p=calme||s==='v'&&Math.abs(but-p)<.0005?but:p+(but-p)*(1-Math.exp(-dt/(s==='v'?70:130)))}dessine(t);requestAnimationFrame(boucle)}
+addEventListener('resize',mesure);total();fiche0();function fiche0(){style('a');vu=0;fiche();(document.fonts?.ready||Promise.resolve()).then(mesure);requestAnimationFrame(boucle)}
+</script></body></html>

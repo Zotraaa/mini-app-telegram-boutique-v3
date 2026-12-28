@@ -1,0 +1,488 @@
+{
+ "version": 4,
+ "shop": {
+  "name": "Snack Nino",
+  "tagline": "Burgers, tacos et desserts faits maison.",
+  "orderHello": "Bonjour, je voudrais commander :",
+  "orderThanks": "Merci !",
+  "logoImg": null,
+  "logoSize": 72,
+  "open": "12:00",
+  "close": "00:00",
+  "days": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "closed": {
+   "on": false,
+   "text": "",
+   "until": "",
+   "block": true
+  },
+  "sections": [
+   {
+    "id": "banner",
+    "on": true
+   },
+   {
+    "id": "services",
+    "on": true
+   },
+   {
+    "id": "featured",
+    "on": true
+   },
+   {
+    "id": "reviews",
+    "on": false
+   },
+   {
+    "id": "socials",
+    "on": true
+   }
+  ],
+  "tgOnly": false
+ },
+ "services": [
+  {
+   "id": "livraison",
+   "label": "Livraison",
+   "icon": "🛵",
+   "enabled": true,
+   "priceGroup": "livraison",
+   "fee": 0,
+   "carrier": "Coursier",
+   "place": "En ville et autour",
+   "note": "30 min chrono",
+   "minOrder": 15,
+   "zones": [
+    {
+     "id": "z1",
+     "name": "Centre-ville",
+     "fee": 0
+    },
+    {
+     "id": "z2",
+     "name": "Proche banlieue",
+     "fee": 5
+    },
+    {
+     "id": "z3",
+     "name": "Plus loin (sur devis)",
+     "fee": 10
+    }
+   ]
+  },
+  {
+   "id": "meetup",
+   "label": "Sur place",
+   "icon": "🥡",
+   "enabled": true,
+   "priceGroup": "retrait",
+   "fee": 0,
+   "carrier": "",
+   "place": "Au comptoir, tous les jours",
+   "note": "Prêt en 15 min",
+   "minOrder": 0,
+   "zones": []
+  },
+  {
+   "id": "envoi",
+   "label": "Envoi",
+   "icon": "📦",
+   "enabled": false,
+   "priceGroup": "retrait",
+   "fee": 10,
+   "carrier": "La Poste",
+   "place": "",
+   "note": "Colis suivi 48h",
+   "minOrder": 0,
+   "zones": []
+  }
+ ],
+ "paiements": "Espèces, Lydia, Crypto (BTC, ETH)",
+ "socials": [
+  {
+   "id": "telegram",
+   "label": "Telegram",
+   "icon": "telegram",
+   "url": "",
+   "enabled": false,
+   "color": null
+  },
+  {
+   "id": "instagram",
+   "label": "Instagram",
+   "icon": "instagram",
+   "url": "",
+   "enabled": false,
+   "color": null
+  },
+  {
+   "id": "snapchat",
+   "label": "Snapchat",
+   "icon": "snapchat",
+   "url": "",
+   "enabled": false,
+   "color": null
+  },
+  {
+   "id": "tiktok",
+   "label": "TikTok",
+   "icon": "tiktok",
+   "url": "",
+   "enabled": false,
+   "color": null
+  },
+  {
+   "id": "whatsapp",
+   "label": "WhatsApp",
+   "icon": "whatsapp",
+   "url": "",
+   "enabled": false,
+   "color": null
+  },
+  {
+   "id": "signal",
+   "label": "Signal",
+   "icon": "signal",
+   "url": "",
+   "enabled": false,
+   "color": null
+  },
+  {
+   "id": "potato",
+   "label": "Potato",
+   "icon": "potato",
+   "url": "",
+   "enabled": false,
+   "color": null
+  }
+ ],
+ "contact": {
+  "note": "Une question ou une allergie ? Écris-nous avant de commander.",
+  "orderId": "",
+  "links": []
+ },
+ "banner": {
+  "on": true,
+  "text": ""
+ },
+ "codes": [],
+ "promos": [],
+ "intro": {
+  "on": true,
+  "style": "zoom",
+  "showLogo": true,
+  "showName": true,
+  "text": "",
+  "media": null,
+  "duration": "normal",
+  "bg": null,
+  "fx": "none",
+  "items": [],
+  "look": "",
+  "density": "normal"
+ },
+ "categories": [
+  {
+   "id": "c1",
+   "name": "Burgers & tacos",
+   "emoji": "🍔"
+  },
+  {
+   "id": "c2",
+   "name": "À côté",
+   "emoji": "🍟"
+  },
+  {
+   "id": "c3",
+   "name": "Desserts",
+   "emoji": "🍪"
+  }
+ ],
+ "products": [
+  {
+   "id": "p1",
+   "name": "Smash Double",
+   "emoji": "🍔",
+   "catId": "c1",
+   "img": "media:burger",
+   "color": "#c8321f",
+   "desc": "Deux steaks smashés, double cheddar, salade et tomate.",
+   "formats": [
+    {
+     "id": "f1",
+     "label": "Seul",
+     "grams": null,
+     "prices": {
+      "livraison": 9.5,
+      "retrait": 9.5
+     }
+    },
+    {
+     "id": "f2",
+     "label": "En menu",
+     "grams": null,
+     "prices": {
+      "livraison": 12.5,
+      "retrait": 12.5
+     }
+    }
+   ],
+   "badges": [
+    "best"
+   ],
+   "aromes": [],
+   "media": [],
+   "effects": [],
+   "origin": "",
+   "quality": "",
+   "featured": true
+  },
+  {
+   "id": "p2",
+   "name": "Tacos",
+   "emoji": "🌯",
+   "catId": "c1",
+   "img": "media:tacos",
+   "color": "#126854",
+   "desc": "Viande grillée, frites et sauce fromagère maison.",
+   "formats": [
+    {
+     "id": "f1",
+     "label": "M",
+     "grams": null,
+     "prices": {
+      "livraison": 8,
+      "retrait": 8
+     }
+    },
+    {
+     "id": "f2",
+     "label": "L",
+     "grams": null,
+     "prices": {
+      "livraison": 10,
+      "retrait": 10
+     }
+    },
+    {
+     "id": "f3",
+     "label": "XL",
+     "grams": null,
+     "prices": {
+      "livraison": 12.5,
+      "retrait": 12.5
+     }
+    }
+   ],
+   "badges": [],
+   "aromes": [],
+   "media": [],
+   "effects": [],
+   "origin": "",
+   "quality": "",
+   "featured": true
+  },
+  {
+   "id": "p3",
+   "name": "Frites",
+   "emoji": "🍟",
+   "catId": "c2",
+   "img": "media:frites",
+   "color": "#a8480f",
+   "desc": "Coupées sur place et cuites deux fois.",
+   "formats": [
+    {
+     "id": "f1",
+     "label": "Petite",
+     "grams": null,
+     "prices": {
+      "livraison": 2.5,
+      "retrait": 2.5
+     }
+    },
+    {
+     "id": "f2",
+     "label": "Grande",
+     "grams": null,
+     "prices": {
+      "livraison": 4,
+      "retrait": 4
+     }
+    }
+   ],
+   "badges": [],
+   "aromes": [],
+   "media": [],
+   "effects": [],
+   "origin": "",
+   "quality": "",
+   "featured": false
+  },
+  {
+   "id": "p4",
+   "name": "Cola",
+   "emoji": "🥤",
+   "catId": "c2",
+   "img": "media:soda",
+   "color": "#1d4f9e",
+   "desc": "Bien frais, avec des glaçons.",
+   "formats": [
+    {
+     "id": "f1",
+     "label": "33 cl",
+     "grams": null,
+     "prices": {
+      "livraison": 2.5,
+      "retrait": 2.5
+     }
+    }
+   ],
+   "badges": [],
+   "aromes": [],
+   "media": [],
+   "effects": [],
+   "origin": "",
+   "quality": "",
+   "featured": false
+  },
+  {
+   "id": "p5",
+   "name": "Cookie",
+   "emoji": "🍪",
+   "catId": "c3",
+   "img": "media:cookie",
+   "color": "#205494",
+   "desc": "Cœur fondant, gros morceaux de chocolat noir.",
+   "formats": [
+    {
+     "id": "f1",
+     "label": "À l'unité",
+     "grams": null,
+     "prices": {
+      "livraison": 3,
+      "retrait": 3
+     }
+    }
+   ],
+   "badges": [
+    "new"
+   ],
+   "aromes": [],
+   "media": [],
+   "effects": [],
+   "origin": "",
+   "quality": "",
+   "featured": true
+  },
+  {
+   "id": "p6",
+   "name": "Donut",
+   "emoji": "🍩",
+   "catId": "c3",
+   "img": "media:donut",
+   "color": "#a32a63",
+   "desc": "Glaçage fraise et pépites croquantes.",
+   "formats": [
+    {
+     "id": "f1",
+     "label": "À l'unité",
+     "grams": null,
+     "prices": {
+      "livraison": 2.8,
+      "retrait": 2.8
+     }
+    }
+   ],
+   "badges": [],
+   "aromes": [],
+   "media": [],
+   "effects": [],
+   "origin": "",
+   "quality": "",
+   "featured": true
+  }
+ ],
+ "reviews": [],
+ "theme": {
+  "accent": "#d8391f",
+  "accent2": "#ffb81f",
+  "bg": "#1a0d09",
+  "card": "#2b1711",
+  "cardOpacity": 0.92,
+  "gradOn": false,
+  "gradType": "linear",
+  "gradAngle": 135,
+  "gradPos": "center",
+  "gradOpacity": 1,
+  "bgImg": null,
+  "blur": 12,
+  "fontDisplay": "Unbounded",
+  "fontBody": "Inter",
+  "emojis": true,
+  "mode": "dark",
+  "preset": null,
+  "motion": "studio",
+  "surface": "solid",
+  "radius": "round",
+  "shadow": "none",
+  "glow": false,
+  "bgStyle": "plain",
+  "film": null,
+  "grain": false,
+  "title": "strong",
+  "density": "comfort",
+  "icons": "filled",
+  "catLayout": "affiche",
+  "priceAnim": "odo",
+  "respectReduced": false,
+  "style": "affiche",
+  "motionV": 2,
+  "nav": "bottom",
+  "navInd": "fill",
+  "home": "banner",
+  "pcard": "overlay",
+  "product": "sheet",
+  "navLabels": "show",
+  "logoPos": "left",
+  "namePos": "left",
+  "nameSize": "l",
+  "tagAnim": "words",
+  "tagSize": "m",
+  "fontName": "",
+  "fontTag": "",
+  "svcLayout": "grid",
+  "featLayout": "scroll",
+  "relLayout": "scroll",
+  "revLayout": "list",
+  "cartCode": true,
+  "fx": {
+   "ticker": false,
+   "words": false,
+   "stack": false,
+   "counters": false,
+   "parallax": false,
+   "italic": false,
+   "type": false,
+   "float": false,
+   "socialsMq": false,
+   "reviewsMq": false
+  }
+ },
+ "adminPassword": "sha256:b35984383040a2ab6bf0baab253a65631e89c3084b4dc16229263ddb675af705",
+ "media": {
+  "burger": "img/burger.png",
+  "tacos": "img/tacos.png",
+  "frites": "img/frites.png",
+  "soda": "img/soda.png",
+  "cookie": "img/cookie.png",
+  "donut": "img/donut.png"
+ }
+}

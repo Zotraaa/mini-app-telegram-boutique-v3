@@ -1,0 +1,229 @@
+/* ===== Style avancé : appliqué par des attributs sur <html> (core.js → applyTheme) =====
+   Valeurs par défaut (glass, round, default, halo, normal, comfort, outline, grid, neon) = rendu d'origine : aucune règle. */
+
+/* ---------- Matière des cartes ---------- */
+[data-surface="solid"] .glass, [data-surface="paper"] .glass, [data-surface="relief"] .glass {
+  background: var(--card-solid); backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+[data-surface="solid"] .glass { border-color: var(--line); box-shadow: none; }
+[data-surface="outline"] .glass {
+  background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; border: 1px solid var(--line2); box-shadow: none;
+}
+[data-surface="paper"] .glass { border: 1px solid var(--line); box-shadow: 0 1px 0 rgba(0,0,0,.04); }
+[data-surface="relief"] .glass { border: 0; box-shadow: 6px 6px 14px rgba(0,0,0,.14), -6px -6px 14px rgba(255,255,255,.7); }
+html:not(.light)[data-surface="relief"] .glass { box-shadow: 6px 6px 14px rgba(0,0,0,.45), -4px -4px 12px rgba(255,255,255,.04); }
+/* La barre du bas garde du verre : elle flotte vraiment au-dessus du contenu */
+[data-surface="solid"] #nav, [data-surface="paper"] #nav, [data-surface="outline"] #nav, [data-surface="relief"] #nav { background: color-mix(in srgb, var(--bg) 82%, transparent); }
+
+/* ---------- Arrondis ---------- */
+[data-radius="square"] { --r-lg: 2px; --r-md: 2px; --r-sm: 2px; }
+[data-radius="square"] .btn, [data-radius="square"] .chip, [data-radius="square"] .opt, [data-radius="square"] .tag,
+[data-radius="square"] .search, [data-radius="square"] .qty, [data-radius="square"] .qty button, [data-radius="square"] #nav,
+[data-radius="square"] .status, [data-radius="square"] #cartpill, [data-radius="square"] .inp, [data-radius="square"] .back { border-radius: 3px !important; }
+[data-radius="square"] .lq-bubble, [data-radius="square"] #nav .nav-glass { border-radius: 3px; }
+[data-radius="soft"] { --r-lg: 10px; --r-md: 8px; --r-sm: 6px; }
+[data-radius="soft"] .btn, [data-radius="soft"] .chip, [data-radius="soft"] .opt, [data-radius="soft"] .search, [data-radius="soft"] .inp,
+[data-radius="soft"] .qty, [data-radius="soft"] .status, [data-radius="soft"] .back { border-radius: 9px !important; }
+[data-radius="soft"] #nav { border-radius: 14px; }
+[data-radius="pill"] { --r-lg: 28px; --r-md: 22px; --r-sm: 16px; }
+[data-radius="pill"] .opt, [data-radius="pill"] .inp, [data-radius="pill"] .search { border-radius: 22px !important; }
+/* Concentrique : l'arrondi intérieur = l'arrondi extérieur − la marge (règle des studios) */
+[data-radius="concentric"] { --r-lg: 24px; --r-md: 12px; --r-sm: 8px; }
+[data-radius="concentric"] .pcard .ph { border-radius: 18px 18px 0 0; margin: 6px 6px 0; }
+
+/* ---------- Ombres ---------- */
+html[data-shadow="none"]:not([data-surface="relief"]) .glass, [data-shadow="none"] .btn, html[data-shadow="none"]:not([data-surface="relief"]) .pcard, [data-shadow="none"] #cartpill { box-shadow: none !important; }
+[data-shadow="soft"] .glass { box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 4px 14px -6px rgba(0,0,0,.18); }
+/* Élévation réelle : rien sur ce qui est posé, une vraie ombre sur ce qui flotte */
+[data-shadow="elevated"] .glass { box-shadow: none; }
+[data-shadow="elevated"] #nav, [data-shadow="elevated"] #cartpill, [data-shadow="elevated"] .dlg, [data-shadow="elevated"] #toast { box-shadow: 0 18px 40px -14px rgba(0,0,0,.45), 0 2px 6px rgba(0,0,0,.12); }
+/* Décalée (néo-brutal) : bordure franche + ombre pleine sans flou */
+[data-shadow="offset"] .glass, [data-shadow="offset"] .btn:not(.ghost), [data-shadow="offset"] .chip.on, [data-shadow="offset"] #nav {
+  border: 2px solid var(--text) !important; box-shadow: 4px 4px 0 var(--text) !important;
+}
+[data-shadow="offset"] .btn:not(.ghost):active { transform: translate(2px, 2px) !important; box-shadow: 2px 2px 0 var(--text) !important; }
+
+/* ---------- Lueurs néon désactivées ---------- */
+.no-glow .btn, .no-glow .chip.on, .no-glow .lq-bubble, .no-glow #nav .lq-bubble, .no-glow .status.open, .no-glow .promo-badge, .no-glow .pbadge { box-shadow: none !important; }
+.no-glow .logo-wrap::before, .no-glow .logo-wrap::after { display: none !important; }
+.no-glow .logo-img, .no-glow .logo-fallback { filter: none !important; box-shadow: none !important; }
+.no-glow .status.open i { box-shadow: none; animation: none; }
+.no-glow .shop-name { text-shadow: none; }
+.no-glow #nav a.on svg { filter: none; }
+.no-glow #splash .sp-halo { display: none; }
+
+/* ---------- Fond ---------- */
+[data-bg="plain"] #bgfx { display: none; }
+.has-film #bgfx { display: none; }
+.has-film body, html.has-film { background: var(--bg); }
+.has-film #bgimg:not(.on) { opacity: 1; background: var(--film) !important; filter: none; inset: 0; }
+[data-bg="grain"] #bgfx { display: none; }
+.grain body::after, html[data-bg="grain"] body::after {
+  content: ""; position: fixed; inset: 0; z-index: 2; pointer-events: none; opacity: .09; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- Contraste des titres ---------- */
+[data-title="strong"] .shop-name { font-size: clamp(38px, 12vw, 52px); font-weight: 800; letter-spacing: -0.035em; line-height: 1; }
+[data-title="strong"] .page-title, [data-title="strong"] .p-title { font-weight: 800; letter-spacing: -0.03em; font-size: 28px; }
+[data-title="strong"] .sec-h h2 { font-weight: 800; letter-spacing: -0.02em; }
+[data-title="editorial"] .shop-name { font-weight: 400; letter-spacing: -0.01em; font-size: clamp(40px, 12vw, 54px); background: none; -webkit-text-fill-color: currentColor; color: var(--text); }
+[data-title="editorial"] .page-title, [data-title="editorial"] .p-title, [data-title="editorial"] .sec-h h2 { font-weight: 400; letter-spacing: -0.01em; }
+[data-title="editorial"] .p-title { font-size: 30px; }
+
+/* ---------- Densité ---------- */
+[data-density="compact"] #view { padding-left: 12px; padding-right: 12px; }
+[data-density="compact"] .grid { gap: 8px; }
+[data-density="compact"] .pcard .bd { padding: 10px; }
+[data-density="compact"] .blk, [data-density="compact"] .totals { padding: 12px; }
+[data-density="compact"] .sec { margin-top: 20px; }
+[data-density="airy"] #view { padding-left: 20px; padding-right: 20px; }
+[data-density="airy"] .grid { gap: 16px; }
+[data-density="airy"] .pcard .bd { padding: 16px; }
+[data-density="airy"] .sec { margin-top: 40px; }
+
+/* ---------- Icônes ---------- */
+[data-icons="filled"] #nav a svg path, [data-icons="filled"] #nav a svg rect { fill: currentColor; }
+[data-icons="filled"] #nav a svg path[d^="M9 7V6"] { fill: none; }
+[data-icons="duotone"] #nav a svg path, [data-icons="duotone"] #nav a svg rect { fill: color-mix(in srgb, var(--accent) 28%, transparent); }
+[data-icons="duotone"] #nav a svg path[d^="M9 7V6"] { fill: none; }
+
+/* ---------- Affichage du catalogue ---------- */
+[data-cat="list"] #plist .grid { grid-template-columns: 1fr; gap: 10px; }
+[data-cat="list"] #plist .pcard { display: grid; grid-template-columns: 104px 1fr; align-items: stretch; }
+[data-cat="list"] #plist .pcard .ph { aspect-ratio: auto; height: 100%; min-height: 104px; border-radius: var(--r-lg) 0 0 var(--r-lg); }
+[data-cat="list"] #plist .pcard .desc { -webkit-line-clamp: 1; }
+[data-cat="big"] #plist .grid { grid-template-columns: 1fr; gap: 14px; }
+[data-cat="big"] #plist .pcard .ph { aspect-ratio: 4 / 3; }
+[data-cat="big"] #plist .pcard h3 { font-size: 18px; }
+
+/* ---------- Mouvement ---------- */
+/* Pro et ressort : pas de flou, glissement court ; le ressort utilise une vraie courbe physique */
+[data-motion="pro"] .page.in-r { animation: inR2 .32s cubic-bezier(.23,1,.32,1); }
+[data-motion="pro"] .page.in-l { animation: inL2 .32s cubic-bezier(.23,1,.32,1); }
+[data-motion="pro"] .page.in-f { animation: inF2 .22s cubic-bezier(.23,1,.32,1); }
+[data-motion="spring"] .page.in-r { animation: inR2 .55s var(--ease-spring, cubic-bezier(.23,1,.32,1)); }
+[data-motion="spring"] .page.in-l { animation: inL2 .55s var(--ease-spring, cubic-bezier(.23,1,.32,1)); }
+[data-motion="spring"] .page.in-f { animation: inF2 .3s cubic-bezier(.23,1,.32,1); }
+@keyframes inR2 { from { transform: translateX(56px); opacity: .001; } to { transform: none; opacity: 1; } }
+@keyframes inL2 { from { transform: translateX(-56px); opacity: .001; } to { transform: none; opacity: 1; } }
+@keyframes inF2 { from { opacity: 0; } to { opacity: 1; } }
+/* Apparitions : fondu seul (pas de « glisse de 20 px ») hors néon */
+[data-motion="pro"] .rv, [data-motion="spring"] .rv { transform: none; filter: none; transition: opacity .45s cubic-bezier(.23,1,.32,1); }
+[data-motion="sober"] .page.in-r, [data-motion="sober"] .page.in-l, [data-motion="sober"] .page.in-f { animation: inF2 .16s ease; }
+[data-motion="sober"] .rv { transform: none; filter: none; transition: opacity .2s ease; }
+[data-motion="sober"] .w, [data-motion="sober"] .pop, [data-motion="sober"] .blurin { animation: inF2 .2s ease both !important; }
+[data-motion="pro"] .w, [data-motion="pro"] .blurin { animation-name: inF2 !important; }
+/* Appui : 0,97 en 120 ms */
+[data-motion="pro"] .btn:active, [data-motion="spring"] .btn:active, [data-motion="pro"] .chip:active, [data-motion="spring"] .chip:active,
+[data-motion="pro"] .opt:active, [data-motion="spring"] .opt:active { transform: scale(.97); transition-duration: .12s; }
+[data-motion="pro"] .pcard:active, [data-motion="spring"] .pcard:active { transform: scale(.98); }
+@media (hover: hover) and (pointer: fine) {
+  [data-motion="pro"] .pcard:hover, [data-motion="spring"] .pcard:hover, [data-motion="sober"] .pcard:hover { transform: translateY(-2px); }
+}
+[data-motion="sober"] .pcard:hover, [data-motion="sober"] .svc:hover, [data-motion="sober"] .soc:hover { transform: none; }
+/* Aucun mouvement */
+[data-motion="none"] *, [data-motion="none"] *::before, [data-motion="none"] *::after { animation: none !important; transition: none !important; }
+[data-motion="none"] .rv { opacity: 1 !important; transform: none !important; filter: none !important; }
+
+/* ---------- Prix en odomètre ---------- */
+.odo { display: inline; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.odo-d { position: relative; display: inline-block; overflow: hidden; vertical-align: bottom; line-height: 1.2; }
+.odo-v { display: inline-block; }
+.odo-v.old { position: absolute; left: 0; top: 0; }
+.odo-c { display: inline; }
+.tnum, .pr, .st, #addp, .v-tot, .v-sub, .v-fee, #cartpill .cp-t { font-variant-numeric: tabular-nums; }
+
+/* ---------- Fondu croisé sur un bouton qui change d'état ---------- */
+.xf { position: relative; }
+.xf .xf-a, .xf .xf-b { transition: opacity .28s cubic-bezier(.23,1,.32,1), transform .28s cubic-bezier(.23,1,.32,1); }
+.xf .xf-b { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; opacity: 0; transform: translateY(6px); }
+.xf.on .xf-a { opacity: 0; transform: translateY(-6px); }
+.xf.on .xf-b { opacity: 1; transform: none; }
+
+/* Visuel sans photo : plus calme hors style d'origine */
+html:not([data-surface="glass"]) .placeholder::before { opacity: .2; }
+html:not([data-surface="glass"]) .placeholder::after { opacity: .5; }
+
+/* Dégradé film : voile pour garder le texte lisible sur les zones claires ou foncées */
+.has-film #bgimg:not(.on)::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.18), rgba(0,0,0,.5)); }
+html.light.has-film #bgimg:not(.on)::after { background: linear-gradient(180deg, rgba(255,255,255,.2), rgba(255,255,255,.55)); }
+/* Bannière promo aux couleurs du style choisi */
+html.styled .promo-banner { background: color-mix(in srgb, var(--accent) 16%, transparent); border-color: color-mix(in srgb, var(--accent) 45%, transparent); color: var(--text); }
+html.styled .promo-banner .pb-left, html.styled .gift-hint { color: var(--accent); }
+html.styled.light .promo-banner .pb-left, html.styled.light .gift-hint { color: color-mix(in srgb, var(--accent) 80%, #000); }
+
+/* ===== Mode studio (et ressort / fluide pro) : les mouvements sont pilotés par js/studio.js ===== */
+[data-motion="studio"] .page.in-r, [data-motion="studio"] .page.in-l, [data-motion="studio"] .page.in-f,
+[data-motion="spring"] .page.in-r, [data-motion="spring"] .page.in-l, [data-motion="spring"] .page.in-f,
+[data-motion="pro"] .page.in-r, [data-motion="pro"] .page.in-l, [data-motion="pro"] .page.in-f { animation: none; }
+.page { position: relative; background: transparent; }
+.page-old { z-index: 1; }
+/* Les apparitions sont animées en JS (ressort + cascade) : pas de transition CSS en double */
+[data-motion="studio"] .rv, [data-motion="spring"] .rv, [data-motion="pro"] .rv { transition: none !important; filter: none; }
+[data-motion="studio"] .rv:not(.in), [data-motion="spring"] .rv:not(.in), [data-motion="pro"] .rv:not(.in) { transform: none; opacity: 0; }
+[data-motion="studio"] .rv.in, [data-motion="spring"] .rv.in, [data-motion="pro"] .rv.in { opacity: 1; }
+/* L'appui est géré par un ressort JS (propriété scale) : on coupe les transforms d'appui CSS */
+[data-motion="studio"] :is(.btn, .chip, .opt, .pcard, .svc, .back, .thumb):active,
+[data-motion="spring"] :is(.btn, .chip, .opt, .pcard, .svc, .back, .thumb):active,
+[data-motion="pro"] :is(.btn, .chip, .opt, .pcard, .svc, .back, .thumb):active { transform: none !important; }
+/* Intro de l'accueil : pop en ressort, mots en fondu, sans flou */
+[data-motion="studio"] .pop { animation: popS .8s var(--ease-spring, cubic-bezier(.34,1.45,.5,1)) both; }
+[data-motion="studio"] .blurin, [data-motion="studio"] .w { animation-name: wS !important; }
+@keyframes popS { from { opacity: 0; transform: scale(.55); } 40% { opacity: 1; } }
+@keyframes wS { from { opacity: 0; transform: translateY(4px); } }
+/* Notifications et pastille panier en ressort */
+[data-motion="studio"] #toast { transition: transform .6s var(--ease-spring, cubic-bezier(.23,1,.32,1)), opacity .22s ease; }
+[data-motion="studio"] #toast:not(.show) { transform: translate(-50%, 24px) scale(.92); }
+/* Bouton d'envoi qui devient une coche */
+.btn.morph { padding: 0 !important; overflow: hidden; margin-left: auto; margin-right: auto; color: transparent !important; text-shadow: none !important; }
+.btn.morph::after { content: ""; position: absolute; width: 18px; height: 10px; border: 3px solid #fff; border-top: 0; border-right: 0; transform: rotate(-45deg) translate(2px, -2px); animation: inF2 .2s .18s both; }
+.btn.morph { position: relative; }
+
+/* ===== Fluidité 60 i/s : les pages en mouvement sont des calques GPU, sans flou recalculé ===== */
+.page-anim, .page-old { will-change: transform, opacity; contain: layout paint; backface-visibility: hidden; }
+html.swapping .page-anim .glass, html.swapping .page-old .glass, html.swapping .page-anim .search, html.swapping .page-old .search {
+  backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+}
+html.swapping.grain body::after, html.swapping[data-bg="grain"] body::after { display: none; }
+.pcard, .svc, .line, .odo-s, #cartpill, #toast, .lq-bubble, #nav .nav-glass { backface-visibility: hidden; }
+/* Intro : sortie sans flou en mode studio (le flou animé fait chuter les images par seconde) */
+[data-motion="studio"] #splash.out, [data-motion="spring"] #splash.out, [data-motion="pro"] #splash.out { filter: none; transform: scale(1.04); }
+
+/* Accent très clair : texte foncé sur les boutons et pastilles choisies (lisibilité) */
+.acc-light .btn:not(.ghost), .acc-light .chip.on, .acc-light .seg button.on, .acc-light .lq > .on, .acc-light .lq > .on small, .acc-light .lq > .on b,
+.acc-light .tn-opts button.on, .acc-light .tn-next, .acc-light .tn-save, .acc-light #tunestart, .acc-light[data-ind="fill"] #nav a.on,
+.acc-light .promo-badge, .acc-light .badge { color: var(--on-accent) !important; text-shadow: none !important; }
+.acc-light[data-ind="fill"] #nav a.on svg path, .acc-light[data-ind="fill"] #nav a.on svg rect { fill: var(--on-accent); }
+.acc-light .lq-bubble { background: var(--accent) !important; }
+.acc-light .lq > .on .fee { color: var(--on-accent) !important; opacity: .8; }
+
+/* ---------- Matières bien distinctes (réglage « Matière des cases ») ---------- */
+[data-surface="solid"] .glass { background: var(--card-solid) !important; border-color: transparent !important; }
+[data-surface="outline"] .glass { background: transparent !important; border: 1.5px solid color-mix(in srgb, var(--accent) 55%, transparent) !important; box-shadow: none !important; }
+[data-surface="paper"] .glass {
+  background-color: color-mix(in srgb, var(--card-solid) 84%, #f4ead8) !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E") !important;
+  border: 0 !important; box-shadow: 0 1px 0 rgba(255,255,255,.08) inset, 0 6px 14px -8px rgba(0,0,0,.55), 0 1px 2px rgba(0,0,0,.3) !important; }
+html:not(.light)[data-surface="relief"] .glass { background: var(--bg) !important; border: 0 !important;
+  box-shadow: 8px 8px 18px rgba(0,0,0,.65), -6px -6px 14px rgba(255,255,255,.075), inset 0 1px 0 rgba(255,255,255,.05) !important; }
+html.light[data-surface="relief"] .glass { background: var(--bg) !important; border: 0 !important; box-shadow: 8px 8px 16px rgba(0,0,0,.14), -8px -8px 16px rgba(255,255,255,.9) !important; }
+
+/* ---------- Arrondis : 3 niveaux bien visibles ---------- */
+[data-radius="pill"] { --r-lg: 34px; --r-md: 26px; --r-sm: 18px; }
+[data-radius="pill"] .pcard .ph { border-radius: 34px 34px 0 0; }
+[data-radius="soft"] { --r-lg: 12px; --r-md: 9px; --r-sm: 6px; }
+
+/* ---------- Nom de la boutique : 3 tailles bien visibles ---------- */
+[data-nsize="s"] .hero .shop-name { font-size: 26px !important; line-height: 1.1 !important; }
+[data-nsize="m"] .hero .shop-name { font-size: clamp(36px, 10.5vw, 44px) !important; line-height: 1.02 !important; }
+[data-nsize="l"] .hero .shop-name, [data-nsize="xl"] .hero .shop-name { font-size: clamp(56px, 19vw, 92px) !important; line-height: .9 !important; letter-spacing: -0.045em; overflow-wrap: anywhere; }
+[data-nav="left"][data-nsize="l"] .hero .shop-name, [data-nav="right"][data-nsize="l"] .hero .shop-name,
+[data-nav="left"][data-nsize="xl"] .hero .shop-name, [data-nav="right"][data-nsize="xl"] .hero .shop-name { font-size: clamp(42px, 14.5vw, 76px) !important; }
+/* Taille du slogan */
+[data-tsize="s"] .hero .tagline { font-size: 13px !important; }
+[data-tsize="m"] .hero .tagline { font-size: 15px !important; }
+[data-tsize="l"] .hero .tagline { font-size: clamp(19px, 5.4vw, 23px) !important; line-height: 1.3; max-width: 26ch; }
+
+/* Le nom passe à la ligne entre les mots, jamais au milieu d'un mot (il rétrécit s'il le faut) */
+.hero .shop-name { overflow-wrap: normal !important; word-break: normal !important; hyphens: none; }

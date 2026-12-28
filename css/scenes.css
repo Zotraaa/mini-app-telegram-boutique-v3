@@ -1,0 +1,48 @@
+/* Styles premium du catalogue (js/scenes.js) */
+.scn-bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; transition: opacity .3s; }
+.scn-bg::after { content: ""; position: absolute; inset: 0; background: radial-gradient(90% 50% at 50% 40%, rgba(255,255,255,.17), transparent 70%), linear-gradient(transparent 55%, rgba(0,0,0,.2)); }
+html.light .scn-bg::after { background: radial-gradient(90% 50% at 50% 40%, rgba(255,255,255,.55), transparent 70%); }
+.scn-bg.fin { opacity: 0; }
+:is([data-cat="affiche"], [data-cat="carrousel"], [data-cat="vitrine"]) .page:has(.scn) > .page-title { display: none; }
+:is([data-cat="affiche"], [data-cat="carrousel"], [data-cat="vitrine"]) .page:has(.scn) > #plist { margin-top: 0 !important; }
+#view:has(.page:not(.page-old) .scn) { padding-bottom: 0 !important; }
+.scn-w { margin: 0 -16px; position: relative; }
+.scn { position: sticky; top: 0; overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; outline-offset: -4px; }
+.scn-n, .scn-i, .scn-o, .scn-r { position: absolute; left: 0; top: 0; will-change: transform, opacity; pointer-events: none; }
+.scn-n { font: 900 100px/.95 var(--f-display); letter-spacing: -.04em; white-space: nowrap; text-align: center; color: #fff4e2; }
+.scn-n span { display: block; }
+html.light .scn-n { color: var(--text); }
+.scn-i { display: grid; place-items: center; }
+.scn-i img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.scn-i.cadre img { object-fit: cover; border-radius: 28px; box-shadow: 0 24px 50px rgba(0,0,0,.35); }
+.scn-e { line-height: 1; font-weight: 400; }
+.scn-o { border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.5), transparent); }
+html.light .scn-o { background: radial-gradient(closest-side, rgba(0,0,0,.28), transparent); }
+.scn-r { border: 2px solid var(--text); border-radius: 50%; }
+.scn-f { position: absolute; z-index: 60; left: 0; right: 0; bottom: 0; padding: 0 20px calc(var(--nav-h) + var(--safe-b) + 20px); transition: padding .3s; }
+body.has-pill .scn-f { padding-bottom: calc(var(--nav-h) + var(--safe-b) + 74px); }
+.scn-t { all: unset; cursor: pointer; font: 700 21px/1.2 var(--f-body); color: var(--text); }
+.scn-t:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; border-radius: 4px; }
+.scn-f p { margin: 4px 0 12px; font-size: 15px; line-height: 1.4; min-height: 2.8em; max-width: 36ch; color: var(--text); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.scn-l { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.scn-p { font: 800 25px/1 var(--f-body); color: var(--text); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.scn-p small { font-size: 15px; font-weight: 600; } .scn-p .old { font-size: 16px; font-weight: 600; opacity: .8; }
+.btn.scn-a { flex: 1; max-width: 230px; min-height: 52px; background: var(--text); color: var(--bg); box-shadow: none; text-shadow: none; }
+.scn-d { display: flex; justify-content: center; margin-top: 2px; min-height: 8px; }
+.scn-d button { all: unset; cursor: pointer; display: grid; place-items: center; flex: 0 1 34px; height: 40px; }
+.scn-d button:focus-visible { outline: 3px solid var(--text); outline-offset: -6px; border-radius: 12px; }
+.scn-d i { width: 8px; height: 8px; border-radius: 4px; background: var(--text); opacity: .45; transition: .25s; } .scn-d [aria-current="true"] i { width: 22px; opacity: 1; }
+@media (max-height: 700px) { .scn-f p { display: none; } .scn-t { display: block; margin-bottom: 8px; } }
+.scn-h { position: absolute; top: 0; left: 0; width: 0; height: 100vh; height: 100svh; visibility: hidden; pointer-events: none; }
+#view:has(.scn) { overflow-x: clip; }
+.page:has(.scn) .chip:not(.on) { color: var(--text); }
+/* Couleurs neutres : gris tirés du texte et du fond du thème */
+html:root { --text: #fbf7f4; }
+html.light:root { --text: #1f1a17; }
+html:root { --muted: color-mix(in srgb, var(--text) 74%, var(--bg)); --faint: color-mix(in srgb, var(--text) 56%, var(--bg)); }
+#toast, #cartpill { background: color-mix(in srgb, var(--card) 94%, #000); }
+html.light #toast, html.light #cartpill { background: rgba(255,255,255,.96); }
+.scn-n, .page-title, .brand-name, h1, h2, h3 { font-synthesis: none; }
+html.light .tgchat .bubble { color: #fff; }
+#plist:has(.scn) { display: flow-root; }
+.page:has(.scn) > :not(#plist) { position: relative; z-index: 2; }
