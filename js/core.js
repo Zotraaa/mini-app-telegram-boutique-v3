@@ -484,8 +484,8 @@
   MB.setCode = (code) => { const c = MB.cart(); c.code = code || ""; MB.saveCart(c); };
   // Badges produits prêts à l'emploi et effets proposés
   MB.BADGES = { new: ["Nouveau", "#22c55e"], best: ["Best-seller", "#f59e0b"], limited: ["Édition limitée", "#a855f7"], premium: ["Premium", "#eab308"],
-    maison: ["Fait maison", "#0e9384"], vege: ["Végé", "#4d9f3a"], halal: ["Halal", "#2e8b57"], epice: ["Épicé", "#d8391f"], bio: ["Bio", "#4ade80"] };
-  MB.EFFECTS = ["Sans gluten", "Sans lactose", "Sans porc", "À partager", "Peu épicé", "Très épicé"];
+    indoor: ["Indoor", "#06b6d4"], outdoor: ["Outdoor", "#84cc16"], greenhouse: ["Greenhouse", "#10b981"], bio: ["Bio", "#4ade80"] };
+  MB.EFFECTS = ["Relaxant", "Énergisant", "Créatif", "Sommeil", "Focus", "Bonne humeur", "Anti-stress", "Appétit"];
   MB.badgesHtml = (p, max) => (p.badges || []).filter((b) => MB.BADGES[b]).slice(0, max || 9)
     .map((b) => '<span class="pbadge" style="--bc:' + MB.BADGES[b][1] + '">' + MB.esc(MB.BADGES[b][0]) + "</span>").join("");
   // Stock : produit ou format en rupture

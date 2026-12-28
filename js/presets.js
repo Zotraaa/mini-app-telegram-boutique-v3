@@ -2,7 +2,7 @@
    Champs : accent, accent2, bg, card, op (opacité des cartes), fd / fb (polices titres / texte), mode,
    motion, surface, radius, shadow, glow, bgStyle, film (dégradé de fond), grain, title, icons, grad (dégradé des boutons). */
 window.MB_STYLE_FAMILIES = [
-  ["premium", "Premium"],
+  ["swipe", "Swipe"],
   ["sobre", "Sobres"], ["caractere", "Caractère"], ["retro", "Rétro"], ["doux", "Doux & matière"],
   ["japon", "Japonais"], ["cinema", "Cinéma"], ["commerce", "Commerce"]
 ];
@@ -11,11 +11,59 @@ window.MB_STYLE_FAMILIES = [
   const B = { mode: "dark", op: 0.92, motion: "pro", surface: "solid", radius: "soft", shadow: "elevated", glow: false, bgStyle: "plain", film: null, grain: false, title: "strong", icons: "outline", grad: null };
   const S = (o) => Object.assign({}, B, o);
   // Dégradé de fond « film » : [[couleur, position %], …]
+  /* Styles swipe. nom | mouvement décor titre ton fiche puces prix (contenant) (listes dans scenes-liste.js) | d = nuit, j = jour | police | couleurs | menu */
+  const PREMIUM = `affiche|Affiche|affiche feuilles geant produit base barres simple|d|Unbounded|#8b5cf6 #ff4fa3|bottom
+carrousel|Carrousel|carrousel cercles geant produit base points simple|d|Archivo Black|#8b5cf6 #ff4fa3|bottom
+vitrine|Vitrine|vitrine studio geant produit base points simple|j|Anton|#6d3fe0 #e23a8c|bottom
+s-galerie|Galerie 3D|galerie spots fin profond centre points simple|d|Syne|#b9a5ff #ff7ac0|bottom
+s-cube|Cube|cube grille geant profond base barres simple|d|Orbitron|#38d6ff #8b5cf6|dock
+s-cartes|Pile de cartes|cartes carrelage bloc accent ticket mini simple|d|Alfa Slab One|#0c7a4b #f3b52f|bottom
+s-eventail|Éventail|eventail rayons bombe produit centre points cercle|d|Lilita One|#e0541f #ffc44d|bottom
+s-roue|Grande roue|roue nuages bombe produit centre mini simple|j|Fredoka|#2f8fe0 #ff8a5c|pill
+s-piece|Pièce d'or|piece rayons contour accent centre points simple|d|Cinzel|#8a6414 #ffd876|bottom
+s-orbite|Orbite|orbite etoiles fin profond centre points simple|d|Michroma|#9db4ff #c08bff|dock
+s-tunnel|Hyperespace|tunnel etoiles echo profond base barres simple|d|Audiowide|#7cf0d0 #7a5cff|bottom
+s-pendule|Balancier|pendule fenetre vertical neutre base points etiquette|j|Bodoni Moda|#7a4b2a #c98a4b|bottom
+s-podium|Podium|podium spots geant accent centre barres simple|d|Anton|#5a2bd0 #ffcf4a|bottom
+s-saut|Dessin animé|saut points bombe produit base barres cercle|j|Luckiest Guy|#e2453a #ffb800|bottom
+s-rebond|Rebond|rebond carrelage bloc produit ticket mini simple|d|Bungee|#ff5a3c #ffd23f|bottom
+s-livre|Carte du soir|livre fenetre fin neutre ticket points simple|d|Playfair Display|#c9a06a #e8d5b0|bottom
+s-dechire|Affiche déchirée|dechire rayons bombe produit base barres cercle|d|Rubik Mono One|#e23b2e #ffc52e|bottom
+s-stores|Stores|stores rayures geant produit base barres simple|d|Oswald|#1fa0c9 #ffd166|pill
+s-carreaux|Mosaïque|carreaux cercles contour profond centre mini simple|d|Dela Gothic One|#ff7ab8 #8b5cf6|bottom
+s-relief|Relief 3D|relief studio bloc produit base barres simple|d|Archivo Black|#8b5cf6 #ff4fa3|bottom
+s-coffret|Coffret|coffret nuages fin accent centre points simple|d|DM Serif Display|#0f5a43 #d9b36a|bottom
+s-panneaux|Panneaux|panneaux studio geant produit base points simple|j|Bebas Neue|#e2603a #2f55c9|bottom
+s-travelling|Travelling|travelling vagues geant produit base points simple|j|Krona One|#1b8fb8 #ff8a5c|bottom
+s-iris|Iris|iris cercles contour produit centre barres simple|d|Righteous|#d6337c #ffb84d|bottom
+s-mur|Mur de cartes|mur feuilles geant neutre base points simple|d|Archivo Black|#8b5cf6 #ff4fa3|bottom
+s-soleil|Soleil couchant|affiche vagues contour produit centre barres simple|j|Abril Fatface|#e8683a #c2358a|bottom
+s-neon|Néon|carrousel grille contour profond centre points simple|d|Chakra Petch|#ff3df0 #22e0ff|dock
+s-nuit|Nuit étoilée|pendule etoiles geant profond centre mini simple|d|Unbounded|#f2d16b #8b9cff|bottom
+s-marche|Marché|mur carrelage geant produit base points simple|j|Lilita One|#2f9e5b #ffb52e|bottom
+s-defile|Défilé|affiche spots bande profond ticket barres simple|d|Big Shoulders Display|#ffffff #ff4d5e|bottom
+s-journal|Journal|livre points vertical neutre base points etiquette|j|DM Serif Display|#1b1b1b #c0392b|bottom
+s-magazine|Magazine|galerie studio vertical neutre base barres simple|j|Syne|#2b2bd6 #ff5a36|pill
+s-jungle|Jungle|relief feuilles echo accent centre points simple|d|Staatliches|#14703f #c6e05a|bottom
+s-flipper|Flipper|rebond grille bande profond centre points simple|d|Press Start 2P|#ffe14d #ff3d7f|bottom
+s-bulle|Bulle|orbite nuages bombe produit centre mini simple|j|Fredoka|#8a6cf0 #ff86b6|pill
+s-velours|Velours|coffret rayures fin accent centre points etiquette|d|Cormorant Garamond|#7a1230 #e2b872|bottom
+s-ticket|Ticket|cartes rayures bande produit ticket barres etiquette|d|Staatliches|#d2432a #ffd27a|bottom
+s-vinyle|Vinyle|piece cercles echo neutre base mini simple|d|Righteous|#ff9d3c #e2477a|bottom
+s-aube|Au-dessus des nuages|tunnel nuages fin produit base points simple|j|Marcellus|#5d7fd6 #f0a37a|bottom
+s-collage|Collage|dechire points bloc neutre ticket barres cercle|j|Permanent Marker|#e0342b #1f4fd8|bottom
+s-bocal|Bocal en verre|coffret studio fin produit base barres simple bocal|d|Unbounded|#2f9e5b #f3b52f|bottom
+s-pochon|Pochon street|coffret points geant neutre ticket mini etiquette sachet|j|Archivo Black|#121214 #e0342b|bottom
+s-pot|Pot signature|coffret studio geant produit base points simple pot|d|Anton|#8b5cf6 #ff4fa3|bottom
+s-metal|Boîte métal|coffret fenetre fin neutre centre mini simple metal|j|Playfair Display|#1f4d3a #c9a06a|pill
+s-etui|Étui carton|coffret grille contour profond centre barres simple etui|d|Syne|#38d6ff #8b5cf6|dock
+s-petitpot|Petit pot|coffret cercles bombe produit base mini cercle plat|j|Lilita One|#e0862b #6d3fe0|bottom`.split("\n").map((l) => {
+    const [id, n, sc, jour, fd, col, nav] = l.split("|"), [accent, accent2] = col.split(" "), j = jour === "j";
+    return S({ id, n, scene: sc.split(" "), nav, jour: j, fam: sc.startsWith("mur ") ? "commerce" : "swipe", accent, accent2, bg: j ? "#f6f3fb" : "#0d0d1f", card: j ? "#ffffff" : "#1a1a2e", fd, fb: "Manrope", mode: j ? "light" : "dark", radius: "round", shadow: j ? "soft" : "none", motion: "studio" });
+  });
   window.MB_STYLES = [
     /* ---------- Premium : un produit en grand, le fond suit sa couleur ---------- */
-    S({ id: "affiche", n: "Affiche", fam: "premium", accent: "#d8391f", accent2: "#ffb81f", bg: "#1a0d09", card: "#2b1711", fd: "Unbounded", fb: "Inter", radius: "round", shadow: "none", motion: "studio", icons: "filled" }),
-    S({ id: "carrousel", n: "Carrousel", fam: "premium", accent: "#1f6fc0", accent2: "#ffb81f", bg: "#0a1220", card: "#13213a", fd: "Archivo Black", fb: "Inter", radius: "pill", shadow: "none", motion: "studio", icons: "filled" }),
-    S({ id: "vitrine", n: "Vitrine", fam: "premium", accent: "#1d5c4a", accent2: "#b4552d", bg: "#f3f1ee", card: "#ffffff", fd: "Anton", fb: "Inter", mode: "light", radius: "round", shadow: "soft", motion: "studio" }),
+    ...PREMIUM,
     /* ---------- Sobres ---------- */
     S({ id: "swiss", n: "Suisse minimal", fam: "sobre", accent: "#e3241b", accent2: "#111111", bg: "#f4f4f2", card: "#ffffff", fd: "Inter", fb: "Inter", mode: "light", radius: "square", shadow: "none", surface: "outline", motion: "sober" }),
     S({ id: "mono", n: "Monochrome", fam: "sobre", accent: "#111111", accent2: "#555555", bg: "#fafafa", card: "#ffffff", fd: "Space Grotesk", fb: "Inter", mode: "light", radius: "soft", shadow: "none", surface: "outline", motion: "sober" }),
@@ -87,6 +135,8 @@ window.MB_STYLE_FAMILIES = [
     S({ id: "bio", n: "Boutique bio", fam: "commerce", accent: "#6b8e23", accent2: "#c67b5c", bg: "#f7f3ea", card: "#ffffff", fd: "Young Serif", fb: "Nunito", mode: "light", radius: "round", shadow: "soft", surface: "paper", grain: true, motion: "spring" }),
     S({ id: "street", n: "Street", fam: "commerce", accent: "#ff3d00", accent2: "#ffea00", bg: "#0d0d0d", card: "#1a1a1a", fd: "Bebas Neue", fb: "Barlow", radius: "square", shadow: "offset", surface: "solid", title: "strong", motion: "pro", icons: "filled" }),
     S({ id: "premium", n: "Premium noir", fam: "commerce", accent: "#d4af37", accent2: "#f5f5f5", bg: "#0a0a0a", card: "#151515", fd: "Tenor Sans", fb: "Inter", radius: "soft", shadow: "none", surface: "outline", motion: "pro", title: "editorial" }),
+    S({ id: "cali", n: "Dispensaire californien", fam: "commerce", accent: "#f97316", accent2: "#14b8a6", bg: "#fff7ed", card: "#ffffff", fd: "Gabarito", fb: "Outfit", mode: "light", radius: "round", shadow: "soft", surface: "solid", motion: "spring", icons: "duotone" }),
+    S({ id: "amsterdam", n: "Coffee shop d'Amsterdam", fam: "commerce", accent: "#e4572e", accent2: "#29335c", bg: "#f3ead7", card: "#fffaf0", fd: "Alfa Slab One", fb: "Karla", mode: "light", radius: "soft", shadow: "offset", surface: "solid", grain: true, motion: "spring" }),
     S({ id: "mint", n: "Menthe fraîche", fam: "commerce", accent: "#10b981", accent2: "#0ea5e9", bg: "#0b1513", card: "#122420", fd: "Urbanist", fb: "Urbanist", radius: "round", shadow: "none", surface: "solid", motion: "spring" }),
     S({ id: "night-shop", n: "Épicerie de nuit", fam: "commerce", accent: "#a3e635", accent2: "#f472b6", bg: "#0c0a12", card: "#16131f", fd: "Krona One", fb: "Onest", radius: "soft", shadow: "none", surface: "solid", glow: true, motion: "neon" })
   ];
@@ -117,7 +167,6 @@ window.MB_STYLE_FAMILIES = [
   /* ---------- Mise en page propre à chaque style : nav, indicateur, accueil, catalogue, carte, fiche, effets ----------
      Effets : t = bandeau qui défile, w = mots qui s'allument, s = cartes empilées, c = compteurs, p = parallaxe, i = italique */
   const L = {
-    affiche: "bottom fill banner affiche overlay sheet -", carrousel: "bottom dot center carrousel top sheet -", vitrine: "bottom line editorial vitrine top top -",
     swiss: "top line editorial index text split -", mono: "text line editorial list side top -", apple: "bottom glass center grid top sheet c",
     "apple-dark": "pill fill center rows top sheet c", material: "bottom fill banner grid top top -", fluent: "left line editorial list side split -",
     eink: "menu none poster menu text top wi", editorial: "text line poster mosaic overlay split iw", "cinema-dark": "pill glass banner rows overlay sheet tp",
@@ -145,8 +194,12 @@ window.MB_STYLE_FAMILIES = [
     f: ["cinema-dark", "aurora", "shinonome", "hotaru", "kuroshio", "tokyo", "seoul", "liquid", "y2k", "vaporwave", "botan", "kintsugi", "nordic", "momiji", "cali", "night-shop"],
     m: ["neobrutal", "memphis", "street", "arcade", "y2k", "vaporwave", "cali", "amsterdam", "hotaru", "kuroshio", "pixel", "seventies", "bio", "night-shop", "softui", "apple"],
     r: ["apple", "apple-dark", "softui", "cali", "bio", "pharma", "mint", "clay", "seventies", "neobrutal", "kuroshio", "hotaru", "aurora", "cinema-dark", "street", "momiji", "graphite", "material"] };
+  // Tout est mis de base : le vendeur n'a rien à faire, et il coupe s'il n'en veut pas
+  const AUTO = { halo: ["minis", "studio"], studio: ["fumee", "studio"], feuilles: ["feuilles", "serre"], fenetre: ["feuilles", "soleil"], rayons: ["minis", "or"], nuages: ["feuilles", "soleil"], spots: ["fumee", "or"], grille: ["fumee", "neon"], points: ["minis", "studio"], rayures: ["cristaux", "or"], etoiles: ["cristaux", "froid"], cercles: ["minis", "studio"], vagues: ["feuilles", "soleil"], carrelage: ["minis", "froid"] };
+  const LUM = { "s-soleil": "soleil", "s-bocal": "soleil", "s-pot": "neon", "s-relief": "soleil", "s-iris": "neon", "s-carreaux": "neon", "s-coffret": "or", "s-velours": "or", "s-vinyle": "soleil", "s-podium": "neon" };
+  const AMB = { "s-neon": "pluie", "s-cube": "pluie", "s-iris": "fumee",  affiche: "feuilles", "s-coffret": "fumee", "s-velours": "cristaux", "s-bocal": "melange", "s-pochon": "fumee", "s-pot": "minis", "s-metal": "feuilles", "s-etui": "cristaux", "s-petitpot": "minis", "s-relief": "minis", "s-jungle": "feuilles", "s-defile": "fumee", "s-nuit": "cristaux", "s-podium": "fumee" };
   window.MB_STYLES.forEach((s) => {
-    const v = (L[s.id] || "bottom glass center grid top top -").split(" ");
+    const v = (s.scene ? s.nav + " glass center " + s.scene[0] + " top top -" : L[s.id] || "bottom glass center grid top top -").split(" ");
     let f = v[6] || "";
     Object.keys(EXTRA).forEach((k) => { if (EXTRA[k].includes(s.id)) f += k; });
     // Détails de l'accueil et des listes, variés d'un style à l'autre
@@ -166,5 +219,7 @@ window.MB_STYLE_FAMILIES = [
     s.layout = Object.assign(more, { nav: v[0], navInd: v[1], home: v[2], catLayout: v[3], pcard: v[4], product: v[5],
       fx: { ticker: f.includes("t"), words: f.includes("w"), stack: f.includes("s"), counters: f.includes("c"), parallax: f.includes("p"), italic: f.includes("i"),
         type: f.includes("y"), float: f.includes("f"), socialsMq: f.includes("m"), reviewsMq: f.includes("r") } });
+    if (s.scene) ["catLayout", "decor", "titre", "ton", "fiche", "puces", "prix", "contenant"].forEach((k, i) => (s.layout[k] = s.scene[i] || "coffret"));
+    if (s.scene) { const D = AUTO[s.scene[1]] || ["cristaux", "studio"]; s.layout.ambiance = AMB[s.id] || D[0]; s.layout.lumiere = LUM[s.id] || D[1]; }
   });
 })();

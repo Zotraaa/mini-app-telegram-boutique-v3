@@ -181,16 +181,17 @@
     if (ui.order) return confirmView(el);
     const d0 = MB.cartDetail();
     if (!d0.lines.length) { MB.go("#/cart"); return; }
-    const form = ui.form || (ui.form = { pseudo: "", note: "", adult: true });
+    const form = ui.form || (ui.form = { pseudo: "", note: "", adult: false });
     el.innerHTML =
       '<button class="back glass" id="bk">' + MB.ICON.back + "Panier</button>" +
       '<h1 class="page-title">Finaliser la commande</h1>' +
       (MB.closedNow() ? '<div class="closed-banner">' + MB.deco("🌙") + t(MB.closedText()) + (MB.cfg.shop.closed.block ? "<br><small>Les commandes sont en pause.</small>" : "") + "</div>" : "") +
       '<div class="blk glass" style="margin-top:0"><h3>Mode de réception</h3><div class="opt-row" id="modes"></div><div id="zbox"></div></div>' +
       '<div class="blk glass">' +
-      '<label class="field" style="margin:0"><span>Note (optionnel)</span><textarea class="inp" id="nt" maxlength="500" placeholder="Heure, allergie, sans oignons…">' + esc(form.note) + "</textarea></label></div>" +
+      '<label class="field" style="margin:0"><span>Note (optionnel)</span><textarea class="inp" id="nt" maxlength="500" placeholder="Créneau, précisions, point de rendez-vous…">' + esc(form.note) + "</textarea></label></div>" +
       ((MB.cfg.codes || []).some((c) => MB.promoActive(c)) ? '<div class="blk glass"><h3>Code promo</h3><div class="row"><input class="inp grow" id="code" maxlength="24" placeholder="Ex. BIENVENUE" autocapitalize="characters" value="' + esc(d0.cart.code || "") + '"><button class="btn sm" id="codeOk" style="min-height:48px">Appliquer</button></div><p class="code-msg" id="codeMsg"></p></div>' : "") +
       '<div class="totals glass" id="tot"></div>' +
+      '<label class="check glass" style="margin-top:14px"><input type="checkbox" id="adult"' + (form.adult ? " checked" : "") + '><span class="box"></span><span>Je confirme avoir 18 ans ou plus.</span></label>' +
       '<div class="stack"><button class="btn block" id="send">Envoyer ma commande</button></div><p class="warn-hint" id="why"></p>' +
       '<p class="hint">' + (canPrefill() ? "La conversation de la boutique s'ouvre avec ta commande déjà écrite. Il te restera à appuyer sur envoyer." : "Ta commande est copiée et la conversation de la boutique s'ouvre. Il te restera à la coller et à l'envoyer.") + "</p>";
     $("#modes", el).innerHTML = modesHtml(d0.cart.serviceId);
@@ -215,6 +216,7 @@
       $("#code", el).addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); apply(); } });
     }
     $("#nt", el).oninput = (e) => (form.note = e.target.value);
+    $("#adult", el).onchange = (e) => { form.adult = e.target.checked; paint(); };
     $("#bk", el).onclick = () => MB.go("#/cart", "back");
     $("#send", el).onclick = async () => {
       if ($("#send", el).disabled) return;

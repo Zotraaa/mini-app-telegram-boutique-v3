@@ -82,7 +82,7 @@
       (MB.closedNow() ? '<div class="closed-banner rv">' + MB.deco("🌙") + t(MB.closedText()) + (c.shop.closed.block ? "<br><small>Les commandes sont en pause, tu peux quand même regarder le catalogue.</small>" : "") + "</div>" : "") +
       c.shop.sections.filter((x) => x.on || (x.id === "reviews" && fx.reviewsMq)).map((x) => SEC[x.id] ? SEC[x.id]() : "").join("") +
       (fx.counters ? MB.countersHtml() : "") +
-      "";
+      '<p class="foot">Réservé aux 18 ans et plus.</p>';
     $$(".svc-grid .svc", el).forEach((x, i) => x.style.setProperty("--i", i));
     if (MB.fitName) MB.fitName($(".hero .shop-name", el));
     if (MB.accentTitles) MB.accentTitles(el);

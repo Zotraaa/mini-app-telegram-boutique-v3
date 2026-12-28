@@ -2,22 +2,31 @@
    Tout est dessiné par le code (aucune image à télécharger) dans un <canvas>, à 60 images/s. */
 (function () {
   const ITEMS = [
-    ["star", "Étoiles"], ["sparkle", "Étincelles"], ["snow", "Flocons"]
+    ["leaf", "Feuilles"], ["bud", "Têtes"], ["hash", "Shit"], ["paper", "Feuilles à rouler"], ["grinder", "Grinder"],
+    ["tray", "Plateau"], ["joint", "Pré-roulés"], ["smoke", "Fumée"], ["star", "Étoiles"], ["sparkle", "Étincelles"], ["snow", "Flocons"]
   ];
   const LOOKS = [["line", "Dessin"], ["cartoon", "Dessin animé"], ["real", "Réaliste"]];
   const MOTIONS = { fall: "Qui tombent", rain: "En pluie", rise: "Qui montent", drift: "Au vent", burst: "Qui éclatent", orbit: "En ronde", float: "Qui flottent", pop: "Qui apparaissent" };
   // [nom, mouvement, objets, style, quantité]
   const P = [
-    ["Neige douce", "fall", ["snow"], "line", 40],
-    ["Tempête de neige", "rain", ["snow"], "line", 90],
-    ["Ciel étoilé", "float", ["star", "sparkle"], "real", 40],
-    ["Étoiles filantes", "rain", ["sparkle"], "real", 18],
-    ["Pluie d'étoiles", "fall", ["star"], "cartoon", 35],
-    ["Paillettes", "burst", ["sparkle"], "real", 60],
-    ["Constellation", "orbit", ["star"], "line", 24],
-    ["Flocons dessinés", "fall", ["snow"], "cartoon", 30],
-    ["Bulles d'étoiles", "rise", ["star", "sparkle"], "cartoon", 30],
-    ["Feu d'artifice", "burst", ["sparkle", "star"], "real", 70]
+    ["Neige douce", "fall", ["snow"], "line", 40], ["Tempête de neige", "rain", ["snow"], "line", 90], ["Ciel étoilé", "float", ["star", "sparkle"], "real", 40],
+    ["Étoiles filantes", "rain", ["sparkle"], "real", 18], ["Pluie d'étoiles", "fall", ["star"], "cartoon", 35], ["Paillettes", "burst", ["sparkle"], "real", 60],
+    ["Constellation", "orbit", ["star"], "line", 24], ["Flocons dessinés", "fall", ["snow"], "cartoon", 30], ["Feuilles qui tombent", "fall", ["leaf"], "real", 26],
+    ["Pluie de feuilles", "rain", ["leaf"], "cartoon", 45], ["Feuilles au vent", "drift", ["leaf"], "real", 22], ["Bouquet qui éclate", "burst", ["leaf"], "cartoon", 40],
+    ["Ronde de feuilles", "orbit", ["leaf"], "line", 16], ["Feuilles dessinées", "float", ["leaf"], "line", 20], ["Jardin", "float", ["leaf", "bud"], "real", 26],
+    ["Têtes qui tombent", "fall", ["bud"], "real", 24], ["Pluie de têtes", "rain", ["bud"], "cartoon", 40], ["Récolte", "burst", ["bud", "leaf"], "real", 44],
+    ["Têtes en ronde", "orbit", ["bud"], "cartoon", 14], ["Têtes qui flottent", "float", ["bud"], "real", 18], ["Morceaux qui tombent", "fall", ["hash"], "real", 22],
+    ["Pluie de shit", "rain", ["hash"], "cartoon", 36], ["Plaquettes qui flottent", "float", ["hash"], "real", 14], ["Éclats", "burst", ["hash"], "cartoon", 34],
+    ["Feuilles à rouler au vent", "drift", ["paper"], "real", 18], ["Papiers qui tombent", "fall", ["paper"], "cartoon", 24], ["Carnet qui s'envole", "burst", ["paper"], "line", 26],
+    ["Grinders qui tombent", "fall", ["grinder"], "real", 16], ["Grinders en ronde", "orbit", ["grinder"], "cartoon", 10], ["Grinders qui flottent", "float", ["grinder"], "line", 12],
+    ["Plateaux qui flottent", "float", ["tray"], "cartoon", 10], ["Plateaux qui tombent", "fall", ["tray"], "real", 12], ["Pré-roulés qui tombent", "fall", ["joint"], "real", 20],
+    ["Pluie de pré-roulés", "rain", ["joint"], "cartoon", 32], ["Pré-roulés en ronde", "orbit", ["joint"], "line", 12], ["Pré-roulés qui flottent", "float", ["joint"], "real", 14],
+    ["Fumée qui monte", "rise", ["smoke"], "real", 26], ["Nuage doux", "float", ["smoke"], "real", 20], ["Fumée et étincelles", "rise", ["smoke", "sparkle"], "real", 30],
+    ["Le kit complet", "fall", ["leaf", "bud", "hash", "paper", "grinder", "joint"], "cartoon", 36], ["Kit dessiné", "float", ["leaf", "bud", "paper", "grinder", "joint"], "line", 24],
+    ["Kit réaliste", "burst", ["bud", "hash", "joint", "grinder", "leaf"], "real", 40], ["Session", "rise", ["smoke", "joint", "leaf"], "real", 26],
+    ["Atelier roulage", "drift", ["paper", "grinder", "tray", "joint"], "cartoon", 22], ["Vitrine", "orbit", ["bud", "hash", "joint", "grinder"], "real", 14],
+    ["Pop CBD", "pop", ["leaf", "bud", "joint", "hash"], "cartoon", 30], ["Bulles d'étoiles", "rise", ["star", "sparkle"], "cartoon", 30],
+    ["Neige et feuilles", "fall", ["snow", "leaf"], "real", 34], ["Nuit étoilée et feuilles", "float", ["star", "leaf", "sparkle"], "real", 30], ["Feu d'artifice", "burst", ["sparkle", "star"], "real", 70]
   ];
   window.MB_INTROS = P.map((x, i) => ({ id: "i" + (i + 1), n: x[0], motion: x[1], items: x[2], look: x[3], count: x[4] }));
   window.MB_INTRO_ITEMS = ITEMS; window.MB_INTRO_LOOKS = LOOKS; window.MB_INTRO_MOTIONS = MOTIONS;

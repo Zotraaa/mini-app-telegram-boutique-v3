@@ -1,0 +1,3 @@
+detourage.onnx : modèle U²-Net « u2netp » (Xuebin Qin et al., https://github.com/xuebinqin/U-2-Net), licence Apache 2.0.
+Texte de la licence : https://www.apache.org/licenses/LICENSE-2.0
+Moteur chargé à la demande : ONNX Runtime Web (Microsoft), licence MIT.

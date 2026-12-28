@@ -266,3 +266,29 @@ details.manual > .card { margin: 0 10px 10px; }
 html.light .todo > button[data-todo] { border-color: rgba(30,20,70,.12); }
 #panel { scroll-margin-top: 12px; }
 .todo button small { display: block; margin-top: 2px; font-size: 12.5px; font-weight: 400; opacity: .7; }
+/* Enlever le fond */
+.det { max-height: calc(100svh - 24px); overflow-y: auto; }
+.det-m { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.det-m button { font: inherit; color: var(--text); text-align: left; padding: 10px 12px; border-radius: 14px; border: 1px solid var(--line2); background: none; cursor: pointer; }
+.det-m b, .det-m small { display: block; } .det-m small { font-size: 12.5px; color: var(--muted); }
+.det-m [aria-pressed="true"] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 24%, transparent); }
+.det-v { position: relative; height: min(300px, 38svh); margin: 12px 0 8px; border-radius: 16px; background: #6d3fe0; overflow: hidden; }
+.det-v .av, .det-v .ap { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; } .det-v .av { visibility: hidden; }
+.det-v.orig .av { visibility: visible; } .det-v.orig .ap { visibility: hidden; }
+.det-w:not(:empty) { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); white-space: nowrap; padding: 8px 14px; border-radius: 99px; background: rgba(13,13,31,.88); color: #fff; font-size: 14px; }
+.det-f { display: flex; align-items: center; gap: 4px; } .det-f button { cursor: pointer; min-height: 44px; background: none; border: 0; color: var(--text); font: 600 14px var(--f-body); }
+.det-f [data-f] { width: 40px; display: grid; place-items: center; padding: 0; } .det-f [data-f]::before { content: ""; width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--line2); background: var(--c); }
+.det-f [data-f="#6d3fe0"] { --c: #6d3fe0; } .det-f [data-f="#f4f1fc"] { --c: #f4f1fc; } .det-f [data-f="#0d0d1f"] { --c: #0d0d1f; }
+.det-o { margin-left: auto; text-decoration: underline; text-underline-offset: 3px; }
+.dlg .det-c { min-height: 2.7em; margin: 2px 0 6px; font-size: 13.5px; color: var(--text); }
+.det-r { display: grid; grid-template-columns: 104px 1fr; align-items: center; min-height: 40px; font-size: 14px; } .det-r[hidden] { display: none; } .det-r input { width: 100%; accent-color: var(--accent); }
+.det button:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+
+/* Styles premium : vraie capture de la boutique */
+.sty.sty-img { padding: 0; gap: 0; background: var(--card-solid); color: var(--text); overflow: hidden; }
+.sty-img img { width: 100%; aspect-ratio: 13 / 19; object-fit: cover; object-position: 50% 30%; display: block; }
+.sty-img b { padding: 9px 10px; font-size: 13px; line-height: 1.2; }
+.sty-grp { margin: 12px 0; } .sty-fams[hidden] { display: none; }
+.emb { max-height: calc(100svh - 32px); overflow-y: auto; } .emb-v { height: min(260px, 34svh); } .emb-f { margin: 10px 0; } .emb .stack { margin-top: 14px; }
+.emb-c { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 4px 0 12px; } .emb-c label { display: grid; gap: 4px; justify-items: center; font-size: 13px; } .emb-c input { width: 100%; height: 44px; padding: 0; border: 0; background: none; } .emb-l { gap: 10px; min-height: 44px; }
+.sty-eff { margin-top: 14px; display: grid; gap: 4px; }

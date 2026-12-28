@@ -1,0 +1,188 @@
+BOUTIQUE MINI-APP TELEGRAM — MODE D'EMPLOI
+==========================================
+
+Le dossier contient DEUX pages :
+   - index.html               → la boutique, pour les clients (aucun accès admin dedans)
+   - gestion.html              → l'espace vendeur (admin), à garder pour toi
+
+0. AVANT TOUT : RENOMME LA PAGE ADMIN
+   - Renomme gestion.html avec un nom que personne ne peut deviner,
+     par exemple gestion-8fq3w7tz2m.html (lettres et chiffres au hasard, sans espace).
+   - Fais-le pour chaque nouvelle boutique : chaque vendeur a son propre nom secret.
+   - Ce lien n'est donné QU'AU VENDEUR. Il n'apparaît nulle part dans la boutique.
+
+1. METTRE LE SITE EN LIGNE (Netlify, gratuit)
+   - Va sur app.netlify.com/drop (crée un compte gratuit si besoin).
+   - Glisse-dépose TOUT ce dossier dans la page.
+   - Tu obtiens un lien du type https://nom-au-hasard.netlify.app
+       · lien de la boutique (clients) : https://nom-au-hasard.netlify.app
+       · lien admin (vendeur seul)     : https://nom-au-hasard.netlify.app/gestion-xxxx.html
+   - Dans Netlify → Site configuration → Change site name : tu peux choisir un nom plus joli.
+
+2. CRÉER TON BOT TELEGRAM (coquille vide)
+   - Dans Telegram, ouvre @BotFather → /newbot → choisis un nom.
+   - /mybots → ton bot → Bot Settings → Menu Button → colle le lien de la BOUTIQUE (pas l'admin).
+   - Le bot ne répond à rien : il sert juste à ouvrir la boutique.
+   - Ne mets JAMAIS le token du bot dans le site.
+
+3. GÉRER TA BOUTIQUE
+   - Ouvre le lien admin → mot de passe de démo : lunari-demo
+     (change-le tout de suite dans Admin → Contact ; il est enregistré sous forme d'empreinte,
+     jamais en clair).
+   - Tout se règle là : logo, couleurs, polices, émojis, animation d'ouverture, produits,
+     prix, services, réseaux, liens de contact, avis…
+   - Bouton « Voir la boutique » en haut de l'admin pour vérifier le rendu.
+   - Tes modifications s'appliquent tout de suite SUR TON APPAREIL seulement.
+
+4. PUBLIER TES MODIFICATIONS (important)
+   - Admin → Publier → bouton « Publier » : un fichier du type
+     boutique-v0.0.1_27-12-2026_15h20.zip est téléchargé. Le numéro monte à chaque publication.
+     C'est ton site complet, déjà prêt (pages, réglages, photos, et les vidéos dans media/).
+   - Ne le décompresse pas. Netlify → ton site → « Drop new files » → glisse le zip.
+   - Les vidéos ne sont téléchargées par un client que quand il ouvre la fiche du produit :
+     l'appli s'ouvre vite même avec beaucoup de vidéos.
+   - Tes clients voient la nouvelle version à leur prochaine ouverture.
+
+5. SAUVEGARDER
+   - Pas besoin pour publier : modifie, « Publier », puis glisse le nouveau zip.
+   - Admin → Publier → « Exporter » : télécharge une copie de tous tes réglages. Garde-la en lieu sûr.
+   - « Importer » : remet cette copie, sur un autre appareil ou si tu as perdu tes réglages.
+
+6. COMMANDES
+   - Le message est court : un début (« Yo 👋 je voudrais commander : »), une ligne par produit
+     (nom, quantité, prix), le total, le mode de réception, puis une fin (« Merci le boss 🙏 »).
+     Le début et la fin se changent dans Admin → Boutique → Message de commande.
+   - Le client remplit son panier et appuie sur « Envoyer ma commande ».
+   - Le message est copié ET la conversation choisie s'ouvre chez lui
+     (Admin → Contact → « Recevoir les commandes ici » sous le lien voulu).
+   - Telegram et WhatsApp : le récap est déjà écrit, il appuie sur envoyer.
+     Autres messageries : il colle le message puis l'envoie.
+   - Vous réglez le paiement dans la même conversation.
+
+6 bis. COMPTE CLIENT (Admin → Boutique → Compte client)
+   - Ouvre ta boutique avec le bouton de ton bot Telegram : le client est reconnu sans se connecter.
+     Il voit son prénom, sa photo, ses commandes, leur total et un bouton « Recommander ».
+   - Ses 30 dernières commandes sont gardées sur son compte Telegram. Il peut les effacer.
+     Toi, tu ne les vois pas : tes commandes arrivent toujours en message.
+   - Une commande est notée quand le client ouvre le message à envoyer. Ce n'est pas une preuve de
+     paiement ni d'envoi : seul le message reçu compte.
+   - Si le lien est ouvert dans un navigateur, il n'y a ni prénom ni photo, et l'historique reste sur l'appareil.
+
+6 ter. UNIQUEMENT DANS TELEGRAM (Admin → Boutique)
+   - Activé au départ dans les boutiques livrées. Mets juste le nom de ton bot (@ton_bot), puis publie.
+   - Dans un navigateur, on voit seulement que la boutique s'ouvre dans Telegram.
+   - « Bouton vers mon bot » : allumé, la page mène à ton bot. Coupé, elle ne le montre pas, et son
+     lien n'est plus dans le site.
+   - Ta page de gestion s'ouvre toujours dans un navigateur, et « Voir la boutique » marche depuis elle.
+   - Ça arrête un lien partagé, pas quelqu'un qui sait lire le code d'un site. Et si on partage
+     le lien du bot, il s'ouvre pour tout le monde sur Telegram. Ne mets rien de confidentiel.
+
+7. PROMOS (Admin → Promos)
+   - « Première commande » (-X % sur la première commande) : une fois par compte Telegram, même si
+     le client change de téléphone. Si la boutique est ouverte hors de Telegram, c'est une fois par appareil.
+     « Valable sur » : tous les modes de réception, ou un seul (ex. l'envoi, payé en ligne, pour ne pas
+     avoir de monnaie à rendre). Dans les boutiques livrées : -10 % sur l'envoi dès 50 €, activé de base.
+   - Réduction en % sur toute la boutique ou sur une catégorie (ex. -10 % sur le hash).
+   - Frais de livraison offerts sur un mode ou tous, avec ou sans minimum d'achat.
+   - Cadeau dès un montant : 100 € = 1 g offert, 200 € = 2 g offert… (le plus haut palier atteint s'applique).
+   - Durée : sans fin, 24 h, 48 h ou 7 jours. Une promo terminée disparaît toute seule.
+   - Pour un seul produit : Produits → le produit → Promo (étiquette + baisse en %).
+   - Les réductions ne se cumulent pas : la plus forte s'applique. L'ancien prix est barré,
+     le panier et le message de commande utilisent le prix réduit.
+   - La bannière de l'accueil résume les promos actives ; sans promo, elle ne s'affiche pas.
+   - Les 2 paliers cadeaux et la promo « Live Badder » sont des exemples de démo : supprime-les.
+
+8. AUTRES RÉGLAGES UTILES
+   - Vidéo en premier visuel d'un produit (sans image principale) : une fenêtre propose de choisir
+     l'image d'aperçu en glissant le doigt sur la frise de la vidéo, puis de cadrer la vignette
+     (glisser pour centrer, pincer ou zoomer). Boutons « Changer l'aperçu » et « Recadrer » ensuite.
+   - Image principale : à l'import, on peut cadrer la vignette ; l'image d'origine est gardée
+     (bouton « Recadrer » pour changer d'avis, « Garder tel quel » pour l'image entière).
+   - Vidéos : jusqu'à 3 minutes, même en 4K filmé à l'iPhone. Une vidéo lourde est compressée
+     automatiquement en 1080p (environ 20 Mo par minute) ; garde la page ouverte pendant la
+     compression (elle dure à peu près le temps de la vidéo). Option « Garder le son ».
+   - Chez le client, une vidéo démarre toujours sans son, avec un bouton 🔇/🔊 pour l'activer.
+     Le bouton « 🔊 Son / 🔇 Son coupé » de la galerie coupe le son d'une vidéo pour de bon.
+   - Rupture de stock : Produits → le produit → « En rupture de stock », ou « Épuisé » sur un seul format.
+   - Vacances : Boutique → « Fermeture exceptionnelle » (date de retour, message, blocage des commandes).
+   - Commande minimum et zones de livraison (un frais par zone) : onglet Services.
+   - Codes promo (ex. BIENVENUE = -10 %) : onglet Promos.
+     Les codes sont lisibles par quelqu'un qui fouille le site : garde-les pour de petites remises.
+   - Ambiances toutes faites et mode clair / sombre : onglet Thème.
+   - Ordre des sections de l'accueil : onglet Boutique.
+   - Badges (Nouveau, Best-seller…), effets, « Dupliquer » : dans la fiche du produit.
+   - « Modifier tous les prix » : bouton en haut de l'onglet Produits.
+
+9. STYLES ET PERSONNALISATION AVANCÉE (Admin → Thème)
+   - Deux familles : « Style swipe » (44 styles : un produit en grand, on glisse, le contenant s'ouvre)
+     et « Style classique » (64 styles : liste, grille, vignettes).
+   - « Jour ou nuit » : selon le style, toujours jour, ou toujours nuit.
+   - « Effets » (fumée, feuilles, lumières…) : activés de base, un bouton coupe tout.
+   - « Écrire sur mes contenants » : forme, textes, couleurs, police, logo, ou ta propre image d'étiquette.
+     Pour un seul produit : Produits → le produit → « Contenant ».
+   - Pour un beau rendu, détoure la photo du produit (Basique ou Premium) : sans ça, elle reste un rectangle.
+   - Touche un style pour l'essayer sur toute la page, puis « Garder » ou « Revenir ».
+     « Revenir à mon style d'avant » remet le style précédent.
+   - Les 8 ambiances d'origine sont toujours là et remettent le rendu de base.
+   - Style avancé : mouvement (néon, ressort physique, fluide pro, sobre, aucun), matière des cartes
+     (verre, plein, bordure fine, papier, relief doux), arrondis, ombres, fond (halo, uni, dégradé film,
+     grain), titres, densité, icônes du menu, affichage du catalogue (grille, liste, grande carte),
+     prix (compteur, odomètre, fixe), lueurs néon, grain, respect du réglage « Réduire les animations ».
+   - « Remettre les réglages d'origine » revient au rendu de base.
+
+10. MISE EN PAGE ET MODE NUIT / JOUR (Admin → Thème)
+   - Les 62 styles s'ouvrent en mode nuit (plus doux pour les yeux). Le bouton Sombre / Clair
+     passe le style choisi en version jour, et inversement, sans perdre le reste.
+   - Chaque style a sa propre structure : deux boutiques avec deux styles différents ne se
+     ressemblent pas. La carte « Mise en page » permet aussi de tout choisir à la main :
+       Navigation : barre en bas, pilule flottante, dock, barre en haut, onglets texte,
+                    rail à gauche, rail à droite, menu plein écran façon carte de restaurant.
+       Indicateur d'onglet : verre liquide, trait qui s'étire, point qui saute, goutte d'encre,
+                    pilule pleine, aucun.
+       Accueil : centré, éditorial, bannière, vitrine qui défile, affiche, index.
+       Catalogue : grille, liste, grande carte, mosaïque, rangées par catégorie, menu de
+                    restaurant, index numéroté, défilement.
+       Cartes produit : photo en haut, photo à gauche, texte sur la photo, polaroid, ticket, texte seul.
+       Fiche produit : photo en haut, fiche qui glisse sur la photo, côte à côte, galerie.
+   - Effets au défilement (à cocher) : bandeau qui défile, mots qui s'allument, texte qui
+     s'écrit tout seul (slogan et exemples dans la recherche), étoile qui flotte et ciel étoilé,
+     réseaux en bande qui défile, avis qui défilent (ordre différent à chaque visite),
+     modes de réception empilés, compteurs qui montent, parallaxe de l'en-tête, mot en italique.
+   - « Surprends-moi » tire une mise en page au hasard ; « Structure d'origine » remet la base.
+   - Le défilement automatique s'attrape au doigt : on fait glisser, il repart là où on l'a lâché.
+   - Formes du catalogue en plus : ronds, losanges, triangles, vignettes qui flottent (nom et prix
+     toujours sur une étiquette lisible).
+   - Animations : moteur « studio » par défaut (ressorts physiques), pensées pour 60 images/s.
+     Un iPhone en mode Économie d'énergie limite lui-même l'écran à 30 images/s.
+
+11. PERSONNALISATION EN DIRECT (la méthode conseillée)
+   - Admin → Thème : touche un style, puis « Voir la boutique → » sous l'essai.
+     La boutique demande « Passer à la suite de la personnalisation ? ».
+   - Oui : une petite barre en haut guide étape par étape (29 étapes, compteur « 3/29 ») :
+     barre de navigation, accueil (logo, nom, slogan écrit au stylo…), catalogue, fiche produit,
+     panier (code promo), avis, animations. Chaque choix se voit tout de suite. La barre se replie
+     en la touchant. La boutique change de page toute seule quand une page est finie.
+   - À la fin : « Enregistrer » ou « Tout annuler ». Le bouton « ✦ Personnaliser » permet de recommencer.
+   - Avant la première publication, la liste « À faire avant de publier » en haut de l'admin dit ce qu'il
+     reste à régler. Tout part dans la même publication, la personnalisation aussi.
+   - Aussi : bouton « ✦ Personnaliser la boutique » en haut de l'admin, et Admin → Thème → « Personnaliser en direct ». Les mêmes réglages existent sans voir
+     la boutique, repliés sous « Réglages manuels ».
+   - Étape 1 : les animations (sans animations, les effets suivants ne bougent pas).
+   - Étapes 2 à 5 : l'ouverture de la boutique. 50 ouvertures animées (feuilles, têtes, shit,
+     feuilles à rouler, grinders, plateaux, pré-roulés, fumée, étoiles, flocons…), avec le choix
+     des objets (un ou plusieurs), du style (dessin, dessin animé, réaliste) et de la quantité.
+     Les objets sont dessinés par le code : « réaliste » veut dire ombré, pas une photo.
+   - La barre et la question « Passer à la suite ? » se déplacent au doigt (de haut en bas).
+     Pendant les réglages, glisser le doigt ne change plus de page.
+   - Touche un texte de la boutique (nom, slogan, titres, textes) : un menu propose de changer sa police.
+   - « Sauvegarder » (en haut à droite) enregistre et ramène sur Admin → Publier.
+   - Seul le vendeur voit tout ça (venu de son espace, dans la même fenêtre). Un client ne le voit jamais.
+   - Pense ensuite à publier (Admin → Publier) pour que les clients voient le résultat.
+
+SÉCURITÉ, À SAVOIR
+   - Le site est statique : le mot de passe admin est un verrou de confort, pas un coffre-fort.
+     La vraie protection, c'est que le lien admin reste secret.
+   - Ne mets aucun secret dans la boutique (token de bot, mot de passe important…).
+
+Avant de livrer une vraie boutique : supprime les 3 avis de démo, les promos et le code de démo (BIENVENUE), vérifie les zones de livraison, remplace les liens
+de contact et de réseaux par les vrais, et renomme la page admin.

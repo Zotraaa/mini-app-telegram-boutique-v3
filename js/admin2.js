@@ -32,8 +32,12 @@
   /* ---------- Styles prédéfinis (galerie) ---------- */
   const ADV_DEFAULT = { motion: "studio", surface: "glass", radius: "round", shadow: "default", glow: true, bgStyle: "halo", film: null, grain: false, title: "normal", icons: "outline", style: null };
   const filmCss = (f) => "linear-gradient(180deg, " + f.map((s) => s[0] + " " + s[1] + "%").join(", ") + ")";
-  A.styleUi = { fam: "all", q: "" };
+  A.styleUi = { fam: "all", q: "", grp: null };
+  const enSwipe = (s) => s.fam === "swipe", groupe = () => A.styleUi.grp || (MB_SCN.m.some((x) => x[0] === MB.cfg.theme.catLayout) && MB.cfg.theme.catLayout !== "mur" ? "swipe" : "classique");
+  // Vrai nombre de mélanges possibles avec les réglages de mise en page, sans compter couleurs et polices
+  const combien = (g) => { const n = (k) => LAY.find((a) => a[0] === k)[2].length, L = MB_SCN, sw = L.m.length - 1, com = n("nav") * n("navLabels"); return (g === "swipe" ? (sw - 1 + L.o.length) * L.d.length * L.t.length * L.c.length * L.f.length * L.n.length * L.p.length * L.a.length * L.l.length * com : (n("catLayout") - sw) * n("pcard") * n("home") * n("product") * com).toLocaleString("fr-FR"); };
   const applyStyle = (th, s, mode) => {
+    mode = mode || th.jn || deBase(s); // jour ou nuit : le choix du vendeur, sinon la lumière pour laquelle le style est fait
     const P = (mode === "light" ? s.light : s.dark) || s;
     Object.assign(th, s.layout ? JSON.parse(JSON.stringify(s.layout)) : {});
     Object.assign(th, {
@@ -44,7 +48,11 @@
     th.film = P.film ? P.film.map((x) => x.slice()) : null;
     if (s.grad) { th.gradType = s.grad.type || "linear"; if (s.grad.angle != null) th.gradAngle = s.grad.angle; }
   };
+  MB.enMode = (th, s) => { const garde = {}; Object.keys(s.layout || {}).forEach((k) => (garde[k] = th[k])); applyStyle(th, s); Object.assign(th, garde); };
+  const deBase = (s) => (s.jour ? "light" : "dark");
   const vignette = (s, on) => {
+    const jn = MB.cfg.theme.jn;
+    if (s.scene) return '<button class="sty sty-img' + (on ? " on" : "") + '" data-sty="' + s.id + '"><img src="apercus/' + s.id + (jn === "dark" ? "-n" : jn === "light" && !s.jour ? "-j" : "") + '.webp" alt="" loading="lazy"><b>' + esc(s.n) + "</b></button>";
     const radius = { square: 2, soft: 8, round: 14, pill: 22, concentric: 16 }[s.radius] || 14;
     const bg = s.film && s.bgStyle === "film" ? filmCss(s.film) : s.bg, ink = s.mode === "light" ? "#1d1830" : "#ffffff";
     const cardBg = s.surface === "outline" ? "transparent" : s.card, border = s.surface === "outline" || s.shadow === "offset" ? (s.shadow === "offset" ? "2px solid " + ink : "1px solid " + (s.mode === "light" ? "rgba(0,0,0,.18)" : "rgba(255,255,255,.22)")) : "1px solid transparent";
@@ -57,7 +65,7 @@
   };
   const stylesList = () => {
     const q = A.styleUi.q.trim().toLowerCase();
-    return window.MB_STYLES.filter((s) => (A.styleUi.fam === "all" || s.fam === A.styleUi.fam) && (!q || (s.n + " " + s.fd + " " + s.fam).toLowerCase().includes(q)));
+    return window.MB_STYLES.filter((s) => enSwipe(s) === (groupe() === "swipe") && (enSwipe(s) || A.styleUi.fam === "all" || s.fam === A.styleUi.fam) && (!q || (s.n + " " + s.fd + " " + s.fam).toLowerCase().includes(q)));
   };
   const stylesCard = (th) => {
     const all = window.MB_STYLES || [];
@@ -67,8 +75,12 @@
       '<p class="help">Chaque style règle tout d\'un coup : couleurs, polices, matière des cartes, arrondis, ombres, mouvement et fond. Touche un style pour l\'essayer sur toute la page, puis garde-le ou reviens en arrière.</p>' +
       (A.trial ? '<div class="sty-trial"><span>Essai : <b>' + esc((all.find((s) => s.id === th.style) || {}).n || "") + '</b></span><button class="btn sm" id="styKeep">Garder</button><button class="btn sm ghost" id="styBack">Revenir</button><a class="btn sm sty-view" id="styView" href="index.html">Voir la boutique →</a></div>' : "") +
       '<input class="inp" id="styQ" type="search" placeholder="Rechercher un style" value="' + esc(A.styleUi.q) + '" aria-label="Rechercher un style">' +
-      '<div class="sty-fams">' + [["all", "Tous"]].concat(window.MB_STYLE_FAMILIES).map((f) => '<button data-fam="' + f[0] + '" class="' + (A.styleUi.fam === f[0] ? "on" : "") + '">' + esc(f[1]) + "</button>").join("") + "</div>" +
+      '<div class="det-m sty-grp" role="group" aria-label="Type de style">' + [["swipe", "Style Swipe"], ["classique", "Style Classique"]].map(([k, n]) => '<button data-grp="' + k + '" aria-pressed="' + (groupe() === k) + '"><b>' + n + "</b><small>(" + combien(k) + " combinaisons possibles)</small></button>").join("") + "</div>" +
+      '<div class="field"><span>Jour ou nuit</span><div class="seg" id="styJn">' + [["", "Selon le style"], ["light", "Jour"], ["dark", "Nuit"]].map((m) => '<button data-v="' + m[0] + '" class="' + ((th.jn || "") === m[0] ? "on" : "") + '">' + m[1] + "</button>").join("") + "</div></div>" +
+      '<div class="sty-fams"' + (groupe() === "swipe" ? " hidden" : "") + ">" + [["all", "Tous"]].concat(window.MB_STYLE_FAMILIES.filter((f) => f[0] !== "swipe")).map((f) => '<button data-fam="' + f[0] + '" class="' + (A.styleUi.fam === f[0] ? "on" : "") + '">' + esc(f[1]) + "</button>").join("") + "</div>" +
       '<div class="sty-grid" id="styGrid">' + stylesList().map((s) => vignette(s, th.style === s.id)).join("") + "</div>" +
+      (groupe() === "swipe" ? '<div class="sty-eff"><label class="row emb-l"><input type="checkbox" id="styEff"' + (th.effets === "non" ? "" : " checked") + "> Effets : lumière, fumée, reflets, flou</label>" + (th.effets === "non" ? "" : [["ambiance", "Autour du produit", MB_SCN.a], ["lumiere", "Lumière", MB_SCN.l]].map(([k, n, l]) => '<label class="field"><span>' + n + '</span><select class="inp" data-eff="' + k + '">' + l.map((o) => '<option value="' + o[0] + '"' + ((th[k] || l[0][0]) === o[0] ? " selected" : "") + ">" + o[1] + "</option>").join("") + "</select></label>").join("")) + "</div>" : "") +
+      '<button class="btn block ghost" id="styEmb" style="margin-top:12px">Écrire sur mes contenants (bocal, pot, pochon…)</button>' +
       (prev && !A.trial ? '<button class="btn sm ghost" id="styPrev" style="margin-top:12px">Revenir à mon style d\'avant</button>' : "") + "</div>";
   };
   const bindStyles = (p, th) => {
@@ -76,6 +88,16 @@
     const grid = $("#styGrid", card);
     window.MB_STYLES.forEach((s) => MB.loadFont(s.fd));
     const repaint = () => { grid.innerHTML = stylesList().map((s) => vignette(s, th.style === s.id)).join(""); };
+    $$("[data-grp]", card).forEach((b) => (b.onclick = () => { A.styleUi.grp = b.dataset.grp; A.panel(); const c = $("#stylesCard", A.root); if (c) c.scrollIntoView({ block: "start" }); }));
+    // Vaut pour le style en place et pour tous ceux qu'on essaie ensuite
+    $$("#styJn button", card).forEach((b) => (b.onclick = () => {
+      th.jn = b.dataset.v; const cur = window.MB_STYLES.find((x) => x.id === th.style);
+      if (cur) MB.enMode(th, cur); else if (th.jn) th.mode = th.jn;
+      A.commit({ panel: true }); const c = $("#stylesCard", A.root); if (c) c.scrollIntoView({ block: "start" });
+    }));
+    const eff = $("#styEff", card); if (eff) eff.onchange = () => { th.effets = eff.checked ? "oui" : "non"; A.commit({ panel: true }); }; // gardé même si on change de style
+    $$("[data-eff]", card).forEach((e) => (e.onchange = () => { th[e.dataset.eff] = e.value; A.commit(); }));
+    $("#styEmb", card).onclick = async () => { if ((await MB.reglerEmballage(null)) !== null) { A.commit({ panel: true }); MB.toast("Contenants enregistrés"); } };
     $("#styQ", card).addEventListener("input", (e) => { A.styleUi.q = e.target.value; repaint(); });
     $$(".sty-fams button", card).forEach((b) => b.addEventListener("click", () => { A.styleUi.fam = b.dataset.fam; $$(".sty-fams button", card).forEach((x) => x.classList.toggle("on", x === b)); repaint(); }));
     grid.addEventListener("click", (e) => {
@@ -143,7 +165,10 @@
     ["nav", "Navigation", [["bottom", "Barre en bas"], ["pill", "Pilule flottante"], ["dock", "Dock"], ["top", "Barre en haut"], ["text", "Onglets texte"], ["left", "Rail à gauche"], ["right", "Rail à droite"], ["menu", "Menu plein écran"]]],
     ["navInd", "Indicateur d'onglet", [["glass", "Verre liquide"], ["line", "Trait qui s'étire"], ["dot", "Point qui saute"], ["ink", "Goutte d'encre"], ["fill", "Pilule pleine"], ["none", "Aucun"]]],
     ["home", "Accueil", [["center", "Centré"], ["editorial", "Éditorial"], ["banner", "Bannière"], ["showcase", "Vitrine qui défile"], ["poster", "Affiche"], ["index", "Index"]]],
-    ["catLayout", "Catalogue", [["grid", "Grille"], ["list", "Liste"], ["big", "Grande carte"], ["mosaic", "Mosaïque"], ["rows", "Rangées"], ["menu", "Menu de restaurant"], ["index", "Index numéroté"], ["marquee", "Défilement"], ["circle", "Ronds"], ["diamond", "Losanges"], ["triangle", "Triangles"], ["float", "Vignettes qui flottent"], ["affiche", "Affiche (premium)"], ["carrousel", "Carrousel (premium)"], ["vitrine", "Vitrine (premium)"]]],
+    ["catLayout", "Catalogue", [["grid", "Grille"], ["list", "Liste"], ["big", "Grande carte"], ["mosaic", "Mosaïque"], ["rows", "Rangées"], ["menu", "Menu de restaurant"], ["index", "Index numéroté"], ["marquee", "Défilement"], ["circle", "Ronds"], ["diamond", "Losanges"], ["triangle", "Triangles"], ["float", "Vignettes qui flottent"]].concat(MB_SCN.m.map((x) => [x[0], x[1] + " (swipe)"]))],
+    ["decor", "Décor (styles swipe)", MB_SCN.d], ["titre", "Nom du produit (styles swipe)", MB_SCN.t], ["ton", "Couleur du fond (styles swipe)", MB_SCN.c],
+    ["contenant", "Contenant qui s'ouvre (styles swipe)", MB_SCN.o], ["volume", "Produit en 3D (styles swipe)", MB_SCN.v], ["ambiance", "Ambiance autour du produit (styles swipe)", MB_SCN.a], ["lumiere", "Couleur de la lumière (styles swipe)", MB_SCN.l],
+    ["fiche", "Fiche du bas (styles swipe)", MB_SCN.f], ["puces", "Repères (styles swipe)", MB_SCN.n], ["prix", "Prix (styles swipe)", MB_SCN.p],
     ["navLabels", "Texte sous les icônes", [["show", "Avec le texte"], ["hide", "Icônes seules"]]],
     ["logoPos", "Logo", [["center", "Centré"], ["left", "À gauche"], ["hide", "Caché"]]],
     ["namePos", "Nom de la boutique", [["center", "Centré"], ["left", "À gauche"]]],
@@ -256,6 +281,7 @@
     });
     $$("#tmode button", p).forEach((b) => b.addEventListener("click", () => {
       const cur = th.style && window.MB_STYLES ? window.MB_STYLES.find((x) => x.id === th.style) : null;
+      th.jn = b.dataset.v;
       if (cur) { applyStyle(th, cur, b.dataset.v); A.commit({ panel: true }); return; }
       th.mode = b.dataset.v;
       if (th.mode === "light" && luminance(th.bg) < 0.5) { th.bg = "#f6f4fb"; th.card = "#ffffff"; th.cardOpacity = 0.85; }
@@ -522,7 +548,7 @@
       const groups = MB.allGroups(), prices = {}; groups.forEach((g) => (prices[g] = 0));
       const np = { id: MB.uid("p"), name: "", emoji: "🌿", catId: (MB.cfg.categories[0] || {}).id || "", img: null, origin: "", quality: "", desc: "", aromes: [], media: [], featured: false, promo: { label: "", pct: 0 },
         out: false, badges: [], cbd: null, thc: null, effects: [],
-        formats: [{ id: MB.uid("f"), label: "À l'unité", grams: null, prices, out: false }] };
+        formats: [{ id: MB.uid("f"), label: "1 g", grams: 1, prices, out: false }] };
       MB.cfg.products.unshift(np); A.edit = np.id; A.commit({ panel: true }); window.scrollTo({ top: 0 });
     };
     $$(".pi-row", p).forEach((row) => row.addEventListener("click", async (e) => {
@@ -548,18 +574,18 @@
       '<div class="row" style="align-items:flex-start"><label class="field" style="width:70px"><span>Émoji</span><input class="inp" data-k="' + K + 'emoji" value="' + esc(x.emoji) + '" maxlength="8" style="text-align:center"></label>' +
       '<label class="field grow"><span>Nom *</span><input class="inp" id="pname" data-k="' + K + 'name" value="' + esc(x.name) + '" maxlength="50" placeholder="Nom du produit" required></label></div>' +
       '<label class="field"><span>Catégorie</span><select class="inp" data-k="' + K + 'catId">' + MB.cfg.categories.map((c) => '<option value="' + esc(c.id) + '"' + (c.id === x.catId ? " selected" : "") + ">" + esc(c.emoji + " " + c.name) + "</option>").join("") + "</select></label>" +
-      '<div class="two">' + A.field("Origine", A.inp(K + "origin", x.origin, 'placeholder="Ex. Normandie"')) + A.field("Qualité", A.inp(K + "quality", x.quality, 'placeholder="Ex. Viande fraîche"')) + "</div>" +
+      '<div class="two">' + A.field("Origine", A.inp(K + "origin", x.origin, 'placeholder="Ex. Suisse"')) + A.field("Qualité", A.inp(K + "quality", x.quality, 'placeholder="Ex. Hybride, Indoor"')) + "</div>" +
       A.field("Description", A.area(K + "desc", x.desc, 'maxlength="600"')) +
-      '<div class="field"><span>Ingrédients</span><div class="chipset" id="ar">' + x.aromes.map((a, i) => '<span class="tag">' + t(a) + '<button data-ar="' + i + '" aria-label="Retirer">×</button></span>').join("") + "</div>" +
+      '<div class="field"><span>Arômes</span><div class="chipset" id="ar">' + x.aromes.map((a, i) => '<span class="tag">' + t(a) + '<button data-ar="' + i + '" aria-label="Retirer">×</button></span>').join("") + "</div>" +
       '<div class="row"><input class="inp grow" id="arIn" placeholder="Ajouter un arôme" maxlength="24"><button class="btn sm ghost" id="arAdd">Ajouter</button></div></div>' +
       '<div class="row" style="justify-content:space-between;margin-top:6px"><b>' + MB.deco("⭐") + 'Coup de cœur</b>' + A.tgl(K + "featured", x.featured, "Coup de cœur") + "</div>" +
       '<div class="row" style="justify-content:space-between;margin-top:10px"><b>' + MB.deco("⛔") + 'En rupture de stock</b>' + A.tgl(K + "out", x.out, "En rupture de stock") + "</div>" +
       '<p class="help" style="margin:6px 2px 0">En rupture : le produit reste visible mais grisé, on ne peut pas le commander. Un seul format épuisé ? Coche « Épuisé » sur ce format plus bas.</p></div>' +
 
-      '<div class="card glass"><h3>Badges et infos</h3>' +
+      '<div class="card glass"><h3>Badges et effets</h3>' +
       '<div class="field"><span>Badges</span><div class="chipset pick" id="bdg">' + Object.keys(MB.BADGES).map((k) => '<button type="button" data-badge="' + k + '" class="pk' + (x.badges.includes(k) ? " on" : "") + '" style="--bc:' + MB.BADGES[k][1] + '">' + esc(MB.BADGES[k][0]) + "</button>").join("") + "</div></div>" +
-      '<div class="field"><span>Infos</span><div class="chipset pick" id="eff">' + MB.EFFECTS.concat(x.effects.filter((e) => !MB.EFFECTS.includes(e))).map((e) => '<button type="button" data-eff="' + esc(e) + '" class="pk' + (x.effects.includes(e) ? " on" : "") + '">' + esc(e) + "</button>").join("") + "</div>" +
-      '<div class="row" style="margin-top:8px"><input class="inp grow" id="effIn" placeholder="Autre info" maxlength="20"><button class="btn sm ghost" id="effAdd">Ajouter</button></div></div></div>' +
+      '<div class="field"><span>Effets</span><div class="chipset pick" id="eff">' + MB.EFFECTS.concat(x.effects.filter((e) => !MB.EFFECTS.includes(e))).map((e) => '<button type="button" data-eff="' + esc(e) + '" class="pk' + (x.effects.includes(e) ? " on" : "") + '">' + esc(e) + "</button>").join("") + "</div>" +
+      '<div class="row" style="margin-top:8px"><input class="inp grow" id="effIn" placeholder="Autre effet" maxlength="20"><button class="btn sm ghost" id="effAdd">Ajouter</button></div></div></div>' +
 
       '<div class="card glass"><h3>Promo</h3><p class="help">Étiquette affichée sur le produit (ex. « Offre spéciale », « Nouveau »). Le pourcentage baisse vraiment le prix : l\'ancien prix est barré, le panier et la commande utilisent le prix réduit. 0 % = pas de baisse.</p>' +
       A.field("Étiquette", A.inp(K + "promo.label", x.promo.label, 'maxlength="24" placeholder="Ex. Offre spéciale"')) +
@@ -567,8 +593,8 @@
       '<div id="promoPrev" class="promo-prev"></div></div>' +
 
       '<div class="card glass"><h3>Image principale</h3><div class="upl">' + (x.img ? '<img class="thumbp' + (MB.mediaType(x.img) === "image/png" ? " contain" : "") + '" src="' + esc(MB.mediaUrl(x.img)) + '" alt="">' : '<div class="thumbp" style="display:grid;place-items:center">' + t(x.emoji) + "</div>") +
-      '<span id="imgUp">' + A.upload(x.img ? "Changer" : "Importer une image", A.IMG, "") + "</span>" + (x.img ? '<button class="btn sm ghost" id="imgCrop">Recadrer</button><button class="btn sm danger" id="imgDel">Supprimer</button>' : "") + "</div>" +
-      '<p class="help" style="margin-top:10px">Elle remplace l\'émoji dans la carte produit. Transparence conservée.</p><div class="row" style="justify-content:space-between;gap:10px"><label for="pcol">Couleur du fond <span class="muted small">(styles premium)</span></label><span class="row" style="gap:8px"><input type="color" id="pcol" value="' + (x.color || "#c8321f") + '"><button class="btn sm ghost" id="pauto">' + (x.color ? "Remettre auto" : "Auto") + '</button></span></div></div>' +
+      '<span id="imgUp">' + A.upload(x.img ? "Changer" : "Importer une image", A.IMG, "") + '</span><button class="btn sm ghost" id="imgEmb">Contenant</button>' + (x.img ? '<button class="btn sm" id="imgCut">Enlever le fond</button><button class="btn sm ghost" id="imgCrop">Recadrer</button><button class="btn sm danger" id="imgDel">Supprimer</button>' : "") + "</div>" +
+      '<p class="help" style="margin-top:10px">Elle remplace l\'émoji dans la carte produit. Transparence conservée. Pour bien enlever le fond : pose le produit seul sur un fond uni, d\'une couleur différente du produit, sans ombre forte.</p><div class="row" style="justify-content:space-between;gap:10px"><label for="pcol">Couleur du fond <span class="muted small">(styles swipe)</span></label><span class="row" style="gap:8px"><input type="color" id="pcol" value="' + (x.color || "#8b5cf6") + '"><button class="btn sm ghost" id="pauto">' + (x.color ? "Remettre auto" : "Auto") + '</button></span></div></div>' +
 
       '<div class="card glass"><h3>Galerie</h3><div class="gal-list">' + x.media.map((m, i) => '<div class="g" data-i="' + i + '">' +
         (m.type === "video" ? (m.poster && MB.mediaUrl(m.poster) ? '<span class="vthumb"><img class="thumbp" src="' + esc(MB.mediaUrl(m.posterCrop || m.poster)) + '" alt=""><i>▶</i></span>' : '<video class="thumbp" src="' + esc(MB.mediaUrl(m.src)) + '#t=0.1" muted preload="metadata"></video>') : '<img class="thumbp" src="' + esc(MB.mediaUrl(m.src)) + '" alt="">') +
@@ -579,11 +605,12 @@
       '<p class="help" style="margin-top:10px">Photos, GIF (5 Mo max) et vidéos jusqu\'à 3 min, même en 4K iPhone : elles sont compressées automatiquement en 1080p. Les photos sont nettoyées de leurs métadonnées (GPS, appareil) ; les GIF sont gardés tels quels.</p></div>' +
 
       '<div class="card glass"><h3>Formats et prix <span class="sp muted small">' + x.formats.length + "/16</span></h3>" +
-      x.formats.map((f, i) => '<div class="fmt" data-i="' + i + '"><div class="row" style="align-items:flex-end"><label class="field grow" style="margin:0"><span>Nom du format</span><input class="inp" data-k="' + K + "formats." + i + '.label" value="' + esc(f.label) + '" placeholder="Ex. Menu" style="min-height:40px"></label>' +
-                A.mini("up", A.ICONS.up, "Monter", i === 0) + A.mini("down", A.ICONS.down, "Descendre", i === x.formats.length - 1) + A.mini("del", A.ICONS.x, "Supprimer", x.formats.length === 1) + "</div>" +
+      x.formats.map((f, i) => '<div class="fmt" data-i="' + i + '"><div class="row" style="align-items:flex-end"><label class="field grow" style="margin:0"><span>Nom du format</span><input class="inp" data-k="' + K + "formats." + i + '.label" value="' + esc(f.label) + '" placeholder="Ex. 3 g" style="min-height:40px"></label>' +
+        '<label class="field" style="margin:0;width:84px"><span>Grammes</span><input class="inp" type="number" min="0" step="0.1" inputmode="decimal" data-num="1" data-nullable="1" data-k="' + K + "formats." + i + '.grams" value="' + (f.grams == null ? "" : f.grams) + '" placeholder="—" style="min-height:40px"></label>' +
+        A.mini("up", A.ICONS.up, "Monter", i === 0) + A.mini("down", A.ICONS.down, "Descendre", i === x.formats.length - 1) + A.mini("del", A.ICONS.x, "Supprimer", x.formats.length === 1) + "</div>" +
         '<div class="prices">' + groups.map((g) => '<label class="field" style="margin:0"><span>' + t(MB.groupLabel(g)) + ' (€)</span><input class="inp" type="number" min="0" step="0.5" inputmode="decimal" data-num="1" data-k="' + K + "formats." + i + ".prices." + g + '" value="' + (f.prices[g] == null ? 0 : f.prices[g]) + '" style="min-height:40px"></label>').join("") + "</div>" +
         '<div class="row" style="justify-content:flex-end;gap:8px;margin-top:8px"><span class="muted small">Épuisé</span>' + A.tgl(K + "formats." + i + ".out", !!f.out, "Format épuisé") + "</div></div>").join("") +
-      '<p class="help" style="margin-top:8px">Un seul format : le client ajoute direct au panier.</p>' +
+      '<p class="help" style="margin-top:8px">Grammage vide = pas de prix au gramme (packs, accessoires).</p>' +
       (x.formats.length < 16 ? '<button class="btn sm ghost" id="fAdd">+ Ajouter un format</button>' : "") + "</div>" +
       '<div class="stack"><button class="btn block" id="done">Terminé</button><button class="btn block ghost" id="pDup">Dupliquer le produit</button><button class="btn block danger" id="pDel">Supprimer le produit</button></div>';
 
@@ -623,6 +650,20 @@
     };
     A.onUpload(p, "#imgUp", { maxW: 1600 }, async (ref, blob) => { await setMain(ref, blob, null); });
     const rcp = $("#imgCrop", p); if (rcp) rcp.onclick = async () => { const src = x.imgFull || x.img; const u = MB.mediaUrl(src); if (!u) return; const bl = await (await fetch(u)).blob(); await setMain(src, bl, x.imgCrop); };
+    // Le PNG détouré remplace la photo (il est déjà recadré)
+    const cut = $("#imgCut", p); if (cut) cut.onclick = async () => {
+      const u = MB.mediaUrl(x.imgFull || x.img); if (!u) return; cut.disabled = true;
+      try {
+        const png = await A.detourer(await (await fetch(u)).blob()); if (!png) return;
+        const vieux = [x.img, x.imgFull], ref = await MB.putMedia(png); x.img = x.imgFull = ref; x.imgCrop = null;
+        A.commit({ panel: true }); vieux.forEach((r, i) => { if (r && vieux.indexOf(r) === i) A.safeDel(r, x); }); MB.toast("Fond enlevé");
+      } catch (e) { MB.toast(e.message || "Cette photo n'a pas pu être lue"); } finally { cut.disabled = false; }
+    };
+    $("#imgEmb", p).onclick = async () => {
+      const r = await MB.reglerEmballage(x); if (r === null) return;
+      if (r) { const vieux = [x.img, x.imgFull], ref = await MB.putMedia(r); x.img = x.imgFull = ref; x.imgCrop = null; vieux.forEach((o, i) => { if (o && vieux.indexOf(o) === i) A.safeDel(o, x); }); }
+      A.commit({ panel: true }); MB.toast("Contenant enregistré");
+    };
     const idl = $("#imgDel", p); if (idl) idl.onclick = () => { const old = x.img, oldF = x.imgFull; x.img = null; x.imgFull = null; x.imgCrop = null; A.commit({ panel: true }); A.safeDel(old, x); if (oldF && oldF !== old) A.safeDel(oldF, x); };
     A.onUpload(p, "#galUp", { maxW: 800 }, async (ref, blob) => { x.media.push({ id: MB.uid("m"), type: blob.type.startsWith("video/") ? "video" : "photo", label: "", src: ref, poster: null }); A.commit({ panel: true }); if (A.posterNeeded(x)) A.pickPoster(x, x.media[0]); });
     $$(".gal-list .g", p).forEach((g) => g.addEventListener("click", async (e) => {
@@ -664,7 +705,7 @@
       A.field("Texte perso (optionnel)", A.inp("banner.text", b.text, 'maxlength="90" placeholder="Vide = résumé automatique"')) + "</div>" +
       '<div class="card glass"><h3>Ajouter une promo</h3><div class="padd">' +
       Object.keys(PTYPE).map((k) => '<button class="btn sm ghost" data-add="' + k + '">' + t(PTYPE[k][0]) + " " + PTYPE[k][1] + "</button>").join("") + "</div>" +
-      '<p class="help" style="margin:10px 2px 0">Réduction sur toute la boutique ou une catégorie · frais de livraison offerts (24 h, 48 h…) · cadeau dès un montant (30 € = une boisson offerte…). Une réduction peut viser toute la boutique, une catégorie ou un seul produit. Les réductions ne se cumulent pas : la plus forte s\'applique.</p></div>' +
+      '<p class="help" style="margin:10px 2px 0">Réduction sur toute la boutique ou une catégorie · frais de livraison offerts (24 h, 48 h…) · cadeau dès un montant (100 € = 1 g offert, 200 € = 2 g offert…). Une réduction peut viser toute la boutique, une catégorie ou un seul produit. Les réductions ne se cumulent pas : la plus forte s\'applique.</p></div>' +
       (L.length ? "" : '<div class="empty glass"><b>Aucune promo</b><p>Ajoute-en une avec les boutons ci-dessus.</p></div>') +
       L.map((pr, i) => {
         const K = "promos." + i + ".", st = status(pr);
@@ -683,7 +724,7 @@
           A.field("Dès (€) de sous-total, sans la livraison · 0 = sans minimum", A.inp(K + "min", pr.min, 'type="number" min="0" step="1" inputmode="decimal" data-num="1"')) +
           '<p class="help" style="margin:-4px 2px 10px">Appliquée toute seule, une fois par compte Telegram, même si le client change de téléphone. Si la boutique est ouverte hors de Telegram : une fois par appareil. Tu n\'as rien à vérifier.</p>';
         if (pr.type === "gift") f = '<div class="two">' + A.field("Dès (€)", A.inp(K + "min", pr.min, 'type="number" min="0" step="1" inputmode="decimal" data-num="1"')) +
-          A.field("Cadeau", A.inp(K + "gift", pr.gift, 'maxlength="40" placeholder="Ex. Une boisson offerte"')) + "</div>";
+          A.field("Cadeau", A.inp(K + "gift", pr.gift, 'maxlength="40" placeholder="Ex. 1 g offert"')) + "</div>";
         return '<div class="item glass' + (pr.on ? "" : " off") + '" data-i="' + i + '"><div class="item-h"><span class="ttl">' + t(PTYPE[pr.type][0]) + " " + t(MB.promoText(pr)) + "</span>" +
           A.tgl(K + "on", pr.on, "Activer") + A.mini("del", A.ICONS.x, "Supprimer") + "</div>" +
           '<span class="st-pill ' + st[0] + '" style="margin:8px 0 2px;display:inline-block">' + esc(st[1]) + "</span>" +
@@ -709,7 +750,7 @@
     });
     $$("[data-add]", p).forEach((bt) => bt.onclick = () => {
       const k = bt.dataset.add;
-      L.unshift({ id: MB.uid("pr"), type: k, on: true, label: "", pct: 10, target: "all", service: k === "first" && MB.service("envoi") ? "envoi" : "all", min: k === "gift" ? 100 : k === "first" ? 50 : 0, gift: k === "gift" ? "Une boisson offerte" : "", until: k === "freeship" ? new Date(Date.now() + 24 * 3600000).toISOString() : null });
+      L.unshift({ id: MB.uid("pr"), type: k, on: true, label: "", pct: 10, target: "all", service: k === "first" && MB.service("envoi") ? "envoi" : "all", min: k === "gift" ? 100 : k === "first" ? 50 : 0, gift: k === "gift" ? "1 g offert" : "", until: k === "freeship" ? new Date(Date.now() + 24 * 3600000).toISOString() : null });
       A.commit({ panel: true }); MB.toast("Promo ajoutée");
     });
     $("#addCode", p).onclick = () => { MB.cfg.codes.push({ id: MB.uid("cd"), code: "PROMO" + (MB.cfg.codes.length + 1), pct: 10, min: 0, on: true, until: null }); A.commit({ panel: true }); };

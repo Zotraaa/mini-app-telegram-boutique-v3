@@ -155,6 +155,7 @@
       (txt.match(/(?:src|href)="([^"#?:]+\.(?:js|css|png|svg|ico|webmanifest|json))"/g) || []).forEach((m) => { const u = m.replace(/^(?:src|href)="|"$/g, ""); if (!seen.has(u) && u !== "reglages.json") { seen.add(u); } });
     }
     for (const u of seen) { const r = await fetch(u, { cache: "no-store" }); if (!r.ok) throw new Error("Fichier du site introuvable : " + u); list.push({ name: u, blob: await r.blob() }); }
+    for (const u of ["ia/detourage.onnx", "ia/LICENCES.txt"].concat(MB_STYLES.filter((x) => x.scene).flatMap((x) => ["", "-n"].concat(x.jour ? [] : ["-j"]).map((k) => "apercus/" + x.id + k + ".webp")), ["coffret-teinte", "coffret-fixe", "coffret-avant", "podium", "livre"].concat(Object.keys(MB.GEO).filter((k) => k !== "coffret").map((k) => "c-" + k)).map((k) => "scene/" + k + ".webp"))) { const r = await fetch(u); if (!r.ok) throw new Error("Fichier du site introuvable : " + u); list.push({ name: u, blob: await r.blob() }); } // IA du détourage, aperçus et contenants
     list.push({ name: "reglages.json", blob: new Blob([JSON.stringify(Object.assign({}, cfg, { release }))], { type: "application/json" }) });
     Object.keys(vf).forEach((k) => list.push({ name: k, blob: vf[k] }));
     return MB.zip(list);

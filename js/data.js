@@ -35,8 +35,152 @@ window.mbSha256 = function (str) {
 const MB_DEMO_PW = "sha256:" + window.mbSha256("lunari-demo");
 window.MB_DEMO_PW = MB_DEMO_PW;
 
-window.DEFAULT_SHOP = {"version": 4, "shop": {"name": "Snack Nino", "tagline": "Burgers, tacos et desserts faits maison.", "orderHello": "Bonjour, je voudrais commander :", "orderThanks": "Merci !", "logoImg": null, "logoSize": 72, "open": "12:00", "close": "00:00", "days": [0, 1, 2, 3, 4, 5, 6], "closed": {"on": false, "text": "", "until": "", "block": true}, "sections": [{"id": "banner", "on": true}, {"id": "services", "on": true}, {"id": "featured", "on": true}, {"id": "reviews", "on": false}, {"id": "socials", "on": true}], "tgOnly": false}, "services": [{"id": "livraison", "label": "Livraison", "icon": "🛵", "enabled": true, "priceGroup": "livraison", "fee": 0, "carrier": "Coursier", "place": "En ville et autour", "note": "30 min chrono", "minOrder": 15, "zones": [{"id": "z1", "name": "Centre-ville", "fee": 0}, {"id": "z2", "name": "Proche banlieue", "fee": 5}, {"id": "z3", "name": "Plus loin (sur devis)", "fee": 10}]}, {"id": "meetup", "label": "Sur place", "icon": "🥡", "enabled": true, "priceGroup": "retrait", "fee": 0, "carrier": "", "place": "Au comptoir, tous les jours", "note": "Prêt en 15 min", "minOrder": 0, "zones": []}, {"id": "envoi", "label": "Envoi", "icon": "📦", "enabled": false, "priceGroup": "retrait", "fee": 10, "carrier": "La Poste", "place": "", "note": "Colis suivi 48h", "minOrder": 0, "zones": []}], "paiements": "Espèces, Lydia, Crypto (BTC, ETH)", "socials": [{"id": "telegram", "label": "Telegram", "icon": "telegram", "url": "", "enabled": false, "color": null}, {"id": "instagram", "label": "Instagram", "icon": "instagram", "url": "", "enabled": false, "color": null}, {"id": "snapchat", "label": "Snapchat", "icon": "snapchat", "url": "", "enabled": false, "color": null}, {"id": "tiktok", "label": "TikTok", "icon": "tiktok", "url": "", "enabled": false, "color": null}, {"id": "whatsapp", "label": "WhatsApp", "icon": "whatsapp", "url": "", "enabled": false, "color": null}, {"id": "signal", "label": "Signal", "icon": "signal", "url": "", "enabled": false, "color": null}, {"id": "potato", "label": "Potato", "icon": "potato", "url": "", "enabled": false, "color": null}], "contact": {"note": "Une question ou une allergie ? Écris-nous avant de commander.", "orderId": "", "links": []}, "banner": {"on": true, "text": ""}, "codes": [], "promos": [], "intro": {"on": true, "style": "zoom", "showLogo": true, "showName": true, "text": "", "media": null, "duration": "normal", "bg": null, "fx": "none", "items": [], "look": "", "density": "normal"}, "categories": [{"id": "c1", "name": "Burgers & tacos", "emoji": "🍔"}, {"id": "c2", "name": "À côté", "emoji": "🍟"}, {"id": "c3", "name": "Desserts", "emoji": "🍪"}], "products": [{"id": "p1", "name": "Smash Double", "emoji": "🍔", "catId": "c1", "img": "media:burger", "color": "#c8321f", "desc": "Deux steaks smashés, double cheddar, salade et tomate.", "formats": [{"id": "f1", "label": "Seul", "grams": null, "prices": {"livraison": 9.5, "retrait": 9.5}}, {"id": "f2", "label": "En menu", "grams": null, "prices": {"livraison": 12.5, "retrait": 12.5}}], "badges": ["best"], "aromes": [], "media": [], "effects": [], "origin": "", "quality": "", "featured": true}, {"id": "p2", "name": "Tacos", "emoji": "🌯", "catId": "c1", "img": "media:tacos", "color": "#126854", "desc": "Viande grillée, frites et sauce fromagère maison.", "formats": [{"id": "f1", "label": "M", "grams": null, "prices": {"livraison": 8, "retrait": 8}}, {"id": "f2", "label": "L", "grams": null, "prices": {"livraison": 10, "retrait": 10}}, {"id": "f3", "label": "XL", "grams": null, "prices": {"livraison": 12.5, "retrait": 12.5}}], "badges": [], "aromes": [], "media": [], "effects": [], "origin": "", "quality": "", "featured": true}, {"id": "p3", "name": "Frites", "emoji": "🍟", "catId": "c2", "img": "media:frites", "color": "#a8480f", "desc": "Coupées sur place et cuites deux fois.", "formats": [{"id": "f1", "label": "Petite", "grams": null, "prices": {"livraison": 2.5, "retrait": 2.5}}, {"id": "f2", "label": "Grande", "grams": null, "prices": {"livraison": 4, "retrait": 4}}], "badges": [], "aromes": [], "media": [], "effects": [], "origin": "", "quality": "", "featured": false}, {"id": "p4", "name": "Cola", "emoji": "🥤", "catId": "c2", "img": "media:soda", "color": "#1d4f9e", "desc": "Bien frais, avec des glaçons.", "formats": [{"id": "f1", "label": "33 cl", "grams": null, "prices": {"livraison": 2.5, "retrait": 2.5}}], "badges": [], "aromes": [], "media": [], "effects": [], "origin": "", "quality": "", "featured": false}, {"id": "p5", "name": "Cookie", "emoji": "🍪", "catId": "c3", "img": "media:cookie", "color": "#205494", "desc": "Cœur fondant, gros morceaux de chocolat noir.", "formats": [{"id": "f1", "label": "À l'unité", "grams": null, "prices": {"livraison": 3, "retrait": 3}}], "badges": ["new"], "aromes": [], "media": [], "effects": [], "origin": "", "quality": "", "featured": true}, {"id": "p6", "name": "Donut", "emoji": "🍩", "catId": "c3", "img": "media:donut", "color": "#a32a63", "desc": "Glaçage fraise et pépites croquantes.", "formats": [{"id": "f1", "label": "À l'unité", "grams": null, "prices": {"livraison": 2.8, "retrait": 2.8}}], "badges": [], "aromes": [], "media": [], "effects": [], "origin": "", "quality": "", "featured": true}], "reviews": [], "theme": {"accent": "#d8391f", "accent2": "#ffb81f", "bg": "#1a0d09", "card": "#2b1711", "cardOpacity": 0.92, "gradOn": false, "gradType": "linear", "gradAngle": 135, "gradPos": "center", "gradOpacity": 1, "bgImg": null, "blur": 12, "fontDisplay": "Unbounded", "fontBody": "Inter", "emojis": true, "mode": "dark", "preset": null, "motion": "studio", "surface": "solid", "radius": "round", "shadow": "none", "glow": false, "bgStyle": "plain", "film": null, "grain": false, "title": "strong", "density": "comfort", "icons": "filled", "catLayout": "affiche", "priceAnim": "odo", "respectReduced": false, "style": "affiche", "motionV": 2, "nav": "bottom", "navInd": "fill", "home": "banner", "pcard": "overlay", "product": "sheet", "navLabels": "show", "logoPos": "left", "namePos": "left", "nameSize": "l", "tagAnim": "words", "tagSize": "m", "fontName": "", "fontTag": "", "svcLayout": "grid", "featLayout": "scroll", "relLayout": "scroll", "revLayout": "list", "cartCode": true, "fx": {"ticker": false, "words": false, "stack": false, "counters": false, "parallax": false, "italic": false, "type": false, "float": false, "socialsMq": false, "reviewsMq": false}}, "adminPassword": "sha256:b35984383040a2ab6bf0baab253a65631e89c3084b4dc16229263ddb675af705", "media": {"burger": "img/burger.png", "tacos": "img/tacos.png", "frites": "img/frites.png", "soda": "img/soda.png", "cookie": "img/cookie.png", "donut": "img/donut.png"}};
-/*fin*/
+window.DEFAULT_SHOP = {
+  version: 4,
+  shop: {
+    name: "LUNARI",
+    tagline: "Fleurs & concentrés CBD soigneusement sélectionnés. Livraison discrète, meet-up rapide.",
+    orderHello: "Yo 👋 je voudrais commander :",
+    orderThanks: "Merci le boss 🙏",
+    logoImg: null,
+    logoSize: 72,
+    open: "12:00",
+    close: "00:00",
+    days: [0, 1, 2, 3, 4, 5, 6],
+    // Fermeture exceptionnelle (vacances) : until = date de réouverture (AAAA-MM-JJ)
+    closed: { on: false, text: "", until: "", block: true },
+    // Ordre et affichage des sections de l'accueil
+    sections: [{ id: "banner", on: true }, { id: "services", on: true }, { id: "featured", on: true }, { id: "reviews", on: false }, { id: "socials", on: true }]
+  },
+  services: [
+    { id: "livraison", label: "Livraison", icon: "🛵", enabled: true, priceGroup: "livraison", fee: 0,
+      carrier: "Coursier", place: "Centre-ville et alentours", note: "30 min chrono", minOrder: 30,
+      zones: [{ id: "z1", name: "Centre-ville", fee: 0 }, { id: "z2", name: "Proche banlieue", fee: 5 }, { id: "z3", name: "Plus loin (sur devis)", fee: 10 }] },
+    { id: "meetup", label: "Meet-up", icon: "🤝", enabled: true, priceGroup: "retrait", fee: 0,
+      carrier: "", place: "Point de RDV donné par message, 19h / 21h", note: "Sur RDV", minOrder: 0, zones: [] },
+    { id: "envoi", label: "Envoi", icon: "📦", enabled: true, priceGroup: "retrait", fee: 10,
+      carrier: "La Poste", place: "", note: "Colis suivi 48h", minOrder: 0, zones: [] }
+  ],
+  paiements: "Espèces, Lydia, Crypto (BTC, ETH)",
+  socials: [
+    { id: "telegram", label: "Telegram", icon: "telegram", url: "https://t.me/ton_pseudo", enabled: true, color: null },
+    { id: "instagram", label: "Instagram", icon: "instagram", url: "https://instagram.com/ton_pseudo", enabled: true, color: null },
+    { id: "snapchat", label: "Snapchat", icon: "snapchat", url: "", enabled: false, color: null },
+    { id: "tiktok", label: "TikTok", icon: "tiktok", url: "", enabled: false, color: null },
+    { id: "whatsapp", label: "WhatsApp", icon: "whatsapp", url: "", enabled: false, color: null },
+    { id: "signal", label: "Signal", icon: "signal", url: "", enabled: false, color: null },
+    { id: "potato", label: "Potato", icon: "potato", url: "", enabled: false, color: null }
+  ],
+  contact: {
+    note: "Si tu as des questions ou une demande spéciale, écris-moi. Je réponds en général en moins d'une heure.",
+    orderId: "k1", // lien qui reçoit les commandes et les avis
+    links: [
+      { id: "k1", label: "M'écrire", icon: "telegram", url: "https://t.me/ton_pseudo" }
+    ]
+  },
+  // Bannière promo de l'accueil : cachée si désactivée ou sans texte
+  banner: { on: true, text: "" }, // texte vide = résumé automatique des promos actives
+  // Promotions de la boutique : pct (réduction), freeship (frais offerts), gift (cadeau dès un montant)
+  // Codes promo à taper au checkout (lisibles dans le code du site : à réserver aux petites remises)
+  codes: [{ id: "cd1", code: "BIENVENUE", pct: 10, min: 0, on: true, until: null }],
+  promos: [
+    { id: "pr1", type: "gift", on: true, label: "", pct: 10, target: "all", service: "all", min: 100, gift: "1 g offert", until: null },
+    { id: "pr2", type: "gift", on: true, label: "", pct: 10, target: "all", service: "all", min: 200, gift: "2 g offert", until: null }
+  ],
+  intro: {
+    on: true,
+    style: "zoom",        // "zoom" | "blur" | "rise" | "letters" | "pulse"
+    showLogo: true,
+    showName: true,
+    text: "",
+    media: null,          // "media:<id>" image, GIF ou vidéo
+    duration: "normal",   // "short" | "normal" | "long"
+    bg: null,             // null = fond du thème
+    fx: "none",           // ouverture animée (MB_INTROS) ou "none"
+    items: [],            // objets choisis par le vendeur ([] = ceux de l'ouverture)
+    look: "",             // "line" | "cartoon" | "real" ("" = celui de l'ouverture)
+    density: "normal"     // "low" | "normal" | "high"
+  },
+  categories: [
+    { id: "c1", name: "Fleurs", emoji: "🌿" },
+    { id: "c2", name: "Concentrés", emoji: "💧" },
+    { id: "c3", name: "Packs", emoji: "🎁" },
+    { id: "c4", name: "Accessoires", emoji: "⚙️" }
+  ],
+  products: [
+    { id: "p1", name: "Lunar Haze", emoji: "🌙", catId: "c1", img: null, origin: "Suisse",
+      quality: "Hybride 60/40",
+      desc: "Fleur dense et givrée, notes d'agrumes et de pin.",
+      aromes: ["Agrumes", "Pin", "Sucré"], media: [], featured: true, badges: ["best"], effects: ["Relaxant", "Créatif"],
+      formats: [
+        { id: "f1", label: "1 g", grams: 1, prices: { livraison: 8, retrait: 6 } },
+        { id: "f2", label: "3 g", grams: 3, prices: { livraison: 20, retrait: 17 } },
+        { id: "f3", label: "10 g", grams: 10, prices: { livraison: 55, retrait: 48 } }
+      ] },
+    { id: "p2", name: "Golden Dream", emoji: "☀️", catId: "c1", img: null, origin: "Italie",
+      quality: "Sativa",
+      desc: "Têtes aérées et parfumées, profil fruité et légèrement épicé.",
+      aromes: ["Fruité", "Épicé", "Miel"], media: [], featured: false, badges: ["new"], effects: ["Énergisant", "Bonne humeur"],
+      formats: [
+        { id: "f1", label: "1 g", grams: 1, prices: { livraison: 9, retrait: 7 } },
+        { id: "f2", label: "3 g", grams: 3, prices: { livraison: 23, retrait: 20 } },
+        { id: "f3", label: "10 g", grams: 10, prices: { livraison: 62, retrait: 55 } }
+      ] },
+    { id: "p3", name: "Résine Or", emoji: "💧", catId: "c2", img: null, origin: "",
+      quality: "Résine souple",
+      desc: "Résine souple et facile à travailler, aux notes boisées.",
+      aromes: ["Boisé", "Terreux"], media: [], featured: false,
+      formats: [
+        { id: "f1", label: "0,5 g", grams: 0.5, prices: { livraison: 7, retrait: 5 } },
+        { id: "f2", label: "1 g", grams: 1, prices: { livraison: 12, retrait: 10 } }
+      ] },
+    { id: "p4", name: "Live Badder", emoji: "⚡", catId: "c2", img: null, origin: "",
+      quality: "Extrait à froid",
+      desc: "Texture crémeuse, extraction à froid qui garde tout le parfum de la plante.",
+      aromes: ["Citron", "Gaz", "Pin"], media: [], featured: false, promo: { label: "Offre spéciale", pct: 10 },
+      formats: [
+        { id: "f1", label: "0,5 g", grams: 0.5, prices: { livraison: 18, retrait: 15 } },
+        { id: "f2", label: "1 g", grams: 1, prices: { livraison: 32, retrait: 28 } }
+      ] },
+    { id: "p5", name: "Pack Découverte", emoji: "🎁", catId: "c3", img: null, origin: "",
+      quality: "Assortiment",
+      desc: "Un peu de tout pour goûter la gamme : 2 fleurs, 1 résine et des feuilles.",
+      aromes: [], media: [], featured: true,
+      formats: [ { id: "f1", label: "Pack complet", grams: null, prices: { livraison: 35, retrait: 30 } } ] },
+    { id: "p6", name: "Grinder Luna", emoji: "⚙️", catId: "c4", img: null, origin: "",
+      quality: "Aluminium",
+      desc: "Grinder 4 parties, dents en losange et tamis fin.",
+      aromes: [], media: [], featured: false, out: true,
+      formats: [ { id: "f1", label: "À l'unité", grams: null, prices: { livraison: 15, retrait: 12 } } ] },
+    { id: "p7", name: "Plateau Roule", emoji: "🌀", catId: "c4", img: null, origin: "",
+      quality: "Métal",
+      desc: "Plateau à bords relevés, format poche.",
+      aromes: [], media: [], featured: false,
+      formats: [ { id: "f1", label: "À l'unité", grams: null, prices: { livraison: 12, retrait: 10 } } ] }
+  ],
+  reviews: [
+    { id: "r1", name: "Thomas L.", stars: 5, date: "2026-12-02", image: null, status: "ok",
+      text: "Service ultra rapide, fleur au top, l'emballage est soigné." },
+    { id: "r2", name: "Sarah B.", stars: 5, date: "2026-11-24", image: null, status: "ok",
+      text: "Livraison en 20 minutes, prix corrects et bonne sélection." },
+    { id: "r3", name: "Yanis K.", stars: 4, date: "2026-11-10", image: null, status: "ok",
+      text: "Bonne qualité dans l'ensemble, le pack découverte est très bien." }
+  ],
+  theme: {
+    accent: "#8b5cf6", accent2: "#ff4fa3", bg: "#0d0d1f", card: "#1a1a2e", cardOpacity: 0.65,
+    gradOn: false, gradType: "linear", gradAngle: 135, gradPos: "center", gradOpacity: 1,
+    bgImg: null, blur: 12,
+    fontDisplay: "Unbounded", fontBody: "Manrope", emojis: true, mode: "dark", preset: "neon",
+    // Style avancé (valeurs par défaut = rendu d'origine)
+    motion: "studio", surface: "glass", radius: "round", shadow: "default", glow: true, bgStyle: "halo", film: null, grain: false,
+    title: "normal", density: "comfort", icons: "outline", catLayout: "grid", priceAnim: "odo", respectReduced: false, style: null, motionV: 2,
+    // Mise en page (valeurs par défaut = structure d'origine)
+    nav: "bottom", navInd: "glass", home: "center", pcard: "top", product: "top",
+    navLabels: "show", logoPos: "center", namePos: "center", nameSize: "m", tagAnim: "words", tagSize: "m", fontName: "", fontTag: "", svcLayout: "grid", featLayout: "grid", relLayout: "grid", revLayout: "list", cartCode: true,
+    fx: { ticker: false, words: false, stack: false, counters: false, parallax: false, italic: false, type: false, float: false, socialsMq: false, reviewsMq: false }
+  },
+  adminPassword: MB_DEMO_PW // empreinte SHA-256, jamais le mot de passe en clair
+};
 
 /* Convertit une config ancienne (ou incomplète) au schéma actuel. Ne lève jamais d'erreur. */
 window.migrateConfig = function (raw) {
@@ -123,7 +267,7 @@ window.migrateConfig = function (raw) {
         id: m.id || uid("m"), type: m.type === "video" ? "video" : "photo", label: m.label || "", src: m.src, poster: m.type === "video" && typeof m.poster === "string" ? m.poster : null, posterAt: Number(m.posterAt) || 0, posterCrop: m.type === "video" && typeof m.posterCrop === "string" ? m.posterCrop : null, mute: m.type === "video" && !!m.mute, crop: m.crop && typeof m.crop === "object" ? m.crop : null })) : [],
       formats: formats.slice(0, 16), featured: !!p.featured,
       out: !!p.out, badges: arr(p.badges) ? p.badges.filter((b) => typeof b === "string") : [],
-      color: /^#[0-9a-f]{6}$/i.test(p.color) ? p.color : null, cbd: p.cbd == null || p.cbd === "" ? null : Number(p.cbd), thc: p.thc == null || p.thc === "" ? null : Number(p.thc),
+      color: /^#[0-9a-f]{6}$/i.test(p.color) ? p.color : null, pack: obj(p.pack) ? p.pack : null, cbd: p.cbd == null || p.cbd === "" ? null : Number(p.cbd), thc: p.thc == null || p.thc === "" ? null : Number(p.thc),
       effects: arr(p.effects) ? p.effects.filter((b) => typeof b === "string") : [],
       promo: { label: obj(p.promo) && typeof p.promo.label === "string" ? p.promo.label : "", pct: obj(p.promo) ? Math.min(90, Math.max(0, Math.round(Number(p.promo.pct) || 0))) : 0 } };
   });
@@ -133,6 +277,7 @@ window.migrateConfig = function (raw) {
     date: r.date || new Date().toISOString().slice(0, 10), image: r.image || null, video: r.video || null,
     status: ["pending", "ok", "hidden"].includes(r.status) ? r.status : "ok", text: r.text || "" }));
 
+  out.emballage = obj(c.emballage) ? c.emballage : {}; // textes et couleurs des contenants
   out.theme = Object.assign({}, D.theme, obj(c.theme) ? c.theme : {});
   if (out.theme.mode !== "light") out.theme.mode = "dark";
   out.theme.fx = Object.assign({}, D.theme.fx, obj(out.theme.fx) ? out.theme.fx : {});
