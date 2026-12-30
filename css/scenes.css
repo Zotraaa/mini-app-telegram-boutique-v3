@@ -13,6 +13,20 @@
 .dec::before { content: ""; position: absolute; inset: 0; background: var(--scn-grain) 0 0/220px; opacity: .22; mix-blend-mode: overlay; }
 .scn-bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; transition: opacity .3s; }
 .scn-bg.fin { opacity: 0; }
+/* Photo de fond du vendeur : mur, reflet au sol, puis un voile de la couleur du produit qui garde le texte lisible */
+.scn-ph, .scn-ph b, .scn-ph u { position: absolute; inset: 0; }
+.scn-ph b { overflow: hidden; } .scn-ph b + b { display: none; }
+.scn-ph u { inset: -30px; background: var(--photo) center/cover no-repeat; filter: blur(var(--blur)) brightness(var(--ph-n, .6)) saturate(1.1); transform: var(--ph, scale(1.12)); will-change: transform; }
+.scn-ph.pose b { bottom: auto; height: var(--sol, 100%); }
+.scn-ph.pose b + b { display: block; top: var(--sol, 100%); bottom: 0; height: auto; transform: scaleY(-1); }
+.scn-ph.pose b + b u { inset: auto -30px -8px; height: calc(var(--sol, 100%) * .8); background-position: 50% 100%; filter: blur(calc(var(--blur) * .5 + 5px)) brightness(calc(var(--ph-n, .6) * .75)); }
+.scn-ph::before { content: ""; position: absolute; inset: 0; z-index: 1; background: var(--pc); mix-blend-mode: color; opacity: .34; }
+.scn-ph::after { content: ""; position: absolute; inset: 0; z-index: 1; background: radial-gradient(75% 48% at 50% 46%, transparent 40%, rgba(0,0,0,.34)), linear-gradient(color-mix(in srgb, var(--pc) 58%, transparent), color-mix(in srgb, var(--pc) 26%, transparent) 34% 56%, color-mix(in srgb, var(--pc) 84%, transparent) 78%, var(--pc)); }
+/* Dans les panneaux, une photo par produit : version légère, sans mélange de couleur ni reflet animé */
+.scn .scn-ph { contain: strict; } .scn .scn-ph::before { display: none; } .scn .scn-ph u { will-change: auto; }
+.scn-ph { isolation: isolate; } .dec:has(> .scn-ph)::after { opacity: .2 !important; }
+html.light .scn-ph u { filter: blur(var(--blur)) brightness(1.08) contrast(.82); opacity: var(--ph-j, 1); } html.light .scn-ph.pose b + b u { filter: blur(calc(var(--blur) * .5 + 5px)) brightness(1.1) contrast(.7); }
+html.light .scn-ph::after { background: linear-gradient(color-mix(in srgb, var(--pc) 66%, transparent), color-mix(in srgb, var(--pc) 34%, transparent) 36% 56%, color-mix(in srgb, var(--pc) 88%, transparent) 78%, var(--pc)); }
 /* Un mur et un sol : la base des studios */
 :is(.dec-studio, .dec-feuilles, .dec-fenetre) > .a { bottom: auto; height: var(--sol); background: radial-gradient(90% 80% at 62% 40%, rgba(var(--l),.2), transparent 75%), linear-gradient(transparent 70%, rgba(0,0,0,.2)); }
 :is(.dec-studio, .dec-feuilles, .dec-fenetre) > .b { top: var(--sol); background: linear-gradient(rgba(var(--l),.17), rgba(var(--l),.04) 28%, rgba(0,0,0,.22)); }

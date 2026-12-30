@@ -236,7 +236,7 @@
       A.field("Opacité du dégradé", A.range("theme.gradOpacity", th.gradOpacity, 0.1, 1, 0.05)) + "</div></div>" +
       '<div class="card glass"><h3>Image de fond</h3><div class="bg-prev" id="bgp" style="' + (th.bgImg ? "background-image:url(&quot;" + esc(MB.mediaUrl(th.bgImg)) + "&quot;);filter:blur(" + Math.min(th.blur, 8) + "px)" : "") + '"></div>' +
       '<div class="upl"><span id="bgup">' + A.upload(th.bgImg ? "Changer l'image" : "Importer une image", "image/png,image/jpeg,image/webp", "") + "</span>" + (th.bgImg ? '<button class="btn sm danger" id="bgdel">Supprimer l\'image de fond</button>' : "") + "</div>" +
-      '<div style="margin-top:12px">' + A.field("Flou", A.range("theme.blur", th.blur, 0, 30, 1, " px")) + '</div><p class="help">Format vertical conseillé. L\'image est réduite à 1200 px de haut.</p></div>' +
+      '<div style="margin-top:12px">' + A.field("Flou", A.range("theme.blur", th.blur, 0, 30, 1, " px")) + '</div><p class="help">Format vertical conseillé. L\'image est réduite à 1200 px de haut. Dans les styles swipe, elle devient le mur du décor : elle prend la lumière, les ombres et la couleur du style.</p></div>' +
       fontsCard(th) +
       '<div class="card glass"><h3>Émojis décoratifs <span class="sp">' + A.tgl("theme.emojis", th.emojis !== false, "Afficher les émojis décoratifs") + "</span></h3>" +
       '<p class="help">Désactivé : les émojis d\'ornement disparaissent (titres, catégories, pages vides). Les émojis de chaque produit, catégorie et service se changent ou s\'effacent dans leur onglet.</p></div>' +

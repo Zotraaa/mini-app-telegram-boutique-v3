@@ -74,7 +74,18 @@
     return images;
   };
   const SOL = ["studio", "feuilles", "fenetre", "spots", "carrelage", "niche", "marbre"]; // décors où le produit est posé et projette son ombre
-  const decorHtml = (d) => '<i class="a"></i><i class="b"></i><i class="c"></i>';
+  // Photo de fond du vendeur : posée sur le mur (et reflétée au sol), puis teintée. Les lumières et ombres du décor passent par-dessus.
+  const photoHtml = (d) => MB.cfg.theme.bgImg ? '<div class="scn-ph' + (SOL.includes(d) || d === "grille" ? " pose" : "") + '"><b><u></u></b><b><u></u></b></div>' : "";
+  // Photo très claire la nuit : on baisse la lumière. Photo très sombre le jour : on laisse passer la couleur du fond.
+  const dosePhoto = () => {
+    const u = MB.mediaUrl(MB.cfg.theme.bgImg), s = document.documentElement.style; if (!u) return;
+    const im = new Image(); im.onload = () => { try {
+      const cv = document.createElement("canvas"); cv.width = cv.height = 16; const x = cv.getContext("2d"); x.drawImage(im, 0, 0, 16, 16);
+      const d = x.getImageData(0, 0, 16, 16).data; let m = 0; for (let k = 0; k < d.length; k += 4) m += (d[k] * 0.3 + d[k + 1] * 0.6 + d[k + 2] * 0.1) / 65280;
+      s.setProperty("--ph-n", cl(0.3 / (m || 0.01), 0.36, 0.72).toFixed(2)); s.setProperty("--ph-j", cl(m * 1.9, 0.4, 1).toFixed(2));
+    } catch (e) {} }; im.src = u;
+  };
+  const decorHtml = (d) => photoHtml(d) + '<i class="a"></i><i class="b"></i><i class="c"></i>';
 
   /* ---------- Mouvements : où est chaque produit quand il est à d pas du centre ----------
      renvoie [x, y, transform, opacité, plan]. S = { w, h, T, cx, cy, ms, fl, n } ; x et y partent du centre. */
@@ -143,6 +154,7 @@
     const n = items.length, mv = MV[mode] || {}, haut = th.sens === "haut" || (th.sens !== "cote" && HAUT.includes(mode)), boucle = n > 2, calme = !!(MB.reducedMotion && MB.reducedMotion());
     const lu = MB.lumiere(), brille = lu && lu.id === "neon" && !clair(); // null = effets coupés par le vendeur
     dessins(); if (lu) document.documentElement.style.setProperty("--scn-mur", MB.matiere());
+    if (th.bgImg) dosePhoto();
     document.querySelectorAll(".scn-bg").forEach((x) => x.remove());
     const fond = document.createElement("div"); fond.className = "scn-bg dec dec-" + de + (calme ? " calme" : "") + (lu ? " reel" : ""); fond.innerHTML = decorHtml(de) + (lu && lu.g ? '<i class="eta" style="background:' + lu.g + '"></i>' : ""); $("#bgshade").after(fond);
 
@@ -280,6 +292,7 @@
       });
       const m = mod(p), i0 = Math.floor(m) % n, i1 = boucle ? (i0 + 1) % n : Math.min(n - 1, i0 + 1), k = sm((m - Math.floor(m)) * 3 - 1), dd = Math.abs(p - Math.round(p));
       fond.style.setProperty("--pc", css(mix(Q[i0].c, Q[i1].c, k)));
+      if (th.bgImg) { const u = Math.sin(p * 1.4); fond.style.setProperty("--ph", calme ? "none" : "perspective(900px) translate3d(" + (haut ? "0," + (-u * 16).toFixed(1) + "px" : (-u * 18).toFixed(1) + "px,0") + ",0) rotate" + (haut ? "X(" : "Y(") + (u * 3).toFixed(2) + "deg) scale(" + (1.12 + dd * 0.08).toFixed(3) + ")"); }
       if (de === "nuages" || de === "etoiles" || de === "vagues") fond.style.setProperty("--px", (-p * 40).toFixed(1) + "px");
       fic.style.opacity = (1 - cl(dd * 2.2, 0, 0.85)).toFixed(2);
       const o = mv.plan || mv.corde || mv.bloc || mv.cont || mv.pan || mv.etage ? 0 : 1 - dd * 1.7;

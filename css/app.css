@@ -590,3 +590,6 @@ html.light .presets button.on, html.light .swatches button.on { border-color: va
 
 /* Hébergement gratuit Netlify : son badge occupe le bas à droite, le menu passe au-dessus. */
 body:has(> #nl-badge-frame) { --safe-b: 48px; }
+html.light .tag, html.net .tag { color: var(--text); }
+/* Dégradés clairs (voir js/core.js) : frais lisibles */
+html.net .opt .fee { color: inherit; }

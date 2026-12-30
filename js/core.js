@@ -610,8 +610,13 @@
     const film = Array.isArray(t.film) && t.film.length > 1 ? t.film : null;
     r.setProperty("--film", film ? "linear-gradient(180deg, " + film.map((s) => s[0] + " " + s[1] + "%").join(", ") + ")" : "none");
     h.classList.toggle("has-film", t.bgStyle === "film" && !!film);
+    // Dégradés clairs : petit texte plus contrasté, de jour comme de nuit
+    const net = ["shirayuki", "silver", "toki", "kintsugi"].includes(t.style) && (t.mode === "light" ? ["#2b2440", "#4a4262"] : ["#e6e1f2", "#b9b3cc"]);
+    h.classList.toggle("net", !!net);
+    ["--muted", "--faint"].forEach((k, i) => (net ? r.setProperty(k, net[i]) : r.removeProperty(k)));
     const bg = document.getElementById("bgimg");
     const u = MB.mediaUrl(t.bgImg);
+    r.setProperty("--photo", u ? "url(\"" + u + "\")" : "none"); // reprise dans le décor des styles swipe (js/scenes.js)
     if (bg) { bg.style.backgroundImage = u ? "url(\"" + u + "\")" : "none"; bg.classList.toggle("on", !!u); }
     const tg = window.Telegram && window.Telegram.WebApp;
     try { if (tg && tg.setHeaderColor) { tg.setHeaderColor(t.bg || "#0d0d1f"); tg.setBackgroundColor(t.bg || "#0d0d1f"); } } catch (e) {}

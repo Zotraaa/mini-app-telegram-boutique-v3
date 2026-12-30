@@ -173,7 +173,11 @@ s-petitpot|Petit pot|coffret cercles bombe produit base mini cercle plat|j|Lilit
   const mix = (a, b, t) => { const A = hx(a), B = hx(b); return toHex(A.map((v, k) => v * (1 - t) + B[k] * t)); };
   const lum = (h) => { const [r, g, b] = hx(h); return (0.299 * r + 0.587 * g + 0.114 * b) / 255; };
   const rev = (f) => f ? f.slice().reverse().map((x) => [x[0], 100 - x[1]]) : null;
-  const DARK_FILM = { liquid: [["#0d1520", 0], ["#1d2a44", 50], ["#3b2b4a", 100]] };
+  const DARK_FILM = { liquid: [["#0d1520", 0], ["#1d2a44", 50], ["#3b2b4a", 100]],
+    shirayuki: [["#1e1c22", 0], ["#524f53", 24], ["#838280", 55], ["#99958e", 100]],
+    silver: [["#363638", 0], ["#777871", 45], ["#9c9c98", 100]],
+    toki: [["#472132", 0], ["#904854", 29], ["#b8796d", 60], ["#b1aba1", 100]],
+    kintsugi: [["#131515", 0], ["#3e352a", 46], ["#a37a35", 64], ["#baad8f", 100]] };
   window.MB_STYLES.forEach((s) => {
     // Aucun style ne coupe les animations : « Aucune » reste un choix du vendeur, pas un défaut
     if (s.motion === "none") s.motion = "sober";
@@ -184,7 +188,7 @@ s-petitpot|Petit pot|coffret cercles bombe produit base mini cercle plat|j|Lilit
       s.light = { accent: s.accent, accent2: s.accent2, bg: s.bg, card: s.card, op: s.op, film: s.film };
       s.dark = { accent: accD, accent2: s.accent2, bg: mix(accD, "#0a0a0f", 0.92), card: mix(accD, "#17171e", 0.86), op: Math.max(0.78, s.op), film: DARK_FILM[s.id] || rev(s.film) };
     } else {
-      s.dark = { accent: s.accent, accent2: s.accent2, bg: s.bg, card: s.card, op: s.op, film: s.film };
+      s.dark = { accent: s.accent, accent2: s.accent2, bg: s.bg, card: s.card, op: s.op, film: DARK_FILM[s.id] || s.film };
       s.light = { accent: accL, accent2: s.accent2, bg: mix(s.accent, "#ffffff", 0.93), card: "#ffffff", op: 0.86, film: rev(s.film) };
     }
     Object.assign(s, s.dark, { mode: "dark" });
