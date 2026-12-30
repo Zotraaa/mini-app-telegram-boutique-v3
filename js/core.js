@@ -171,10 +171,10 @@
     else if (obj && typeof obj === "object") Object.values(obj).forEach((v) => MB.collectRefs(v, set));
     return set;
   };
-  MB.EXT_TYPE = { mp4: "video/mp4", webm: "video/webm", mov: "video/quicktime", jpg: "image/jpeg", png: "image/png", webp: "image/webp", gif: "image/gif" };
-  const EXT = { "video/mp4": "mp4", "video/webm": "webm", "video/quicktime": "mov" };
+  MB.EXT_TYPE = { mp4: "video/mp4", webm: "video/webm", mov: "video/quicktime", jpg: "image/jpeg", png: "image/png", webp: "image/webp", gif: "image/gif", mp3: "audio/mpeg", m4a: "audio/mp4", aac: "audio/aac", ogg: "audio/ogg", wav: "audio/wav" };
+  const EXT = { "video/mp4": "mp4", "video/webm": "webm", "video/quicktime": "mov", "audio/mpeg": "mp3", "audio/mp4": "m4a", "audio/aac": "aac", "audio/ogg": "ogg", "audio/wav": "wav" };
   const toDataUrl = (blob) => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(blob); });
-  // files fourni (publication) : les vidéos deviennent des fichiers media/<id>.<ext>, chargés seulement quand on les regarde
+  // files fourni (publication) : les vidéos et la musique deviennent des fichiers media/<id>.<ext>, chargés seulement quand on les regarde
   MB.exportMedia = async (cfg, files) => {
     const out = {};
     for (const id of MB.collectRefs(cfg)) {
@@ -182,7 +182,7 @@
       try { blob = await tx("readonly", (st) => st.get(id)); } catch (e) {}
       const u = urls.get(id);
       if (!blob && u && !u.startsWith("data:")) { try { const r = await fetch(u); if (r.ok) blob = await r.blob(); } catch (e) {} }
-      if (blob && files && /^video\//.test(blob.type || types.get(id) || "")) {
+      if (blob && files && /^(video|audio)\//.test(blob.type || types.get(id) || "")) {
         const ty = blob.type || types.get(id), path = "media/" + id + "." + (EXT[ty] || "mp4");
         files[path] = blob; out[id] = path;
       } else if (blob) out[id] = await toDataUrl(blob);

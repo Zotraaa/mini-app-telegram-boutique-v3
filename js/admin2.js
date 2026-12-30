@@ -331,6 +331,55 @@
     $("#fReset", p).onclick = () => { th.fontDisplay = "Unbounded"; th.fontBody = "Manrope"; A.commit({ panel: true }); };
   };
 
+  /* Musique : fichier (vrai fond sonore) ou lien (petit lecteur officiel) */
+  const SONS = { mp3: "audio/mpeg", m4a: "audio/mp4", aac: "audio/aac", ogg: "audio/ogg", wav: "audio/wav" };
+  const lienTxt = (l) => (!l ? "" : l.err || (l.son ? "Fichier son reconnu : il jouera en fond." : l.n + " reconnu. Le client appuie sur la note de musique, puis sur lecture si besoin."));
+  A.musicCard = () => {
+    const M = MB.cfg.music, lien = M.mode === "link", son = M.src && MB.mediaUrl(M.src), fond = !lien || !!(MB.musicLink(M.url) || {}).son;
+    return '<div class="card glass" id="muscard"><h3>Musique de la boutique <span class="sp">' + A.tgl("music.on", M.on, "Activer la musique") + "</span></h3>" +
+      '<p class="help">Un petit fond sonore pendant que tes clients regardent. Ils ont toujours un bouton pour couper.</p>' +
+      '<div' + (M.on ? "" : ' style="display:none"') + ">" +
+      '<div class="field"><span>Ta musique vient de</span><div class="seg" id="musmode"><button data-v="file" class="' + (lien ? "" : "on") + '">Un fichier MP3</button><button data-v="link" class="' + (lien ? "on" : "") + '">Un lien</button></div></div>' +
+      (lien
+        ? A.field("Lien YouTube, Spotify, Deezer, SoundCloud ou Apple Music", A.inp("music.url", M.url, 'type="url" inputmode="url" maxlength="400" placeholder="Colle le lien ici"')) + '<p class="help" id="musinfo" aria-live="polite">' + esc(lienTxt(MB.musicLink(M.url))) + "</p>" +
+          '<div class="mus-try" id="mustry"></div><button class="btn sm ghost" id="musgo" style="margin-bottom:12px">Essayer le lien</button>' +
+          '<p class="help">Avec un lien, un petit lecteur s\'ouvre dans la boutique : le service ne laisse pas jouer son morceau caché en fond. Spotify, Deezer et Apple Music peuvent se limiter à un extrait si le client n\'est pas connecté à son compte.</p>'
+        : (son ? '<div class="mus-try"><audio controls preload="metadata" src="' + esc(son) + '"></audio></div>' : "") +
+          '<div class="upl" style="margin-bottom:12px"><span id="musup">' + A.upload(son ? "Changer le fichier" : "Importer un MP3", "audio/*,.mp3,.m4a,.aac,.ogg,.wav") + "</span>" + (son ? '<button class="btn sm danger" id="musdel">Retirer</button>' : "") + "</div>" +
+          '<p class="help">MP3 ou M4A, 15 Mo maximum. Le morceau tourne en boucle.</p>') +
+      A.field("Titre affiché (optionnel)", A.inp("music.titre", M.titre, 'maxlength="40" placeholder="Ex. Ambiance du soir"')) +
+      (fond ? A.field("Volume", A.range("music.vol", M.vol, 5, 100, 5, " %")) +
+        '<div class="row" style="justify-content:space-between;margin:4px 0 10px"><span>Démarrer au premier appui du client</span>' + A.tgl("music.auto", M.auto !== false, "Démarrer au premier appui") + "</div>" +
+        '<p class="help">Les téléphones interdisent le son tant que le client n\'a rien touché. S\'il coupe la musique, elle reste coupée à sa prochaine visite.</p>' : "") +
+      '<p class="help">Prends une musique que tu as le droit d\'utiliser pour un commerce (libre de droits, ou à toi).</p></div></div>';
+  };
+  A.bindMusic = (p) => {
+    const M = MB.cfg.music, c = $("#muscard", p), refait = () => { A.commit({ panel: true }); const n = $("#muscard", A.root); if (n) n.scrollIntoView({ block: "start" }); };
+    $("[data-k='music.on']", c).addEventListener("change", refait);
+    $$("#musmode button", c).forEach((b) => (b.onclick = () => { M.mode = b.dataset.v; refait(); }));
+    const f = $("#musup input", c);
+    if (f) f.onchange = async () => {
+      const x = f.files[0]; f.value = ""; if (!x) return;
+      try {
+        const ty = SONS[(x.name.split(".").pop() || "").toLowerCase()] || (Object.values(SONS).includes(x.type) ? x.type : "");
+        if (!ty) throw new Error("Choisis un fichier MP3 ou M4A.");
+        if (x.size > 15 * 1048576) throw new Error("Fichier trop lourd : 15 Mo maximum.");
+        const u = URL.createObjectURL(x), dur = await new Promise((r) => { const a = new Audio(); a.onloadedmetadata = () => r(1); a.onerror = () => r(0); setTimeout(() => r(0), 10000); a.src = u; });
+        URL.revokeObjectURL(u); if (!dur) throw new Error("Ce fichier son est illisible.");
+        const ref = await MB.putMedia(new Blob([x], { type: ty })), old = M.src;
+        M.src = ref; if (!M.titre) M.titre = x.name.replace(/\.\w+$/, "").replace(/_+/g, " ").slice(0, 40);
+        refait(); if (old) MB.delMedia(old); MB.toast("Musique ajoutée");
+      } catch (e) { MB.toast(e.message || "Échec de l'import"); }
+    };
+    const d = $("#musdel", c); if (d) d.onclick = () => { const old = M.src; M.src = null; refait(); MB.delMedia(old); };
+    const l = $("[data-k='music.url']", c);
+    if (l) {
+      l.addEventListener("input", () => { $("#musinfo", c).textContent = lienTxt(MB.musicLink(l.value)); $("#mustry", c).innerHTML = ""; });
+      const av = !!(MB.musicLink(M.url) || {}).son; l.addEventListener("change", () => { const ap = !!(MB.musicLink(l.value) || {}).son; if (ap !== av) refait(); }); // le volume n'existe que pour un fichier son
+      $("#musgo", c).onclick = () => { const k = MB.musicLink(l.value); if (!k || k.err) return MB.toast(k ? k.err : "Colle d'abord un lien"); $("#mustry", c).innerHTML = k.son ? '<audio controls autoplay src="' + esc(k.son) + '"></audio>' : MB.musicFrame(k); };
+    }
+  };
+
   /* Animation d'ouverture */
   const introCard = () => {
     const I = MB.cfg.intro, mu = I.media ? MB.mediaUrl(I.media) : "", isVid = mu && /^video\//.test(MB.mediaType(I.media));

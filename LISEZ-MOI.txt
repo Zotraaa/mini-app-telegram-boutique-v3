@@ -112,6 +112,14 @@ Le dossier contient DEUX pages :
    - Ordre des sections de l'accueil : onglet Boutique.
    - Badges (Nouveau, Best-seller…), effets, « Dupliquer » : dans la fiche du produit.
    - « Modifier tous les prix » : bouton en haut de l'onglet Produits.
+   - MUSIQUE (Admin → Boutique → Musique de la boutique), désactivée au départ :
+   - Un fichier MP3 ou M4A (15 Mo max) : vrai fond sonore, en boucle, volume au choix.
+     Il démarre au premier appui du client (les téléphones interdisent le son avant).
+   - Un lien YouTube, Spotify, Deezer, SoundCloud ou Apple Music : une note de musique
+     ouvre un petit lecteur dans la boutique. Il ne peut pas jouer caché en fond.
+     Spotify, Deezer et Apple Music peuvent se limiter à un extrait.
+   - Le client a toujours un bouton pour couper, et la boutique s'en souvient.
+   - Prends une musique que tu as le droit d'utiliser pour un commerce.
 
 9. STYLES ET PERSONNALISATION AVANCÉE (Admin → Thème)
    - Deux familles : « Style swipe » (70 styles : un produit en grand, on glisse, le contenant s'ouvre)

@@ -101,6 +101,8 @@ window.DEFAULT_SHOP = {
     look: "",             // "line" | "cartoon" | "real" ("" = celui de l'ouverture)
     density: "normal"     // "low" | "normal" | "high"
   },
+  // Fond sonore : mode "file" (src = "media:<id>") ou "link" (YouTube, Spotify, Deezer…). vol en %, auto = démarre au premier appui
+  music: { on: false, mode: "file", src: null, url: "", titre: "", vol: 35, auto: true },
   categories: [
     { id: "c1", name: "Fleurs", emoji: "🌿" },
     { id: "c2", name: "Concentrés", emoji: "💧" },
@@ -234,6 +236,7 @@ window.migrateConfig = function (raw) {
   let orderId = oc.orderId;
   if (!links.some((l) => l.id === orderId)) orderId = oc.orderUrl && links[1] ? links[1].id : (links[0] || {}).id || null;
   out.contact = { note: typeof oc.note === "string" ? oc.note : D.contact.note, orderId, links };
+  out.music = Object.assign({}, D.music, obj(c.music) ? c.music : {});
   out.intro = Object.assign({}, D.intro, obj(c.intro) ? c.intro : {});
   out.banner = Object.assign({}, D.banner, obj(c.banner) ? c.banner : {});
   out.promos = (arr(c.promos) ? c.promos : []).filter(obj).map((pr) => ({

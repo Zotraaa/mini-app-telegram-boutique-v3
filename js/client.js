@@ -267,6 +267,7 @@
       document.body.appendChild(a);
     }
     render();
+    if (!ADMIN && MB.musicInit) MB.musicInit();
     if (!ADMIN && MB.tuneInit) MB.tuneInit();
     setInterval(() => { const s = $("#status"); if (s) MB.paintStatus(s); }, 60000);
   }

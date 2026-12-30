@@ -1,0 +1,23 @@
+/* Bouton de musique : petit, au-dessus du menu, jamais sur un bouton existant */
+#musbtn { position: fixed; z-index: 48; left: 12px; bottom: calc(var(--nav-h) + var(--safe-b) + 22px); display: flex; align-items: center; height: 40px; padding: 0 11px; border-radius: 20px; background: rgba(18,18,28,.92); color: #fff; font-size: 12.5px; font-weight: 700; box-shadow: 0 8px 20px -10px rgba(0,0,0,.6); }
+#musbtn svg { width: 18px; height: 18px; flex: none; }
+#musbtn span { max-width: 180px; margin-left: 8px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; transition: max-width .5s ease, margin .5s ease, opacity .3s; }
+#musbtn.court span { max-width: 0; margin-left: 0; opacity: 0; }
+#musbtn:not(.on) svg { opacity: .7; }
+#musbtn i { position: absolute; left: 9px; top: 19px; width: 24px; height: 2px; border-radius: 2px; background: currentColor; transform: rotate(-42deg); }
+#musbtn.on i { display: none; }
+#musbtn.on svg { animation: musbat 1.6s ease-in-out infinite; }
+@keyframes musbat { 50% { transform: translateY(-2px) rotate(-6deg); } }
+@media (prefers-reduced-motion: reduce) { #musbtn.on svg { animation: none; } }
+[data-nav="top"] #musbtn, [data-nav="text"] #musbtn, [data-nav="menu"] #musbtn, [data-nav="right"] #musbtn { bottom: calc(18px + var(--safe-b)); }
+[data-nav="left"] #musbtn { left: auto; right: 12px; bottom: calc(18px + var(--safe-b)); }
+/* Écran swipe : sous le bouton « Voir tout », loin du produit et du prix */
+body:has(.page:not(.page-old) .scn) #musbtn { left: auto; right: 14px; top: calc(68px + env(safe-area-inset-top, 0px)); bottom: auto; }
+body:has(#tunebar, .dlg-back, .pp-back) #musbtn { display: none; }
+#musbox { position: fixed; z-index: 120; left: 50%; bottom: calc(var(--nav-h) + var(--safe-b) + 20px); width: min(calc(100vw - 24px), 380px); transform: translateX(-50%); padding: 8px; border-radius: 18px; background: #15151f; color: #fff; box-shadow: 0 24px 50px -16px rgba(0,0,0,.7); transition: opacity .25s, transform .25s; }
+#musbox.off { opacity: 0; pointer-events: none; transform: translate(-50%, 16px); }
+#musbox iframe, .mus-try iframe { display: block; width: 100%; border: 0; border-radius: 12px; background: #000; }
+.mus-h { display: flex; align-items: center; gap: 6px; padding: 0 2px 8px 6px; }
+.mus-h b { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 14px; }
+.mus-h button { height: 36px; padding: 0 13px; border-radius: 18px; background: rgba(255,255,255,.12); color: #fff; font-size: 12.5px; font-weight: 700; }
+.mus-try { margin: 0 0 12px; } .mus-try audio { width: 100%; }

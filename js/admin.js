@@ -244,6 +244,7 @@
       '<div class="upl"><span id="lup">' + A.upload(s.logoImg ? "Changer le logo" : "Importer un logo", "image/png,image/jpeg,image/webp,image/gif", "") + "</span>" +
       (s.logoImg ? '<button class="btn sm danger" id="ldel">Supprimer le logo</button>' : "") + "</div>" +
       '<p class="help" style="margin-top:10px">PNG transparent conseillé : la transparence est conservée, aucun fond n\'est ajouté. Sans logo, l\'initiale du nom s\'affiche.</p></div>' +
+      A.musicCard() +
       '<div class="card glass"><h3>Horaires</h3><div class="two">' + A.field("Ouverture", A.inp("shop.open", s.open, 'type="time"')) + A.field("Fermeture", A.inp("shop.close", s.close, 'type="time"')) + "</div>" +
       '<p class="help">Fermeture après minuit possible (ex. 18:00 → 02:00). Même heure d\'ouverture et de fermeture = ouvert 24h/24.</p>' +
       '<div class="field"><span>Jours d\'ouverture</span><div class="days">' + order.map((d) => '<label><input type="checkbox" data-day="' + d + '"' + (s.days.includes(d) ? " checked" : "") + '><span>' + D[order.indexOf(d)] + "</span></label>").join("") + "</div></div>" +
@@ -285,6 +286,7 @@
     A.onUpload(p, "#lup", () => ({ square: A.logoMode, maxW: 400 }), async (ref) => {
       const old = s.logoImg; s.logoImg = ref; A.commit({ panel: true }); if (old) await MB.delMedia(old);
     });
+    A.bindMusic(p);
     const ld = $("#ldel", p);
     if (ld) ld.onclick = async () => { const old = s.logoImg; s.logoImg = null; A.commit({ panel: true }); await MB.delMedia(old); };
   };
