@@ -168,7 +168,7 @@
     ["catLayout", "Catalogue", [["grid", "Grille"], ["list", "Liste"], ["big", "Grande carte"], ["mosaic", "Mosaïque"], ["rows", "Rangées"], ["menu", "Menu de restaurant"], ["index", "Index numéroté"], ["marquee", "Défilement"], ["circle", "Ronds"], ["diamond", "Losanges"], ["triangle", "Triangles"], ["float", "Vignettes qui flottent"]].concat(MB_SCN.m.map((x) => [x[0], x[1] + " (swipe)"]))],
     ["decor", "Décor (styles swipe)", MB_SCN.d], ["titre", "Nom du produit (styles swipe)", MB_SCN.t], ["ton", "Couleur du fond (styles swipe)", MB_SCN.c],
     ["contenant", "Contenant qui s'ouvre (styles swipe)", MB_SCN.o], ["volume", "Produit en 3D (styles swipe)", MB_SCN.v], ["ambiance", "Ambiance autour du produit (styles swipe)", MB_SCN.a], ["lumiere", "Couleur de la lumière (styles swipe)", MB_SCN.l],
-    ["fiche", "Fiche du bas (styles swipe)", MB_SCN.f], ["puces", "Repères (styles swipe)", MB_SCN.n], ["prix", "Prix (styles swipe)", MB_SCN.p],
+    ["fiche", "Fiche du bas (styles swipe)", MB_SCN.f], ["sens", "Sens du glissement (styles swipe)", MB_SCN.s], ["puces", "Repères (styles swipe)", MB_SCN.n], ["prix", "Prix (styles swipe)", MB_SCN.p],
     ["navLabels", "Texte sous les icônes", [["show", "Avec le texte"], ["hide", "Icônes seules"]]],
     ["logoPos", "Logo", [["center", "Centré"], ["left", "À gauche"], ["hide", "Caché"]]],
     ["namePos", "Nom de la boutique", [["center", "Centré"], ["left", "À gauche"]]],

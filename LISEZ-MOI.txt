@@ -3,7 +3,7 @@ BOUTIQUE MINI-APP TELEGRAM — MODE D'EMPLOI
 
 Le dossier contient DEUX pages :
    - index.html               → la boutique, pour les clients (aucun accès admin dedans)
-   - gestion.html              → l'espace vendeur (admin), à garder pour toi
+   - gestion.html      → l'espace vendeur (admin), à garder pour toi
 
 0. AVANT TOUT : RENOMME LA PAGE ADMIN
    - Renomme gestion.html avec un nom que personne ne peut deviner,
@@ -114,13 +114,19 @@ Le dossier contient DEUX pages :
    - « Modifier tous les prix » : bouton en haut de l'onglet Produits.
 
 9. STYLES ET PERSONNALISATION AVANCÉE (Admin → Thème)
-   - Deux familles : « Style swipe » (44 styles : un produit en grand, on glisse, le contenant s'ouvre)
+   - Deux familles : « Style swipe » (70 styles : un produit en grand, on glisse, le contenant s'ouvre)
      et « Style classique » (64 styles : liste, grille, vignettes).
+   - Dans un style swipe, le client glisse dans les deux sens. Une petite aide lui montre le geste la première
+     fois, le bouton en haut à droite affiche tous les produits, le bouton en bas à gauche ouvre le menu.
+   - « Sens du glissement » : automatique, toujours vers le haut, ou toujours sur le côté.
    - « Jour ou nuit » : selon le style, toujours jour, ou toujours nuit.
    - « Effets » (fumée, feuilles, lumières…) : activés de base, un bouton coupe tout.
    - « Écrire sur mes contenants » : forme, textes, couleurs, police, logo, ou ta propre image d'étiquette.
      Pour un seul produit : Produits → le produit → « Contenant ».
+     Avec la forme « Coffret », « Importer une texture » habille toute la boîte (bois, marbre, cuir…).
    - Pour un beau rendu, détoure la photo du produit (Basique ou Premium) : sans ça, elle reste un rectangle.
+     Il reste une ombre ou une tache ? « Retoucher à la main » : la baguette enlève une zone en un appui,
+     la gomme efface au doigt, « Remettre » fait revenir un bout du produit. Deux doigts pour agrandir.
    - Touche un style pour l'essayer sur toute la page, puis « Garder » ou « Revenir ».
      « Revenir à mon style d'avant » remet le style précédent.
    - Les 8 ambiances d'origine sont toujours là et remettent le rendu de base.
@@ -158,7 +164,7 @@ Le dossier contient DEUX pages :
 11. PERSONNALISATION EN DIRECT (la méthode conseillée)
    - Admin → Thème : touche un style, puis « Voir la boutique → » sous l'essai.
      La boutique demande « Passer à la suite de la personnalisation ? ».
-   - Oui : une petite barre en haut guide étape par étape (29 étapes, compteur « 3/29 ») :
+   - Oui : une petite barre guide étape par étape (30 à 41 étapes selon le style, avec un compteur) :
      barre de navigation, accueil (logo, nom, slogan écrit au stylo…), catalogue, fiche produit,
      panier (code promo), avis, animations. Chaque choix se voit tout de suite. La barre se replie
      en la touchant. La boutique change de page toute seule quand une page est finie.

@@ -115,7 +115,7 @@
       tailles.push(t);
     }
     const gros = tailles.reduce((m, v) => Math.max(m, v), 0), garde = new Float32Array(N);
-    for (let i = 0; i < N; i++) garde[i] = lab[i] && tailles[lab[i]] > gros * 0.03 ? 1 : 0;
+    for (let i = 0; i < N; i++) garde[i] = lab[i] && tailles[lab[i]] > gros * 0.03 || (im.ret && im.ret[i] === 2) ? 1 : 0; // ce qui est remis à la main reste
     const pres = flou(garde, w, h, 3), a = new Float32Array(N); for (let i = 0; i < N; i++) a[i] = pres[i] > 0 ? brut[i] : 0;
     const fl = flou(flou(a, w, h, 1 + Math.round(doux / 2)), w, h, Math.round(doux / 2)); // deux passes : contour doux, rentré d'un rien
     const F = new Float32Array(N); for (let i = 0; i < N; i++) F[i] = Math.min(lisse((fl[i] - 0.3) / 0.68), a[i] > 0.02 ? 1 : 0);
@@ -136,20 +136,36 @@
     return { cv: o, part };
   };
 
+  /* ---------- Retouche à la main : im.ret vaut 1 où le vendeur a enlevé, 2 où il a remis ---------- */
+  const retouche = (im, brut) => { const t = im.ret; return t ? brut.map((v, i) => t[i] === 1 ? 0 : t[i] === 2 ? 1 : v) : brut; };
+  // Baguette : part du point touché et prend tout ce qui se touche et a presque la même couleur
+  const baguette = (im, masque, X, Y, tol) => {
+    const { w, h, d } = im, N = w * h, c = [0, 0, 0]; let n = 0;
+    for (let y = Math.max(0, Y - 2); y <= Math.min(h - 1, Y + 2); y++) for (let x = Math.max(0, X - 2); x <= Math.min(w - 1, X + 2); x++) { const i = y * w + x; if (masque[i] > 0.05) { for (let k = 0; k < 3; k++) c[k] += d[i * 4 + k]; n++; } }
+    if (!n) return null; for (let k = 0; k < 3; k++) c[k] /= n;
+    const vu = new Uint8Array(N), pile = new Int32Array(N), T = (6 + tol * 1.3) ** 2, out = []; let m = 0;
+    const va = (i) => { if (vu[i] || masque[i] <= 0.05) return; const a = d[i * 4] - c[0], b = d[i * 4 + 1] - c[1], e = d[i * 4 + 2] - c[2], L = 0.3 * a + 0.59 * b + 0.11 * e; if (L * L * 0.6 + ((a - L) ** 2 + (b - L) ** 2 + (e - L) ** 2) * 1.6 < T) { vu[i] = 1; pile[m++] = i; } };
+    for (let y = Math.max(0, Y - 2); y <= Math.min(h - 1, Y + 2); y++) for (let x = Math.max(0, X - 2); x <= Math.min(w - 1, X + 2); x++) va(y * w + x);
+    while (m) { const i = pile[--m], x = i % w; out.push(i); if (x) va(i - 1); if (x < w - 1) va(i + 1); if (i >= w) va(i - w); if (i < N - w) va(i + w); }
+    for (let t = 0, k = 0; t < 3; t++) for (const l = out.length; k < l; k++) { const i = out[k], x = i % w; for (const j of [x ? i - 1 : -1, x < w - 1 ? i + 1 : -1, i - w, i + w]) if (j >= 0 && j < N && !vu[j]) { vu[j] = 1; out.push(j); } } // trois points de plus : pas de liseré
+    return out;
+  };
+
   A.detourer = async (blob) => {
     const im = await lire(blob);
     return new Promise((res) => {
       const back = document.createElement("div"); back.className = "dlg-back"; let mode = "basique", brut = null, der = null, tour = 0;
       back.innerHTML = '<div class="dlg glass det" role="dialog" aria-modal="true" aria-label="Enlever le fond"><h3>Enlever le fond</h3>' +
         '<div class="det-m" role="group" aria-label="Type de détourage"><button data-m="basique"><b>Basique</b><small>Fond uni, instantané</small></button><button data-m="premium"><b>Premium</b><small>IA, pour tous les fonds</small></button></div>' +
-        '<div class="det-v"><img class="av" alt="Photo d\'origine"><canvas class="ap" aria-label="Photo sans fond"></canvas><span class="det-w" role="status"></span></div>' +
+        '<div class="det-v"><img class="av" alt="Photo d\'origine"><canvas class="ap" aria-label="Photo sans fond"></canvas><div class="rt" hidden><canvas></canvas><i></i></div><span class="det-w" role="status"></span></div>' +
+        '<div class="det-t" hidden><div class="seg" role="group" aria-label="Outil"><button data-o="b">Baguette</button><button data-o="g">Gomme</button><button data-o="r">Remettre</button></div><p class="help"></p><label class="det-r"><span></span><input type="range" min="1" max="100"></label><div class="row"><button class="btn sm ghost" data-un>Revenir en arrière</button><button class="btn sm" data-fini>Terminé</button></div></div>' +
         '<div class="det-f" role="group" aria-label="Fond de l\'aperçu"><button data-f="#6d3fe0" aria-label="Aperçu sur violet"></button><button data-f="#f4f1fc" aria-label="Aperçu sur clair"></button><button data-f="#0d0d1f" aria-label="Aperçu sur sombre"></button><button class="det-o">Voir l\'original</button></div>' +
-        '<p class="det-c"></p><label class="det-r det-force"><span>Force</span><input type="range" min="0" max="100" value="25"></label><label class="det-r det-doux"><span>Contour doux</span><input type="range" min="0" max="8" value="2"></label>' +
+        '<p class="det-c"></p><label class="det-r det-force"><span>Force</span><input type="range" min="0" max="100" value="25"></label><label class="det-r det-doux"><span>Contour doux</span><input type="range" min="0" max="8" value="2"></label><button class="btn block ghost det-ret">Retoucher à la main</button>' +
         '<div class="stack"><button class="btn block det-ok" disabled>Garder</button><button class="btn block ghost det-no">Annuler</button></div></div>';
       document.body.append(back);
       const q = (s) => $(s, back), dire = (m) => { q(".det-w").textContent = m || ""; }, av = q(".av"), url = URL.createObjectURL(blob); av.src = url;
       const montrer = () => {
-        const r = finir(im, brut, +q(".det-doux input").value); der = r.part > 0.005 ? r.cv : null; const c = q(".ap");
+        const r = finir(im, retouche(im, brut), +q(".det-doux input").value); der = r.part > 0.005 ? r.cv : null; const c = q(".ap");
         if (der) { c.width = der.width; c.height = der.height; c.getContext("2d").drawImage(der, 0, 0); } else c.width = c.height = 1;
         q(".det-ok").disabled = !der; dire(der ? "" : "Rien trouvé à garder");
         q(".det-c").textContent = mode === "basique" ? (!im.fond.uni ? "Le fond n'a pas l'air uni : essaie Premium, ou reprends la photo sur une feuille de couleur." : "Il manque un bout ? Baisse la force. Il reste du fond ? Monte-la. Produit de la même couleur que le fond : prends Premium.") : "Il reste un bout du décor ? Reprends la photo avec le produit seul, bien éclairé.";
@@ -159,17 +175,58 @@
         dire("Détourage en cours…"); await new Promise((r) => setTimeout(r, 40)); if (moi !== tour) return;
         try {
           const b = m === "basique" ? basique(im, +q(".det-force input").value) : im.ia || (im.ia = await masqueIA(im, (t) => { if (moi === tour) dire(t); }));
-          if (moi !== tour) return; brut = b; montrer();
+          if (moi !== tour) return; brut = b; montrer(); q(".det-ret").disabled = false;
         } catch (e) {
           if (moi !== tour) return; mode = "basique"; await calculer();
           q(".det-c").textContent = "L'IA n'a pas pu démarrer sur cet appareil. Vérifie ta connexion et réessaie, ou garde le Basique.";
         }
       };
+      // Un doigt : l'outil. Deux doigts : agrandir et se déplacer.
+      const boite = q(".rt"), toile = $("canvas", boite), rond = $("i", boite), barre = q(".det-t"), regle = $("input", barre), avant = [], VAL = { b: 25, g: 30, r: 30 }; let outil = "b", dernier = null, z = { k: 1, x: 0, y: 0 }, base = 1;
+      const AIDE = { b: "Touche ce que tu veux enlever : toute la zone de la même couleur part d'un coup.", g: "Passe le doigt sur ce que tu veux enlever.", r: "Passe le doigt là où il manque un bout du produit : il revient." };
+      const cadre = () => { toile.style.width = im.w * base + "px"; toile.style.height = im.h * base + "px"; toile.style.transform = "translate(" + z.x + "px," + z.y + "px) scale(" + z.k + ")"; };
+      const peindre = (x0 = 0, y0 = 0, x1 = im.w, y1 = im.h) => { // ce qui est enlevé reste visible en transparence
+        x0 = Math.max(0, x0 | 0); y0 = Math.max(0, y0 | 0); x1 = Math.min(im.w, Math.ceil(x1)); y1 = Math.min(im.h, Math.ceil(y1)); const w = x1 - x0, h = y1 - y0; if (w < 1 || h < 1) return; const o = new ImageData(w, h);
+        for (let y = 0, j = 0; y < h; y++) for (let x = 0; x < w; x++, j += 4) { const i = (y + y0) * im.w + x + x0, t = im.ret[i], v = t === 1 ? 0 : t === 2 ? 1 : brut[i]; o.data[j] = im.d[i * 4]; o.data[j + 1] = im.d[i * 4 + 1]; o.data[j + 2] = im.d[i * 4 + 2]; o.data[j + 3] = 40 + v * 215; }
+        toile.getContext("2d").putImageData(o, x0, y0); };
+      const garde = () => { avant.push(im.ret.slice()); if (avant.length > 12) avant.shift(); q("[data-un]").disabled = false; };
+      const choisir = (o) => { outil = o; dernier = null; barre.querySelectorAll("[data-o]").forEach((b) => { b.classList.toggle("on", b.dataset.o === o); b.setAttribute("aria-pressed", b.dataset.o === o); }); $(".help", barre).textContent = AIDE[o] + " Deux doigts pour agrandir."; $(".det-r span", barre).textContent = o === "b" ? "Étendue" : "Taille"; regle.value = VAL[o]; };
+      const prendre = (x, y) => { const l = baguette(im, retouche(im, brut), x, y, VAL.b); if (!l) { dire("Touche une partie encore visible"); return false; } garde(); l.forEach((i) => (im.ret[i] = 1)); dire(""); peindre(); return true; };
+      const trait = (a, b) => { const R = (4 + VAL[outil] * 0.4) / (base * z.k), v = outil === "g" ? 1 : 2, n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / (R * 0.4)));
+        for (let k = 0; k <= n; k++) { const X = a[0] + (b[0] - a[0]) * k / n, Y = a[1] + (b[1] - a[1]) * k / n; for (let y = Math.max(0, Math.ceil(Y - R)); y <= Math.min(im.h - 1, Y + R); y++) for (let x = Math.max(0, Math.ceil(X - R)); x <= Math.min(im.w - 1, X + R); x++) if ((x - X) ** 2 + (y - Y) ** 2 <= R * R) im.ret[y * im.w + x] = v; }
+        peindre(Math.min(a[0], b[0]) - R - 1, Math.min(a[1], b[1]) - R - 1, Math.max(a[0], b[0]) + R + 2, Math.max(a[1], b[1]) + R + 2); };
+      const ouvrir = (on) => {
+        back.classList.toggle("ret-on", on); boite.hidden = barre.hidden = !on; dire("");
+        if (on) { im.ret = im.ret || new Uint8Array(im.w * im.h); toile.width = im.w; toile.height = im.h; const B = q(".det-v").getBoundingClientRect(); base = Math.min(B.width / im.w, B.height / im.h); z = { k: 1, x: (B.width - im.w * base) / 2, y: (B.height - im.h * base) / 2 }; cadre(); peindre(); choisir("b"); q("[data-un]").disabled = !avant.length; } else montrer();
+      };
+      const doigts = new Map(); let geste = null; const img = (e) => { const r = toile.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * im.w, (e.clientY - r.top) / r.height * im.h]; };
+      const suivre = (e, on) => { const r = boite.getBoundingClientRect(), t = 8 + VAL[outil] * 0.8; rond.style.cssText = on && outil !== "b" ? "display:block;width:" + t + "px;height:" + t + "px;left:" + (e.clientX - r.left) + "px;top:" + (e.clientY - r.top) + "px" : ""; };
+      const paire = () => { const [a, b] = [...doigts.values()]; return { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; };
+      boite.addEventListener("pointerdown", (e) => {
+        e.preventDefault(); try { boite.setPointerCapture(e.pointerId); } catch (x) {} doigts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (doigts.size === 2) { if (geste && geste.p && geste.fait) { im.ret = avant.pop(); peindre(); } geste = { z: Object.assign({}, z), o: paire() }; suivre(e, false); }
+        else if (doigts.size === 1) { geste = { p: img(e), x: e.clientX, y: e.clientY }; suivre(e, true); }
+      });
+      boite.addEventListener("pointermove", (e) => {
+        if (!doigts.has(e.pointerId) || !geste) return; doigts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (geste.o && doigts.size === 2) { const n = paire(), B = boite.getBoundingClientRect(), k = Math.min(8, Math.max(1, geste.z.k * n.d / geste.o.d)), f = k / geste.z.k; z = { k, x: n.x - B.left - (geste.o.x - B.left - geste.z.x) * f, y: n.y - B.top - (geste.o.y - B.top - geste.z.y) * f }; cadre(); }
+        else if (geste.p && outil !== "b") { const n = img(e); if (!geste.fait) { garde(); geste.fait = true; } trait(geste.p, n); geste.p = n; suivre(e, true); }
+      });
+      const lacher = (e) => {
+        doigts.delete(e.pointerId); suivre(e, false); const g = geste; if (!doigts.size) geste = null; if (!g || !g.p || e.type !== "pointerup") return;
+        if (outil === "b") { if (Math.hypot(e.clientX - g.x, e.clientY - g.y) < 12) { const [x, y] = g.p.map(Math.floor); dernier = x >= 0 && y >= 0 && x < im.w && y < im.h && prendre(x, y) ? [x, y] : null; } }
+        else if (!g.fait) { garde(); trait(g.p, g.p); }
+      };
+      boite.addEventListener("pointerup", lacher); boite.addEventListener("pointercancel", lacher);
+      regle.oninput = () => { VAL[outil] = +regle.value; };
+      regle.onchange = () => { if (outil === "b" && dernier && avant.length) { im.ret = avant.pop(); prendre(...dernier); } }; // l'étendue refait le dernier appui
       const fin = (v) => { tour++; URL.revokeObjectURL(url); document.removeEventListener("keydown", ech); back.remove(); res(v); };
       const ech = (e) => { if (e.key === "Escape") fin(null); }; document.addEventListener("keydown", ech);
       back.addEventListener("click", (e) => {
         const b = e.target.closest("button"); if (!b) return;
-        if (b.dataset.m) { if (b.dataset.m !== mode) { mode = b.dataset.m; calculer(); } }
+        if (b.matches(".det-ret")) ouvrir(true); else if ("fini" in b.dataset) ouvrir(false); else if (b.dataset.o) choisir(b.dataset.o);
+        else if ("un" in b.dataset) { if (avant.length) { im.ret = avant.pop(); dernier = null; peindre(); b.disabled = !avant.length; } }
+        else if (b.dataset.m) { if (b.dataset.m !== mode) { mode = b.dataset.m; calculer(); } }
         else if (b.dataset.f) q(".det-v").style.background = b.dataset.f;
         else if (b.matches(".det-o")) { const o = q(".det-v").classList.toggle("orig"); b.textContent = o ? "Voir le résultat" : "Voir l'original"; }
         else if (b.matches(".det-no")) fin(null);

@@ -45,6 +45,7 @@
     { p: "catalog", t: "Nom du produit en grand", k: "titre", o: window.MB_SCN.t, when: () => MB.SCENES.includes(th().catLayout) && th().catLayout !== "mur" },
     { p: "catalog", t: "Couleur du fond", k: "ton", o: window.MB_SCN.c, when: () => MB.SCENES.includes(th().catLayout) },
     { p: "catalog", t: "Fiche du bas", k: "fiche", o: window.MB_SCN.f, when: () => MB.SCENES.includes(th().catLayout) && th().catLayout !== "mur" },
+    { p: "catalog", t: "Sens du glissement", k: "sens", o: window.MB_SCN.s, h: "Les deux sens marchent toujours : ici tu choisis celui qu'on montre au client.", when: () => MB.SCENES.includes(th().catLayout) && th().catLayout !== "mur" },
     { p: "catalog", t: "Repères", k: "puces", o: window.MB_SCN.n, when: () => MB.SCENES.includes(th().catLayout) && th().catLayout !== "mur" },
     { p: "catalog", t: "Prix", k: "prix", o: window.MB_SCN.p, when: () => MB.SCENES.includes(th().catLayout) && th().catLayout !== "mur" },
     { p: "catalog", t: "Forme des cartes", k: "pcard", o: [["top", "Photo en haut"], ["side", "Photo à gauche"], ["overlay", "Texte sur la photo"], ["polaroid", "Polaroid"], ["ticket", "Ticket"], ["text", "Texte seul"]], when: () => ["grid", "list", "big", "mosaic", "rows"].includes(th().catLayout) },
@@ -118,6 +119,7 @@
       (last ? '<button class="tn-cancel">Tout annuler</button><button class="tn-save">Enregistrer</button>' : '<button class="tn-skip">Fermer</button><button class="tn-next">Suivant →</button>') + "</div></div>" : "";
     bar.innerHTML = head + body;
     bar.classList.toggle("open", !!st.open);
+    bar.classList.toggle("haut", ["fiche", "puces", "prix"].includes(s.k)); // ces réglages changent le bas de l'écran : la barre passe en haut
     place();
     bindHead();
     if (!st.open) return;

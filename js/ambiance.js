@@ -1,5 +1,5 @@
 /* Ambiance autour du produit : fumée, feuilles de chanvre, cristaux, petits exemplaires qui flottent.
-   Tout est dessiné ici, sur deux calques : un derrière le produit, un devant. */
+   Tout est dessiné ici, sur trois calques : derrière le nom, derrière le produit, devant. */
 (function () {
   const TAU = Math.PI * 2, toile = (n) => { const c = document.createElement("canvas"); c.width = c.height = n; return c; };
   const memo = {}, garde = (k, f) => memo[k] || (memo[k] = f());
@@ -25,23 +25,23 @@
   /* st : la scène ; S : ses mesures ; produit() : image du produit affiché, source() : [x, y] d'où sort la fumée */
   MB.ambiance = (type, st, S, clair, produit, source, L) => {
     if (!L || (type === "rien" && !L.f)) return null;
-    const C = [12, 27].map((z) => { const c = document.createElement("canvas"); c.className = "scn-am"; c.style.zIndex = z; c.setAttribute("aria-hidden", "true"); st.append(c); return c; }), X = C.map((c) => c.getContext("2d")), r = hasard(91), R = Math.min(1.25, window.devicePixelRatio || 1);
-    const pluie = type === "pluie", F = type === "fumee" || type === "melange", FE = type === "feuilles" || type === "melange", n = FE ? (type === "melange" ? 7 : 11) : type === "minis" ? 9 : type === "cristaux" ? 34 : pluie ? 90 : 0;
+    const C = [2, 12, 27].map((z) => { const c = document.createElement("canvas"); c.className = "scn-am"; c.style.zIndex = z; if (z === 2 && type !== "pluie") c.style.opacity = 0.6; c.setAttribute("aria-hidden", "true"); st.append(c); return c; }), X = C.map((c) => c.getContext("2d")), r = hasard(91), R = Math.min(1.25, window.devicePixelRatio || 1);
+    const pluie = type === "pluie", F = type === "fumee" || type === "melange", FE = type === "feuilles" || type === "melange", n = FE ? (type === "melange" ? 5 : 8) : type === "minis" ? 6 : type === "cristaux" ? 24 : pluie ? 80 : 0;
     const G = Array.from({ length: n }, (_, i) => ({ x: r(), y: r(), v: 0.55 + r() * 0.7, t: r() * TAU, s: i % 4 === 0 ? 1 : 0, k: i % 3, z: 0.6 + r() * 0.6 }));
     let W = 0, H = 0, mini = null, de = null;
     return (ms) => {
       if (S.w !== W || S.h !== H) { W = S.w; H = S.h; C.forEach((c, i) => { c.width = W * R; c.height = H * R; X[i].setTransform(R, 0, 0, R, 0, 0); }); }
-      X.forEach((x) => x.clearRect(0, 0, W, H)); const T = ms / 1000, bas = S.cBas, haut = S.y0; MB.faisceaux(X[0], L, T, W, 0, bas, clair);
-      if (F) { const [sx, sy, force] = source(); for (let i = 0; i < 15; i++) { const u = (T / 5.2 + i / 15) % 1, x = X[i % 5 ? 0 : 1], q = W * (0.2 + u * 0.62), a = Math.sin(u * Math.PI) ** 0.8 * (i % 5 ? 0.95 : 0.42) * force * (clair ? 0.6 : 1); x.save(); x.globalAlpha = a; x.translate(sx + Math.sin(u * 5 + i * 2.4) * W * (0.03 + u * 0.17), sy - u * (sy - haut) * 0.95); x.rotate(i + T * 0.16 * (i % 2 ? 1 : -1)); x.drawImage(bouffee(i % 4, clair), -q / 2, -q / 2, q, q); x.restore(); } }
-      if (type === "minis") { const p = produit(); if (p !== de) { de = p; mini = null; if (p) try { mini = [flou(p, 130, 0), flou(p, 130, 5)]; } catch (e) {} } }
+      X.forEach((x) => x.clearRect(0, 0, W, H)); const T = ms / 1000, bas = S.cBas, haut = S.y0; MB.faisceaux(X[1], L, T, W, 0, bas, clair);
+      if (F) { const [sx, sy, force] = source(); for (let i = 0; i < 15; i++) { const u = (T / 5.2 + i / 15) % 1, x = X[i % 5 ? 1 : 2], q = W * (0.2 + u * 0.62), a = Math.sin(u * Math.PI) ** 0.8 * (i % 5 ? 0.95 : 0.42) * force * (clair ? 0.6 : 1); x.save(); x.globalAlpha = a; x.translate(sx + Math.sin(u * 5 + i * 2.4) * W * (0.03 + u * 0.17), sy - u * (sy - haut) * 0.95); x.rotate(i + T * 0.16 * (i % 2 ? 1 : -1)); x.drawImage(bouffee(i % 4, clair), -q / 2, -q / 2, q, q); x.restore(); } }
+      if (type === "minis") { const p = produit(); if (p !== de) { de = p; mini = null; if (p) try { mini = [flou(p, 130, 4), flou(p, 130, 8)]; } catch (e) {} } }
       G.forEach((g) => {
-        const x = X[g.s]; x.save();
+        const x = X[0]; x.save(); // tout ce qui flotte passe derrière le nom et le produit
         if (pluie) { const y = ((g.y + T * (0.75 + g.z * 0.5)) % 1) * (bas + 60) - 40, l = 16 + g.z * 26, px = g.x * W * 1.2 - y * 0.12; x.globalAlpha = g.s ? 0.3 : 0.17; x.strokeStyle = clair ? "#5a6a86" : "rgb(" + (g.k ? L.d : L.c) + ")"; x.lineWidth = g.s ? 1.5 : 1; x.beginPath(); x.moveTo(px, y); x.lineTo(px - l * 0.12, y + l); x.stroke(); }
         else if (type === "cristaux") { const y = bas - ((g.y + T * 0.035 * g.v) % 1) * (bas - haut), s = 6 + g.z * 13; x.globalAlpha = Math.max(0, Math.sin(T * 1.7 * g.v + g.t)) ** 2 * 0.95; x.translate(g.x * W + Math.sin(T * 0.6 + g.t) * 14, y); x.rotate(g.t + T * 0.3); x.drawImage(cristal(), -s, -s, s * 2, s * 2); }
         else if (type === "minis") { if (mini) { // autour du produit, jamais dessus
-          const c = g.t + T * 0.13 * g.v, px = S.cx + Math.cos(c) * W * (0.40 + g.x * 0.1), py = (haut + bas) / 2 + Math.sin(c * 1.3 + g.y * 6) * (bas - haut) * 0.42, s = W * (g.s ? 0.2 : 0.075 + g.x * 0.06); x.globalAlpha = g.s ? 0.8 : 1; x.translate(px, py); x.rotate(g.t + Math.sin(T * 0.5 * g.v + g.t) * 0.9); x.drawImage(mini[g.s], -s / 2, -s / 2, s, s); } }
+          const c = g.t + T * 0.13 * g.v, px = S.cx + Math.cos(c) * W * (0.40 + g.x * 0.1), py = (haut + bas) / 2 + Math.sin(c * 1.3 + g.y * 6) * (bas - haut) * 0.42, s = W * (g.s ? 0.2 : 0.075 + g.x * 0.06); x.globalAlpha = g.s ? 0.6 : 0.8; x.translate(px, py); x.rotate(g.t + Math.sin(T * 0.5 * g.v + g.t) * 0.9); x.drawImage(mini[g.s], -s / 2, -s / 2, s, s); } }
         else { const u = (g.y + T * 0.05 * g.v) % 1, cote = g.x < 0.5 ? g.x * 0.5 : 1 - (1 - g.x) * 0.5, s = W * (g.s ? 0.27 : 0.1 + g.z * 0.06); // les feuilles tombent sur les côtés
-          x.globalAlpha = Math.min(1, u * 8, (1 - u) * 8) * (g.s ? 0.75 : 0.95); x.translate(cote * W + Math.sin(T * 0.8 * g.v + g.t) * 26, haut - 20 + u * (bas - haut + 40)); x.rotate(Math.sin(T * 0.55 * g.v + g.t) * 1.1 + g.t); x.scale(0.35 + 0.65 * Math.abs(Math.cos(T * 0.7 * g.v + g.t)), 1); x.drawImage(g.s ? garde("lf" + g.k, () => flou(feuille(g.k), 220, 6)) : feuille(g.k), -s / 2, -s / 2, s, s); }
+          x.globalAlpha = Math.min(1, u * 8, (1 - u) * 8) * (g.s ? 0.75 : 0.95); x.translate(cote * W + Math.sin(T * 0.8 * g.v + g.t) * 26, haut - 20 + u * (bas - haut + 40)); x.rotate(Math.sin(T * 0.55 * g.v + g.t) * 1.1 + g.t); x.scale(0.35 + 0.65 * Math.abs(Math.cos(T * 0.7 * g.v + g.t)), 1); x.drawImage(garde("lf" + g.k + g.s, () => flou(feuille(g.k), 220, g.s ? 9 : 4)), -s / 2, -s / 2, s, s); }
         x.restore();
       });
     };

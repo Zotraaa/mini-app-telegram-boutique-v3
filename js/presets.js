@@ -17,16 +17,16 @@ carrousel|Carrousel|carrousel cercles geant produit base points simple|d|Archivo
 vitrine|Vitrine|vitrine studio geant produit base points simple|j|Anton|#6d3fe0 #e23a8c|bottom
 s-galerie|Galerie 3D|galerie spots fin profond centre points simple|d|Syne|#b9a5ff #ff7ac0|bottom
 s-cube|Cube|cube grille geant profond base barres simple|d|Orbitron|#38d6ff #8b5cf6|dock
-s-cartes|Pile de cartes|cartes carrelage bloc accent ticket mini simple|d|Alfa Slab One|#0c7a4b #f3b52f|bottom
+s-cartes|Pile de cartes|cartes carrelage bloc accent base points simple|d|Alfa Slab One|#0c7a4b #f3b52f|bottom
 s-eventail|Éventail|eventail rayons bombe produit centre points cercle|d|Lilita One|#e0541f #ffc44d|bottom
-s-roue|Grande roue|roue nuages bombe produit centre mini simple|j|Fredoka|#2f8fe0 #ff8a5c|pill
+s-roue|Grande roue|roue nuages bombe produit centre points simple|j|Fredoka|#2f8fe0 #ff8a5c|pill
 s-piece|Pièce d'or|piece rayons contour accent centre points simple|d|Cinzel|#8a6414 #ffd876|bottom
 s-orbite|Orbite|orbite etoiles fin profond centre points simple|d|Michroma|#9db4ff #c08bff|dock
 s-tunnel|Hyperespace|tunnel etoiles echo profond base barres simple|d|Audiowide|#7cf0d0 #7a5cff|bottom
 s-pendule|Balancier|pendule fenetre vertical neutre base points etiquette|j|Bodoni Moda|#7a4b2a #c98a4b|bottom
 s-podium|Podium|podium spots geant accent centre barres simple|d|Anton|#5a2bd0 #ffcf4a|bottom
 s-saut|Dessin animé|saut points bombe produit base barres cercle|j|Luckiest Guy|#e2453a #ffb800|bottom
-s-rebond|Rebond|rebond carrelage bloc produit ticket mini simple|d|Bungee|#ff5a3c #ffd23f|bottom
+s-rebond|Rebond|rebond carrelage bloc produit base points simple|d|Bungee|#ff5a3c #ffd23f|bottom
 s-livre|Carte du soir|livre fenetre fin neutre ticket points simple|d|Playfair Display|#c9a06a #e8d5b0|bottom
 s-dechire|Affiche déchirée|dechire rayons bombe produit base barres cercle|d|Rubik Mono One|#e23b2e #ffc52e|bottom
 s-stores|Stores|stores rayures geant produit base barres simple|d|Oswald|#1fa0c9 #ffd166|pill
@@ -42,7 +42,7 @@ s-neon|Néon|carrousel grille contour profond centre points simple|d|Chakra Petc
 s-nuit|Nuit étoilée|pendule etoiles geant profond centre mini simple|d|Unbounded|#f2d16b #8b9cff|bottom
 s-marche|Marché|mur carrelage geant produit base points simple|j|Lilita One|#2f9e5b #ffb52e|bottom
 s-defile|Défilé|affiche spots bande profond ticket barres simple|d|Big Shoulders Display|#ffffff #ff4d5e|bottom
-s-journal|Journal|livre points vertical neutre base points etiquette|j|DM Serif Display|#1b1b1b #c0392b|bottom
+s-journal|Journal|livre points geant neutre base points etiquette|j|DM Serif Display|#1b1b1b #c0392b|bottom
 s-magazine|Magazine|galerie studio vertical neutre base barres simple|j|Syne|#2b2bd6 #ff5a36|pill
 s-jungle|Jungle|relief feuilles echo accent centre points simple|d|Staatliches|#14703f #c6e05a|bottom
 s-flipper|Flipper|rebond grille bande profond centre points simple|d|Press Start 2P|#ffe14d #ff3d7f|bottom
@@ -57,6 +57,32 @@ s-pochon|Pochon street|coffret points geant neutre ticket mini etiquette sachet|
 s-pot|Pot signature|coffret studio geant produit base points simple pot|d|Anton|#8b5cf6 #ff4fa3|bottom
 s-metal|Boîte métal|coffret fenetre fin neutre centre mini simple metal|j|Playfair Display|#1f4d3a #c9a06a|pill
 s-etui|Étui carton|coffret grille contour profond centre barres simple etui|d|Syne|#38d6ff #8b5cf6|dock
+s-boutique|Boutique|etages niche fin neutre ligne points simple|j|Cormorant Garamond|#5b4636 #b98d5a|pill
+s-galerie-art|Galerie d'art|fondu lisse fin neutre ligne points simple|j|Italiana|#1b1b1b #8a7b66|pill
+s-marbre|Marbre blanc|levitation marbre fin neutre ligne points simple|j|Cinzel|#2c2c30 #b8935a|pill
+s-marbre-noir|Marbre noir|coffret marbre fin neutre ligne points simple pot|d|Cinzel|#d8b46a #f3e3bd|pill
+s-soie|Soie|spirale soie fin profond ligne points simple|d|Playfair Display|#c79a5b #f0d9b0|pill
+s-disque|Grand soleil|levitation disque geant produit ligne points simple|j|Anton|#e0662f #f2b441|pill
+s-lune|Pleine lune|coffret disque fin profond ligne points simple bocal|d|Marcellus|#c9d3ff #8f9be8|pill
+s-arche|Arche|arche lisse geant produit ligne points simple|j|Bebas Neue|#b4552d #2f5d50|pill
+s-diagonale|Diagonale|diagonale lisse geant produit ligne points simple|d|Oswald|#ff5a3c #ffd23f|pill
+s-colonnes|Colonnes|colonnes lisse bloc produit ligne points simple|j|Archivo Black|#2b57d6 #ffb52e|pill
+s-rouleau|Rouleau|roulette lisse geant produit ligne points simple|d|Bebas Neue|#7a5cff #39d0c8|pill
+s-spirale|Spirale|spirale disque contour profond ligne points simple|d|Syne|#7cf0d0 #7a5cff|pill
+s-escalier|Escalier|escalier rayures geant produit ligne points simple|j|Righteous|#d6337c #ffb84d|pill
+s-coupe|Coupé net|coupure lisse geant accent ligne points simple|d|Anton|#14703f #c6e05a|pill
+s-lames|Lames|lames studio contour profond ligne points simple|d|Chakra Petch|#22e0ff #ff3df0|dock
+s-portefeuille|Cartes qui montent|paquet lisse fin produit ligne points simple|j|Manrope|#1f1f24 #6d3fe0|pill
+s-apesanteur|Apesanteur|levitation etoiles fin profond ligne points simple|d|Michroma|#9db4ff #c08bff|dock
+s-serre|Serre|levitation feuilles fin accent ligne points simple|d|Marcellus|#1c5a3c #c9dc8f|pill
+s-herbier|Herbier|fondu feuilles fin neutre ligne points simple|j|DM Serif Display|#2f5d3a #b08d4c|pill
+s-atelier|Atelier|etages fenetre geant neutre ligne points simple|j|Bodoni Moda|#7a4b2a #c98a4b|pill
+s-parfum|Flacon signature|coffret niche fin neutre ligne points simple flacon|j|Italiana|#3a2f2a #b98d5a|pill
+s-minuit|Minuit|fondu soie geant profond ligne points simple|d|Unbounded|#8b5cf6 #ff4fa3|pill
+s-metal-brosse|Métal brossé|coffret lisse fin neutre ligne points simple metal|d|Syne|#c9ccd4 #8f96a8|pill
+s-pochon-luxe|Pochon noir|coffret niche geant neutre ligne points simple sachet|d|Bebas Neue|#e8e2d4 #b98d5a|pill
+s-etui-blanc|Étui moderne|coffret disque geant neutre ligne points simple etui|j|Anton|#e0342b #1b1b1b|pill
+s-ascenseur|Ascenseur|etages spots contour profond ligne points simple|d|Big Shoulders Display|#ffcf4a #ff7a3c|pill
 s-petitpot|Petit pot|coffret cercles bombe produit base mini cercle plat|j|Lilita One|#e0862b #6d3fe0|bottom`.split("\n").map((l) => {
     const [id, n, sc, jour, fd, col, nav] = l.split("|"), [accent, accent2] = col.split(" "), j = jour === "j";
     return S({ id, n, scene: sc.split(" "), nav, jour: j, fam: sc.startsWith("mur ") ? "commerce" : "swipe", accent, accent2, bg: j ? "#f6f3fb" : "#0d0d1f", card: j ? "#ffffff" : "#1a1a2e", fd, fb: "Manrope", mode: j ? "light" : "dark", radius: "round", shadow: j ? "soft" : "none", motion: "studio" });
@@ -195,7 +221,7 @@ s-petitpot|Petit pot|coffret cercles bombe produit base mini cercle plat|j|Lilit
     m: ["neobrutal", "memphis", "street", "arcade", "y2k", "vaporwave", "cali", "amsterdam", "hotaru", "kuroshio", "pixel", "seventies", "bio", "night-shop", "softui", "apple"],
     r: ["apple", "apple-dark", "softui", "cali", "bio", "pharma", "mint", "clay", "seventies", "neobrutal", "kuroshio", "hotaru", "aurora", "cinema-dark", "street", "momiji", "graphite", "material"] };
   // Tout est mis de base : le vendeur n'a rien à faire, et il coupe s'il n'en veut pas
-  const AUTO = { halo: ["minis", "studio"], studio: ["fumee", "studio"], feuilles: ["feuilles", "serre"], fenetre: ["feuilles", "soleil"], rayons: ["minis", "or"], nuages: ["feuilles", "soleil"], spots: ["fumee", "or"], grille: ["fumee", "neon"], points: ["minis", "studio"], rayures: ["cristaux", "or"], etoiles: ["cristaux", "froid"], cercles: ["minis", "studio"], vagues: ["feuilles", "soleil"], carrelage: ["minis", "froid"] };
+  const AUTO = { lisse: ["rien", "studio"], niche: ["rien", "soleil"], marbre: ["rien", "studio"], soie: ["cristaux", "or"], disque: ["fumee", "soleil"], halo: ["minis", "studio"], studio: ["fumee", "studio"], feuilles: ["feuilles", "serre"], fenetre: ["feuilles", "soleil"], rayons: ["minis", "or"], nuages: ["feuilles", "soleil"], spots: ["fumee", "or"], grille: ["fumee", "neon"], points: ["minis", "studio"], rayures: ["cristaux", "or"], etoiles: ["cristaux", "froid"], cercles: ["minis", "studio"], vagues: ["feuilles", "soleil"], carrelage: ["minis", "froid"] };
   const LUM = { "s-soleil": "soleil", "s-bocal": "soleil", "s-pot": "neon", "s-relief": "soleil", "s-iris": "neon", "s-carreaux": "neon", "s-coffret": "or", "s-velours": "or", "s-vinyle": "soleil", "s-podium": "neon" };
   const AMB = { "s-neon": "pluie", "s-cube": "pluie", "s-iris": "fumee",  affiche: "feuilles", "s-coffret": "fumee", "s-velours": "cristaux", "s-bocal": "melange", "s-pochon": "fumee", "s-pot": "minis", "s-metal": "feuilles", "s-etui": "cristaux", "s-petitpot": "minis", "s-relief": "minis", "s-jungle": "feuilles", "s-defile": "fumee", "s-nuit": "cristaux", "s-podium": "fumee" };
   window.MB_STYLES.forEach((s) => {

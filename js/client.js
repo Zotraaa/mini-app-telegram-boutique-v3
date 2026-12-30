@@ -166,7 +166,7 @@
     const show = n > 0 && !["cart", "checkout", "admin"].includes(r.name);
     if (show) {
       const d = MB.cartDetail();
-      pill.querySelector(".cp-n").textContent = n + (n > 1 ? " articles" : " article");
+      pill.querySelector(".cp-n").innerHTML = n + (n > 1 ? "<i> articles</i>" : "<i> article</i>");
       MB.countTo(pill.querySelector(".cp-t"), d.sub);
     }
     pill.classList.toggle("show", show);
